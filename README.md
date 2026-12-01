@@ -20,6 +20,7 @@ python3 tools/visuals.py export --output-dir /tmp/visuals-pages-export
 `check` validates definitions with the public JavaScript contract and its bundled
 schemas, recomputes JCS SHA-256, checks enabled signals and analysis kinds, catalog
 references, metadata, thumbnail ownership and the pinned migration provenance kinds.
+Default audio bindings are authored in each definition. Export and release builds combine them with the scene notes and thresholds in `catalog/audio-choreography.json` to produce the existing v2 audio report.
 Published v0 visual descriptors remain immutable. The v1 schema can describe a work separately from its rendering definition.
 
 `export` writes 117 owned files in the existing Pages layout: 57 source definitions,

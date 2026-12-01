@@ -66,9 +66,21 @@ class VisualsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'collection'):
             visuals.check(self.root)
         shutil.copyfile(ROOT / 'catalog/selection.json', self.root / 'catalog/selection.json')
-        self.change('catalog/audio-mapping-v2.json', lambda d: d['entries'][0]['bindings'][0].update(depth=0.123))
+        self.change(visuals.AUDIO_NOTES, lambda d: d['entries'][0].update(bindings=[]))
         with self.assertRaisesRegex(ValueError, 'choreography bindings'):
             visuals.check(self.root)
+
+    def test_audio_report_follows_definition_and_preserves_authored_notes(self):
+        before = visuals.audio_report(self.root)
+        notes = visuals.read(self.root / visuals.AUDIO_NOTES)
+        for source, generated in zip(notes['entries'], before['entries'], strict=True):
+            self.assertEqual(source, {k:v for k,v in generated.items() if k != 'bindings'})
+        self.change('visuals/mosaic/definition.json',
+                    lambda d: d['default_bindings'][0].update(depth=0.123))
+        after = visuals.audio_report(self.root)
+        changed = [right for left, right in zip(before['entries'], after['entries'], strict=True) if left != right]
+        self.assertEqual([row['scene_id'] for row in changed], ['vrch.mosaic'])
+        self.assertEqual(changed[0]['bindings'][0]['depth'], 0.123)
 
     def test_provenance_pin_survives_matching_metadata_edit(self):
         # ai-derived -> human-edit is namespace-valid, but migration trust provenance is pinned.
@@ -109,7 +121,8 @@ class VisualsTests(unittest.TestCase):
         for _ in range(2):
             visuals.export(destination, self.root)
             for source, target in visuals.owned_files(self.root).items():
-                self.assertEqual((self.root/source).read_bytes(), (destination/target).read_bytes())
+                expected = visuals.report_bytes(self.root) if source == visuals.AUDIO_REPORT else (self.root/source).read_bytes()
+                self.assertEqual(expected, (destination/target).read_bytes())
                 self.assertEqual((destination/target).stat().st_mode & 0o777, 0o644)
             self.assertEqual(fixture.read_bytes(), b'Pages-owned')
         before = {p.relative_to(destination):p.read_bytes() for p in destination.rglob('*') if p.is_file()}

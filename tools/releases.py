@@ -55,7 +55,9 @@ def bundle_files(root):
         for path in sorted((root/folder).rglob('*')):
             if path.is_file():
                 relative=path.relative_to(root).as_posix()
-                files[relative]=v.local_file(root,relative).read_bytes()
+                if relative != v.AUDIO_NOTES:
+                    files[relative]=v.local_file(root,relative).read_bytes()
+    files[v.AUDIO_REPORT] = v.report_bytes(root)
     for name in ('LICENSE','CHANGELOG.md'):
         files[name]=v.local_file(root,name).read_bytes()
     return files

@@ -80,6 +80,31 @@ def metadata(root=ROOT):
     return result
 
 
+AUDIO_REPORT = 'catalog/audio-mapping-v2.json'
+AUDIO_NOTES = 'catalog/audio-choreography.json'
+
+
+def audio_report(root, definitions=None):
+    notes = read(local_file(root, AUDIO_NOTES))
+    if definitions is None:
+        definitions = [read(path) for path in sorted((root/'visuals').glob('*/definition.json'))]
+    by_id = {definition['scene_id']: definition for definition in definitions}
+    for entry in notes['entries']:
+        scene = entry['scene_id']
+        require(scene in by_id, 'Unknown choreography visual: ' + scene)
+        require('bindings' not in entry, 'Edit choreography bindings in definition.json: ' + scene)
+        entry['bindings'] = [binding for binding in by_id[scene]['default_bindings']
+                             if binding['signal_id'].startswith('audio.')]
+        if 'max_binding_depth' in entry:
+            # Keep the published report byte-compatible with the original v2 serialization.
+            entry['max_binding_depth'] = entry.pop('max_binding_depth')
+    return notes
+
+
+def report_bytes(root):
+    return (json.dumps(audio_report(root), ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
 def owned_files(root=ROOT):
     """Adapter from independent resources to the unchanged Pages source layout."""
     files = {f'visuals/{slug}/definition.json': f'{PAGES_PRESETS}/definitions/{slug}.definition.json'
@@ -112,7 +137,7 @@ def check(root=ROOT, *, preview=False):
     validator = Draft202012Validator(schemas['scene-definition.schema.json'], registry=registry, format_checker=FormatChecker())
     selection = read(root / 'catalog/selection.json')
     order = read(root / 'catalog/order.json')
-    audio = read(root / 'catalog/audio-mapping-v2.json')
+    audio = audio_report(root, definitions.values())
     ids = {d['scene_id'] for d in definitions.values()}
     identities = {visual_id(meta) for meta in records.values()}
     require(len(identities) == len(records), 'Duplicate visual_id')
@@ -177,7 +202,6 @@ def check(root=ROOT, *, preview=False):
         audio_ids.add(sid)
         definition = by_id[sid]
         require([s for s in definition['signals'] if s['id'].startswith('audio.')] == [audio['signal_definitions'][key] for key in row['signal_ids']], sid + ': choreography signals differ')
-        require([b for b in definition['default_bindings'] if b['signal_id'].startswith('audio.')] == row['bindings'], sid + ': choreography bindings differ')
         require(len(row['simple_controls']) <= 4, sid + ': too many simple controls')
     require(audio_ids == expected_audio, 'Audio choreography coverage differs')
     descriptor_schema = read(root / 'schemas/resource-descriptor.v0.schema.json')
@@ -202,7 +226,10 @@ def export(destination, root=ROOT):
         for source, target in owned_files(root).items():
             path = staged / target
             path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(local_file(root, source), path)
+            if source == AUDIO_REPORT:
+                path.write_bytes(report_bytes(root))
+            else:
+                shutil.copyfile(local_file(root, source), path)
             path.chmod(0o644)
         for path in staged.rglob('*'):
             if path.is_file():

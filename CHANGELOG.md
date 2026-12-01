@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Editing a definition now updates its default audio bindings in the exported catalog.
+
 ## [1.1.0]
 
 - Download each official visual as a self-contained, reproducible .visual file from the release directory.
