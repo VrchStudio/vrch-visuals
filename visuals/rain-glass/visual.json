@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-rain-glass",
+  "schema_version": 1,
+  "visual_id": "user.vp-rain-glass",
+  "title": "Rain Glass",
+  "description": "The current image seen through a rainy window. Condensation softens it, drops act as tiny lenses and run down leaving clear trails; music thickens the rain, and a raised hand on Source B wipes the glass clear.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:e9c94e4fcb389058d3e3c417a81ec0b6acdb62a1eba8591f81e2ae09d2269db2",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-rain-glass.webp"

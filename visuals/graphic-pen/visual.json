@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.graphic-pen",
+  "schema_version": 1,
+  "visual_id": "vrch.graphic-pen",
+  "title": "Graphic Pen",
+  "description": "Combines stable edge strokes and directional hatching for a warm-paper pen drawing.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:e4fb6d052bed291945c368d4e0ba39c3da4f968eea2d0af89d603d326a95e3bc",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "vrch.graphic-pen.png"

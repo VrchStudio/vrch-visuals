@@ -1,13 +1,21 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-print-echo",
+  "schema_version": 1,
+  "visual_id": "user.vp-print-echo",
+  "title": "Print Echo",
+  "description": "Fixed ink impressions turn with music and make brief printing strokes at drum beats and rises in musical dynamics, then settle back.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:1766b1b03af3435604d4c1676296b9eb22a429b80ec02d1984d82c672cf1a5f8",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:user.study-print-echo",
+        "content_hash": "sha256:eb0187c0a9bc0a2b1370aea1a23c3539e5a54d20ce94a55a617a2e05d47b286e"
+      }
+    ]
   },
   "thumbnails": [
     "selector-user.vp-print-echo.webp"

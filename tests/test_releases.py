@@ -67,7 +67,8 @@ class ReleaseTests(unittest.TestCase):
         descriptor=json.loads((destination/'visuals/pulse-ridges/resource.json').read_text())
         for item in descriptor['files']:
             self.assertEqual(v.sha(destination/item['path']),item['sha256'])
-        self.assertTrue((destination/'LICENSE').exists())
+        license_file = next(f['path'] for f in descriptor['files'] if f['role'] == 'license')
+        self.assertTrue((destination/license_file).exists())
         self.assertFalse((destination/'catalog').exists())
 
     def test_retry_preserves_first_source_and_descriptors(self):

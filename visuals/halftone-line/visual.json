@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.halftone-line",
+  "schema_version": 1,
+  "visual_id": "vrch.halftone-line",
+  "title": "Halftone Lines",
+  "description": "Expresses continuous image tone through clean, angle-adjustable print lines.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:01c76360267cac1de04e5d8a97c69d9877982bd3f9608b0beefa2d73ba006182",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "vrch.halftone-line.png"

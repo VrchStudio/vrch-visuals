@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.matrix",
+  "schema_version": 1,
+  "visual_id": "vrch.matrix",
+  "title": "Matrix",
+  "description": "Audience portraits reconstructed as emerald terminal characters, falling code and music-driven digital scans.",
   "publisher": "vrch",
-  "version": "1.0.2",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:7bf20d33900caeb902873f7f9209812a7d45b26cff79f52ffcdd860c61107225",
+  "version": "1.0.3",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-vrch.matrix.webp",

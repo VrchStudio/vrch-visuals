@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-depth-tunnel",
+  "schema_version": 1,
+  "visual_id": "user.vp-depth-tunnel",
+  "title": "Depth Tunnel",
+  "description": "A simple perspective tunnel of polygon frames with editable depth, shape, width and color for further visual development.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:29e4181e75858e5257c8c348d5a3aa58ae6dc39c41e25a376fa02c8cccd2db3e",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-depth-tunnel.webp"

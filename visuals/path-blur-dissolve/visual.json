@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.path-blur-dissolve",
+  "schema_version": 1,
+  "visual_id": "vrch.path-blur-dissolve",
+  "title": "Path Blur + Dissolve",
+  "description": "Carries the source itself through a bounded directional trail and stable grain-like displacement.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:557556ae643c5f25d753526dd18e3eb971c955dcc8de73fd2e6cfebb00566f32",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "vrch.path-blur-dissolve.png"

@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-kaleido-bloom",
+  "schema_version": 1,
+  "visual_id": "user.vp-kaleido-bloom",
+  "title": "Kaleido Bloom",
+  "description": "A guilloche rosette of fine engraved light. Music breathes and weaves the rings; on Source B, spreading both hands opens the bloom and raising them deepens the petals.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:f3246107528e345082bfc66a9a54cbf1cd1db5ad6ab272bd3d2a7cf14787a1a1",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-kaleido-bloom.webp"

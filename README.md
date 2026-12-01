@@ -36,9 +36,9 @@ complete 63-entry order.
 
 - `visuals/<slug>/definition.json`: original SceneDefinition bytes.
 - `visuals/<slug>/visual.json`: that resource's identity, version, publisher, tier, license, hash, provenance kind and thumbnail names.
-- `visuals/<slug>/CHANGELOG.md`: that resource's version history.
+- `visuals/<slug>/CHANGELOG.md` and `LICENSE`: the work's own version history and license.
 - `visuals/<slug>/resource.json` in release bundles: generated complete resource descriptor, including every required file and digest.
-- `thumbnails/`: only images referenced by these definitions or the selection catalog.
+- `visuals/<slug>/thumbnails/`: the work's catalog covers. Optional playback inputs live under `media/` beside their slot index.
 - `catalog/`: selection, audio choreography and complete order keyed by scene ID.
 - `schemas/`: metadata schema and draft resource descriptor schema.
 - `engine/`: a pinned, one-way copy of already public JavaScript. `ENGINE_SOURCE.json` records the Pages revision and every file digest.

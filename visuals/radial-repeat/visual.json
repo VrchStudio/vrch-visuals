@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-radial-repeat",
+  "schema_version": 1,
+  "visual_id": "user.vp-radial-repeat",
+  "title": "Radial Repeat",
+  "description": "A controllable radial mirror for building kaleidoscopic image compositions with a stable centre and continuous rotation.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:8b9f73292df2ac5e5254f801d8de29452183af3411724df4d6bbe25cd97c98a9",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-radial-repeat.webp"

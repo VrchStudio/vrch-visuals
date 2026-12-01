@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.body-tracker",
+  "schema_version": 1,
+  "visual_id": "vrch.body-tracker",
+  "title": "Body Tracker",
+  "description": "Draws adjustable body joints, bones and per-point motion trails over a selectable colour or the analyzed image.",
   "publisher": "vrch",
-  "version": "1.0.0",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:62fbe1de2c8d5f8f1ddd26a0306c0bf0aedcd0dead4d0bafdc01941f95b6dcd4",
+  "version": "1.0.1",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-vrch.body-tracker.webp",

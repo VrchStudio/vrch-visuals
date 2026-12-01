@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-pulse-ridges",
+  "schema_version": 1,
+  "visual_id": "user.vp-pulse-ridges",
+  "title": "Pulse Ridges",
+  "description": "White ridgelines recede to the horizon as solid, rim-lit terrain. Music swells and folds it; each raised hand on Source B lifts its own peak. Line colour is adjustable.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:dbb2dd2fb6b262fafe34e4f8c3624b65702606b58bff064357dc2a0c200c7501",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-pulse-ridges.webp"

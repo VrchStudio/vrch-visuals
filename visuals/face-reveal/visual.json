@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.face-reveal",
+  "schema_version": 1,
+  "visual_id": "vrch.face-reveal",
+  "title": "Face Reveal",
+  "description": "Reveals the tracked face from Source B through Source A.",
   "publisher": "vrch",
-  "version": "1.0.0",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:3f0efae76796911ad203f68ed85ef60f35481084e02e880382131aa2352ff43a",
+  "version": "1.0.1",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "vrch.face-tracker.png"

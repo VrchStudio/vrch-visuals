@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.image-procedural-liquid",
+  "schema_version": 1,
+  "visual_id": "vrch.image-procedural-liquid",
+  "title": "Liquid Veil",
+  "description": "A slow translucent liquid or mist veil that moves across one dominant source image without replacing it.",
   "publisher": "vrch",
-  "version": "1.0.0",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:a32f3da00a7250606100c728da5ac19bff7ce43f5be351a5c4b3dd45acbafd37",
+  "version": "1.0.1",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": []
 }

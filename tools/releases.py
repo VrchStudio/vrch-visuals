@@ -342,10 +342,18 @@ def extract(package, slug, destination):
     with zipfile.ZipFile(package) as archive, tempfile.TemporaryDirectory(prefix='visual-resource-') as temp:
         descriptor_path=f'visuals/{slug}/resource.json'
         descriptor=json.loads(archive.read(descriptor_path))
-        v.Draft202012Validator(v.read(v.ROOT/'schemas/resource-descriptor.v0.schema.json')).validate(descriptor)
+        version = descriptor['schema_version']
+        v.require(version in (0, 1), 'Unsupported resource descriptor')
+        schema = v.read(v.ROOT/f'schemas/resource-descriptor.v{version}.schema.json')
+        v.Draft202012Validator(schema).validate(descriptor)
         paths={item['path']:item for item in descriptor['files']}
         v.require(f'visuals/{slug}/definition.json' in paths,'Resource definition missing')
-        for name in [*paths,descriptor_path,'LICENSE']:
+        names = set(paths) | {descriptor_path}
+        if version == 0:
+            names.add('LICENSE')
+        for name in sorted(names):
+            if name != descriptor_path:
+                vp.portable_path(name, slug)
             relative=Path(name)
             v.require(not relative.is_absolute() and '..' not in relative.parts and '\\' not in name,'Unsafe resource path')
             data=archive.read(name)
@@ -359,7 +367,7 @@ def extract(package, slug, destination):
         for source in Path(temp).rglob('*'):
             if source.is_file():
                 target=destination/source.relative_to(temp);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target);target.chmod(0o644)
-    return {'id':descriptor['id'],'version':descriptor['version'],'files':len(paths)+2,'destination':str(destination)}
+    return {'id':descriptor['id'],'version':descriptor['version'],'files':len(names),'destination':str(destination)}
 
 
 def engine_sync(pages_root, ref, write=False, root=v.ROOT):

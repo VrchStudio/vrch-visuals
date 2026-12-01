@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-particle-orbit",
+  "schema_version": 1,
+  "visual_id": "user.vp-particle-orbit",
+  "title": "Particle Orbit",
+  "description": "An oblique cloud of luminous points forms a deep orbit; bass expands its volume while musical detail lights the nearer particles.",
   "publisher": "vrch",
-  "version": "1.0.0",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:dcb64f1cf683c5d17b23431c8e7b00f0bef61d1d75d16fd7f92f9b5df08bf428",
+  "version": "1.0.1",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": []
 }

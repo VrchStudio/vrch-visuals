@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-laser-fan",
+  "schema_version": 1,
+  "visual_id": "user.vp-laser-fan",
+  "title": "Laser Fan",
+  "description": "Two stage projectors fan single-colour laser beams through drifting haze. Music opens, sways and strobes the fans; each projector aims at the hand on its side of Source B.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:7ebe3be6b791a329c98445e6e8356c56b00d70603f7779fdd3edb77ecab91715",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-laser-fan.webp"

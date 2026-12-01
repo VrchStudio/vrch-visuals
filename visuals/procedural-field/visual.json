@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.procedural-field",
+  "schema_version": 1,
+  "visual_id": "vrch.procedural-field",
+  "title": "Flowing Light",
+  "description": "A calm, layered field of liquid light that works without an image source.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:828f723e07c32f7ade7e499d51b137f43ec8fcb660dede415033c7b63e08f08e",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-vrch.procedural-field.webp",

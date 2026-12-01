@@ -1,13 +1,21 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-solar-flare",
+  "schema_version": 1,
+  "visual_id": "user.vp-solar-flare",
+  "title": "Solar Flare",
+  "description": "An abstract star of glowing filament lines wrapped in wild flames. Music swells and stirs it; each raised hand on Source B draws the flames up toward it.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:188e8146a9598d91b0e25f8a128f4a0b032fe839d96666bc1390ec0d6f65c13c",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:user.vp-solar-flare",
+        "content_hash": "sha256:23249c71dd05b6ef27457ffd52b97c9a22415533fd4932382aa54e641c647e18"
+      }
+    ]
   },
   "thumbnails": [
     "selector-user.vp-solar-flare.webp"

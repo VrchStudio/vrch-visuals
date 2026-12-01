@@ -1,13 +1,21 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-chrome-bloom",
+  "schema_version": 1,
+  "visual_id": "user.vp-chrome-bloom",
+  "title": "Chrome Bloom",
+  "description": "Liquid chrome flows continuously, speeds up with percussion, and eases back to a visible slow flow between beats.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:4e838bfa98e0078907d21d16e7ca49cb6cc7eef9d491dc51de270c960cca9d01",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:user.study-chrome-bloom",
+        "content_hash": "sha256:af5b1e3431e2403f8ae72b33e929c2b3f084af1262a9fffbc96d1671c000d7ee"
+      }
+    ]
   },
   "thumbnails": [
     "selector-user.vp-chrome-bloom.webp"

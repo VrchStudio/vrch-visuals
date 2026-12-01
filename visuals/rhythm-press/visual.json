@@ -1,13 +1,21 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-rhythm-press",
+  "schema_version": 1,
+  "visual_id": "user.vp-rhythm-press",
+  "title": "Rhythm Press",
+  "description": "A living cyberpunk collage: drifting paper, floating record machine, orbital rings and flowing print strips, with continuous vinyl rotation and four distinct musical movements.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:030ce4f327bdaf0e8ea4d7d9fdc38ff7c3aaaa5ef2fadb0e4ea57fd81adeb6f6",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:user.vp-rhythm-press",
+        "content_hash": "sha256:b13866b82ed3b04993e9ef39fee5b7728f9c39e6e9610fed297435ea6ab41434"
+      }
+    ]
   },
   "thumbnails": [
     "selector-user.vp-rhythm-press.webp"

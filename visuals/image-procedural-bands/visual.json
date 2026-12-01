@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.image-procedural-bands",
+  "schema_version": 1,
+  "visual_id": "vrch.image-procedural-bands",
+  "title": "Soft Light Bands",
+  "description": "Three slow translucent bands cross one dominant source image as a restrained generic composite.",
   "publisher": "vrch",
-  "version": "1.0.0",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:65987b6889aec2fe01f8202c6d35269c5058cd3201ece1a1c1f414803f975480",
+  "version": "1.0.1",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": []
 }

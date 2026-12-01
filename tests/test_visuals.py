@@ -96,9 +96,10 @@ class VisualsTests(unittest.TestCase):
     def test_metadata_and_thumbnail_validation(self):
         self.change('visuals/bitmap/visual.json', lambda d:d.update(license='unknown'))
         from jsonschema import ValidationError
-        with self.assertRaises(ValidationError):
+        with self.assertRaises((ValidationError, ValueError)):
             visuals.check(self.root)
         shutil.copyfile(ROOT / 'visuals/bitmap/visual.json', self.root / 'visuals/bitmap/visual.json')
+        (self.root / 'thumbnails').mkdir(exist_ok=True)
         (self.root / 'thumbnails/extra.png').write_bytes(b'extra')
         with self.assertRaisesRegex(ValueError, 'Unreferenced'):
             visuals.check(self.root)

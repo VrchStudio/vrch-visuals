@@ -1,13 +1,21 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-luminous-tiles",
+  "schema_version": 1,
+  "visual_id": "user.vp-luminous-tiles",
+  "title": "Luminous Tiles",
+  "description": "Colorful crystal mosaic with selectable shapes, colors drawn from the source, continuous shape morphing and crystal deformation, turning cuts, refracted colors and light driven directly by music.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:81d627b5957598cbed954872c0957cfe084cb6e311f03df6ceb18b9ceb15eeee",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:user.study-luminous-tiles",
+        "content_hash": "sha256:2be0d96979f3915eac90ec5ca9e0f8defbbb6597f078664a896926e4036d1ac1"
+      }
+    ]
   },
   "thumbnails": [
     "selector-user.vp-luminous-tiles.webp"

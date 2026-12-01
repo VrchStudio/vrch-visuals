@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "vrch.bitmap",
+  "schema_version": 1,
+  "visual_id": "vrch.bitmap",
+  "title": "Pixel Bitmap",
+  "description": "Reduces an image to a crisp low-resolution monochrome bitmap with stable ordered texture.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:d0274c4ebc3b56e3819fe565ee0df047efa138d928cba9b502989143d1d87c9e",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "builtin"
+    "kind": "builtin",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-vrch.bitmap.webp",

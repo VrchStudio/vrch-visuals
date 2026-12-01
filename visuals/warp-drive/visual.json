@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-warp-drive",
+  "schema_version": 1,
+  "visual_id": "user.vp-warp-drive",
+  "title": "Warp Drive",
+  "description": "A light-speed flight through a tunnel of stars. Bass stretches the streaks and attacks trigger jumps; the hands on Source B steer the flight and waving speeds it up.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:999502936ef1bfc38b7f0c8b5073739204bbb0e1ea513f2db43a8979098de039",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-warp-drive.webp"

@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-beat-fracture",
+  "schema_version": 1,
+  "visual_id": "user.vp-beat-fracture",
+  "title": "Beat Fracture",
+  "description": "Monochrome images fracture into negative exposures, RGB panels and cyan scans on musical attacks.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:a29f0a0407555b3b4687c3b23117b6fb0deb185a5fa39682077522f07708652c",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-beat-fracture.webp"

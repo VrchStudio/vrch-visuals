@@ -1,13 +1,21 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-gallery-shutter",
+  "schema_version": 1,
+  "visual_id": "user.vp-gallery-shutter",
+  "title": "Gallery Shutter",
+  "description": "Choose fragment count and fracture pattern. Each cycle reassembles the scene, then opens new crack paths in new directions and order, with musical stage exposures.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:fd56429fa13a4252c3e0ecaad8738e08112365205aa2ce1ecb33815d012537be",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:user.study-gallery-shutter",
+        "content_hash": "sha256:9bf956fd0c07ced736f400ac042aabb6535bb843649781afcdcb88bbce9b4dc4"
+      }
+    ]
   },
   "thumbnails": [
     "selector-user.vp-gallery-shutter.webp"

@@ -1,13 +1,16 @@
 {
-  "schema_version": 0,
-  "id": "user.vp-spectral-ribbons",
+  "schema_version": 1,
+  "visual_id": "user.vp-spectral-ribbons",
+  "title": "Spectral Ribbons",
+  "description": "Fine lines draw the live music spectrum, bass left and treble right, from two shared end points. Older spectra arc back and fade; attacks leave bright receding lines; raised hands deepen the arc.",
   "publisher": "vrch",
-  "version": "1.0.1",
   "tier": "free",
   "license": "MIT",
   "content_hash": "sha256:d6c6f1aaca10d6ddc4d91ea0d87d6ac7d1a22df30354ef5221cb1e0b7996a4e8",
+  "version": "1.0.2",
   "provenance": {
-    "kind": "ai-derived"
+    "kind": "ai-derived",
+    "derived_from": []
   },
   "thumbnails": [
     "selector-user.vp-spectral-ribbons.webp"
