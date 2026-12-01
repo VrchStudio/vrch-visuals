@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Build Mosaic from its own directory and play it with a bundled source image.
+
 - Editing a definition now updates its default audio bindings in the exported catalog.
 
 ## [1.1.0]

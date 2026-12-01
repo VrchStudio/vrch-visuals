@@ -51,12 +51,13 @@ def load_index(root=v.ROOT):
 
 def bundle_files(root):
     files={}
-    for folder in ('visuals', 'thumbnails', 'catalog', 'schemas'):
+    for folder in ('visuals', 'catalog', 'schemas'):
         for path in sorted((root/folder).rglob('*')):
             if path.is_file():
                 relative=path.relative_to(root).as_posix()
                 if relative != v.AUDIO_NOTES:
                     files[relative]=v.local_file(root,relative).read_bytes()
+    files.update({'thumbnails/' + name: path.read_bytes() for name, path in v.legacy_thumbnails(root).items()})
     files[v.AUDIO_REPORT] = v.report_bytes(root)
     for name in ('LICENSE','CHANGELOG.md'):
         files[name]=v.local_file(root,name).read_bytes()
@@ -184,7 +185,7 @@ def build(version, root=v.ROOT, output=None, index=None, commit=None, history_di
         # their own identity and only appear in the portable library.
         kinds = {r['id']: r for r in resources}
         only_works = {identifier for identifier, r in kinds.items() if r['schema_version'] == 1 and
-                      (r['program']['scene_id'] != identifier or r['requires']['sections'])}
+                      (r['program']['scene_id'] != identifier or set(r['requires']['sections']) - {'media'})}
         selection = json.loads(files['catalog/selection.json'])
         if only_works or any('visual_id' in item for item in selection['items']):
             order = json.loads(files['catalog/order.json'])

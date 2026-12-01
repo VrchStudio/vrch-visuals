@@ -55,7 +55,7 @@ def visual_id(meta):
 
 def legacy_compatible(folder, meta, definition):
     return (visual_id(meta) == definition['scene_id'] and not any(
-        (folder/name).exists() for name in ('look.json', 'treatment.json', 'media/index.json')))
+        (folder/name).exists() for name in ('look.json', 'treatment.json')))
 
 
 def metadata(root=ROOT):
@@ -105,6 +105,43 @@ def report_bytes(root):
     return (json.dumps(audio_report(root), ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
+def legacy_thumbnails(root, records=None):
+    """The legacy selector and scene definitions use a single flat image namespace."""
+    if records is None:
+        records = metadata(root)
+    selected = {item.get('visual_id') or item.get('scene_id'): item.get('thumbnail')
+                for item in read(root/'catalog/selection.json')['items']}
+    sources = {}
+    legacy = set()
+    for slug, meta in records.items():
+        folder = root/'visuals'/slug
+        definition = read(folder/'definition.json')
+        if not legacy_compatible(folder, meta, definition):
+            continue
+        name = visual_id(meta)
+        paths = set()
+        for ref in filter(None, (selected.get(name), definition['catalog'].get('thumbnail_ref'))):
+            prefix = 'scenes/v1/thumbnails/'
+            require(ref.startswith(prefix), slug + ': thumbnail must use the Pages path')
+            filename = ref[len(prefix):]
+            require(filename and '/' not in filename, 'Thumbnail must have a flat filename')
+            paths.add(filename)
+        listed = set(meta['thumbnails'])
+        if meta['schema_version'] == 0:
+            require(paths == listed, slug + ': thumbnail metadata differs')
+            legacy.update(paths)
+        else:
+            require(paths <= listed, slug + ': missing legacy thumbnail in portable metadata')
+        for filename in sorted(paths):
+            path = local_file(root if meta['schema_version'] == 0 else folder, 'thumbnails/' + filename)
+            if filename in sources:
+                require(path.read_bytes() == sources[filename].read_bytes(), 'Conflicting shared thumbnail: ' + filename)
+            sources[filename] = path
+    originals = {path.name for path in (root/'thumbnails').glob('*')}
+    require(originals == legacy, 'Unreferenced or missing thumbnails')
+    return sources
+
+
 def owned_files(root=ROOT):
     """Adapter from independent resources to the unchanged Pages source layout."""
     files = {f'visuals/{slug}/definition.json': f'{PAGES_PRESETS}/definitions/{slug}.definition.json'
@@ -112,8 +149,8 @@ def owned_files(root=ROOT):
              if meta['schema_version'] == 0 or legacy_compatible(root/'visuals'/slug, meta, read(root/'visuals'/slug/'definition.json'))}
     files.update({f'catalog/{name}': f'{PAGES_PRESETS}/{name}'
                   for name in ('selection.json', 'audio-mapping-v2.json', 'order.json')})
-    files.update({f'thumbnails/{p.name}': f'static/scenes/v1/thumbnails/{p.name}'
-                  for p in sorted((root / 'thumbnails').iterdir()) if p.is_file()})
+    files.update({f'thumbnails/{name}': f'static/scenes/v1/thumbnails/{name}'
+                  for name in legacy_thumbnails(root)})
     return files
 
 
@@ -151,7 +188,6 @@ def check(root=ROOT, *, preview=False):
     families = [item['id'] for item in selection['families']]
     require(len(collections) == len(set(collections)) and len(groups) == len(set(groups)) and len(families) == len(set(families)), 'Duplicate selection grouping')
     selected = set()
-    thumbnail_refs = {identifier: set() for identifier in identities}
     for item in selection['items']:
         sid = item.get('visual_id', item.get('scene_id'))
         require(sid in identities and sid not in selected, 'Unknown/duplicate selected visual: ' + sid)
@@ -159,9 +195,7 @@ def check(root=ROOT, *, preview=False):
         require(item['collection'] in collections, 'Unknown collection')
         require('group' not in item or item['group'] in groups, 'Unknown group')
         require('family' not in item or item['family'] in families, 'Unknown family')
-        if item.get('thumbnail'):
-            thumbnail_refs[sid].add(item['thumbnail'])
-    expected_thumbnails = set()
+    expected_thumbnails = legacy_thumbnails(root, records)
     by_id = {d['scene_id']: d for d in definitions.values()}
     for slug, definition in definitions.items():
         validator.validate(definition)
@@ -179,20 +213,6 @@ def check(root=ROOT, *, preview=False):
         kind = definition['provenance']['kind']
         require(meta['provenance']['kind'] == kind, slug + ': provenance differs from metadata')
         require(sid not in baseline['visuals'] or baseline['visuals'][sid]['provenance_kind'] == kind, slug + ': pinned provenance changed')
-        if meta['schema_version'] == 1:
-            continue
-        if definition['catalog']['thumbnail_ref']:
-            thumbnail_refs[sid].add(definition['catalog']['thumbnail_ref'])
-        names = set()
-        for ref in thumbnail_refs[sid]:
-            require(ref.startswith('scenes/v1/thumbnails/'), slug + ': thumbnail must use the Pages path')
-            name = ref.removeprefix('scenes/v1/thumbnails/')
-            require('/' not in name, 'Thumbnail must have a flat filename')
-            local_file(root, 'thumbnails/' + name)
-            names.add(name)
-        require(names == set(meta['thumbnails']), slug + ': thumbnail metadata differs')
-        expected_thumbnails.update(names)
-    require(expected_thumbnails == {p.name for p in (root / 'thumbnails').iterdir()}, 'Unreferenced or missing thumbnails')
     require(audio['schema_version'] == audio['audio_contract_version'] == 2, 'Unsupported audio choreography')
     audio_ids = set()
     expected_audio = {sid for sid, d in by_id.items() if 'product-baseline' in d['catalog']['roles'] and any(s['id'].startswith('audio.') for s in d['signals'])}
@@ -223,11 +243,14 @@ def export(destination, root=ROOT):
     # Validate and stage all bytes before touching the destination. Export never deletes Pages-owned files.
     with tempfile.TemporaryDirectory(prefix='vrch-visuals-export-') as temporary:
         staged = Path(temporary)
+        covers = legacy_thumbnails(root)
         for source, target in owned_files(root).items():
             path = staged / target
             path.parent.mkdir(parents=True, exist_ok=True)
             if source == AUDIO_REPORT:
                 path.write_bytes(report_bytes(root))
+            elif source.startswith('thumbnails/'):
+                shutil.copyfile(covers[source.split('/')[1]], path)
             else:
                 shutil.copyfile(local_file(root, source), path)
             path.chmod(0o644)
@@ -269,6 +292,9 @@ def main():
                 sub.add_argument('--source-root', type=Path, default=ROOT)
             else:
                 sub.add_argument('--archive', required=True, type=Path)
+    sub = commands.add_parser('pack-dir', help='Build a portable .visual from one authored directory')
+    sub.add_argument('directory', type=Path)
+    sub.add_argument('--output-dir', required=True, type=Path)
     sub = commands.add_parser('extract')
     sub.add_argument('slug')
     sub.add_argument('--archive', required=True, type=Path)
@@ -279,7 +305,10 @@ def main():
     sub.add_argument('--write', action='store_true')
     args = parser.parse_args()
     try:
-        if args.command in ('pack', 'pack-from-bundle', 'verify'):
+        if args.command == 'pack-dir':
+            import visual_packages as vp
+            result = vp.pack_directory(args.directory, args.output_dir)
+        elif args.command in ('pack', 'pack-from-bundle', 'verify'):
             import releases
             import visual_packages as vp
             import zipfile

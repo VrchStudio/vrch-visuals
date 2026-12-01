@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "glass-ribbons",
+      "role": "source-image",
+      "path": "media/glass-ribbons.webp",
+      "slots": [
+        0
+      ]
+    }
+  ]
+}

@@ -57,6 +57,17 @@ execution privileges because this is an official repository.
 
 ## Portable visuals
 
+A v1 work carries its own manifest, definition, changelog, license, covers and optional
+input media. Build one directly from a copy of its directory:
+
+```sh
+python3 tools/visuals.py pack-dir visuals/mosaic --output-dir /tmp/works
+```
+
+Mosaic's playback input lives in `media/`. Its two selector images live in
+`thumbnails/` inside the work. The release and export tools generate the original
+flat thumbnail paths for existing selectors.
+
 Beginning with 1.1.0, each release lists the individual .visual downloads alongside
 the full library ZIP. Each single includes its original files, descriptor and license.
 Given an official release manifest, compare a source checkout for that release with

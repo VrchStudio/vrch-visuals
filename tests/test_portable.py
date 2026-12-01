@@ -43,6 +43,25 @@ def add_preview(root):
 
 
 class PortableTests(unittest.TestCase):
+    def test_directory_is_self_contained_and_keeps_both_legacy_covers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)/'source'
+            shutil.copytree(ROOT/'visuals/mosaic', folder)
+            first = vp.pack_directory(folder, Path(directory)/'first')
+            second = vp.pack_directory(folder, Path(directory)/'second')
+            self.assertEqual(Path(first['file']).read_bytes(), Path(second['file']).read_bytes())
+            with zipfile.ZipFile(first['file']) as work:
+                for name in v.read(folder/'visual.json')['thumbnails']:
+                    source = v.legacy_thumbnails(ROOT)[name]
+                    self.assertEqual(work.read('thumbnails/'+name), source.read_bytes())
+                self.assertNotIn('resource.json', work.namelist())
+                item = json.loads(work.read('media/index.json'))['items'][0]
+                self.assertEqual(item['slots'], [0])
+                self.assertEqual(work.read(item['path']), (folder/item['path']).read_bytes())
+            (folder/'LICENSE').unlink()
+            with self.assertRaisesRegex(ValueError, 'LICENSE'):
+                vp.pack_directory(folder, Path(directory)/'incomplete')
+
     def test_canonical_fixture_and_invalid_file(self):
         data=vp.zip_bytes({'ascii':b'ABC','封面.txt':b'hello'})
         self.assertEqual(vp.sha(data),'5e2c727c929396cfd2808ebec699e0bb1cfe89dd3f001a05e74171322171b214')

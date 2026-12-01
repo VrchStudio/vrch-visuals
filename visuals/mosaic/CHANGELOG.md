@@ -1,5 +1,9 @@
 # vrch.mosaic
 
+## [1.1.0]
+
+- Play with the bundled glass-ribbon image or choose another input.
+
 ## [1.0.1]
 
 - New preview, drawn from the visual over a picture without people.

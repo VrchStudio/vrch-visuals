@@ -195,8 +195,11 @@ def v1_files(root, slug):
 
 
 def check_sections(root, slug, meta, definition):
+    check_work_sections(root/'visuals'/slug, root/'schemas', meta, definition)
+
+
+def check_work_sections(folder, schemas, meta, definition):
     from visuals import Draft202012Validator, local_file, read
-    folder = root/'visuals'/slug
     params = {param['key'] for param in definition['parameters']}
     for name in meta['thumbnails']:
         local_file(folder, valid_path('thumbnails/'+name))
@@ -205,7 +208,7 @@ def check_sections(root, slug, meta, definition):
             continue
         doc = read(local_file(folder,name))
         schema = ('media-index' if section == 'media' else section)+'.v1.schema.json'
-        Draft202012Validator(read(root/'schemas'/schema)).validate(doc)
+        Draft202012Validator(read(schemas/schema)).validate(doc)
         if section == 'controls':
             for group in [doc.get('simple', []), *[page['params'] for page in doc.get('pages', [])]]:
                 require(set(group) <= params, 'Unknown control parameter')
@@ -224,3 +227,41 @@ def check_sections(root, slug, meta, definition):
                 with Image.open(path) as image:
                     require(image.format in ('PNG','WEBP','JPEG') and max(image.size) <= 4096, 'Invalid source image')
                     image.verify()
+
+
+def pack_directory(folder, output):
+    """A v1 author's directory supplies all content, including its own license."""
+    import jsonschema
+    import subprocess
+    from visuals import ROOT, local_file, read
+    require(folder.is_dir() and not folder.is_symlink(), 'Expected an authored visual directory')
+    folder = folder.resolve()
+    require(not output.resolve().is_relative_to(folder), 'Output must be outside the authored directory')
+    meta = read(local_file(folder, 'visual.json'))
+    definition = read(local_file(folder, 'definition.json'))
+    jsonschema.validate(meta, read(ROOT/'schemas/visual-package.v1.schema.json'))
+    for required in ('LICENSE', 'CHANGELOG.md'):
+        local_file(folder, required)
+    checked = subprocess.run(['node', str(ROOT/'tools/check_engine.cjs')], input=json.dumps([definition]),
+                             text=True, check=True, capture_output=True)
+    result = json.loads(checked.stdout)
+    from referencing import Registry, Resource
+    schemas = result['schemas']
+    registry = Registry().with_resources((doc['$id'], Resource.from_contents(doc)) for doc in schemas.values())
+    jsonschema.Draft202012Validator(schemas['scene-definition.schema.json'], registry=registry).validate(definition)
+    require(result['results'][0]['content_hash'] == meta['content_hash'], 'Definition hash differs')
+    require(meta['provenance']['kind'] == definition['provenance']['kind'], 'Definition provenance differs')
+    check_work_sections(folder, ROOT/'schemas', meta, definition)
+    entries = {}
+    for path in sorted(folder.rglob('*')):
+        require(not path.is_symlink(), 'Symlink in visual source')
+        if path.is_dir():
+            continue
+        name = valid_path(path.relative_to(folder).as_posix())
+        require(name != 'resource.json' and not name.startswith('signatures/'), 'Generated release file in visual source')
+        entries[name] = local_file(folder, name).read_bytes()
+    data = zip_bytes(entries)
+    suffix = '-' + meta['version'] if meta['version'] else ''
+    file = output/(meta['visual_id'] + suffix + '.visual')
+    atomic_write(file, data)
+    return {'file': str(file), 'sha256': sha(data), 'package_digest': package_digest(entries)}

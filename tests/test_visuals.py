@@ -121,7 +121,12 @@ class VisualsTests(unittest.TestCase):
         for _ in range(2):
             visuals.export(destination, self.root)
             for source, target in visuals.owned_files(self.root).items():
-                expected = visuals.report_bytes(self.root) if source == visuals.AUDIO_REPORT else (self.root/source).read_bytes()
+                if source == visuals.AUDIO_REPORT:
+                    expected = visuals.report_bytes(self.root)
+                elif source.startswith('thumbnails/'):
+                    expected = visuals.legacy_thumbnails(self.root)[source.split('/')[1]].read_bytes()
+                else:
+                    expected = (self.root/source).read_bytes()
                 self.assertEqual(expected, (destination/target).read_bytes())
                 self.assertEqual((destination/target).stat().st_mode & 0o777, 0o644)
             self.assertEqual(fixture.read_bytes(), b'Pages-owned')
