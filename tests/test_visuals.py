@@ -27,7 +27,7 @@ class VisualsTests(unittest.TestCase):
         path.write_text(json.dumps(data))
 
     def test_baseline(self):
-        self.assertEqual(visuals.check(self.root), {'definitions':57,'thumbnails':57,'order':63,'selected':35,'choreography':20,'export_files':117})
+        self.assertEqual(visuals.check(self.root), {'definitions':35,'thumbnails':48,'order':41,'selected':35,'choreography':10,'export_files':86})
         baseline = visuals.read(self.root / 'tests/migration-baseline.json')['visuals']
         for path in (self.root / 'visuals').glob('*/definition.json'):
             sid = visuals.read(path)['scene_id']
@@ -102,6 +102,19 @@ class VisualsTests(unittest.TestCase):
         (self.root / 'thumbnails').mkdir(exist_ok=True)
         (self.root / 'thumbnails/extra.png').write_bytes(b'extra')
         with self.assertRaisesRegex(ValueError, 'Unreferenced'):
+            visuals.check(self.root)
+
+    def test_official_guide_and_square_thumbnail(self):
+        from PIL import Image
+        guide = self.root / 'visuals/mosaic/guide.md'
+        original = guide.read_text()
+        guide.write_text(' ')
+        with self.assertRaisesRegex(ValueError, 'empty guide.md'):
+            visuals.check(self.root)
+        guide.write_text(original)
+        with Image.new('RGB', (12, 6)) as image:
+            image.save(self.root / 'visuals/mosaic/thumbnails/selector-vrch.mosaic.webp')
+        with self.assertRaisesRegex(ValueError, 'non-square thumbnail'):
             visuals.check(self.root)
 
     def test_engine_digest_and_whitelist(self):

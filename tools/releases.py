@@ -98,7 +98,7 @@ def descriptors(root, index, commit):
             before=json.loads(command('git','show',previous['provenance']['commit']+':'+previous_path,cwd=root))
             level=required_bump(before,d)
             if m['schema_version'] == 1 and level == 2:
-                passive = {'metadata', 'thumbnail', 'changelog', 'license'}
+                passive = {'metadata', 'thumbnail', 'changelog', 'license', 'guide'}
                 before_files = {f['path']:f['sha256'] for f in previous['files'] if f['role'] not in passive}
                 after_files = {f['path']:f['sha256'] for f in files if f['role'] not in passive}
                 if before_files != after_files: level = 1

@@ -1,7 +1,7 @@
 # VRCH Visuals
 
-Official free visuals by VRCH: 57 editable definitions and their original thumbnails,
-with catalog presentation and audio choreography. The migration baseline is 1.0.0
+VRCH's official free catalog has 35 visuals across Curated, Foundations and Demos.
+Each includes square thumbnails, a guide and an editable definition. The migration baseline is 1.0.0
 for every visual. Each visual is an independently described resource; bundle publication is a delivery convenience.
 
 ## Check and export
@@ -23,14 +23,10 @@ references, metadata, thumbnail ownership and the pinned migration provenance ki
 Default audio bindings are authored in each definition. Export and release builds combine them with the scene notes and thresholds in `catalog/audio-choreography.json` to produce the existing v2 audio report.
 Published v0 visual descriptors remain immutable. The v1 schema can describe a work separately from its rendering definition.
 
-`export` writes 117 owned files in the existing Pages layout: 57 source definitions,
-57 thumbnails, and `selection.json`, `audio-mapping-v2.json`, `order.json`. It checks
+`export` writes the source definitions, referenced thumbnails and catalog files in the existing Pages layout. It checks
 and stages all inputs first, preserves bytes and sets file permissions to 0644.
 It does not build Pages, delete its files, change its runtime, or install on devices.
-To prove equivalence, export into a clean Pages checkout at the commit recorded in
-`tests/migration-baseline.json`, run its `build_catalog.py`, and check for zero diff.
-The six engine fixtures remain owned by Pages and keep their positions in the
-complete 63-entry order.
+The six engine fixtures remain owned by Pages and are included in the complete order.
 
 ## Repository layout
 
@@ -38,6 +34,7 @@ complete 63-entry order.
 - `visuals/<slug>/visual.json`: that resource's identity, version, publisher, tier, license, hash, provenance kind and thumbnail names.
 - `visuals/<slug>/CHANGELOG.md` and `LICENSE`: the work's own version history and license.
 - `visuals/<slug>/resource.json` in release bundles: generated complete resource descriptor, including every required file and digest.
+- `visuals/<slug>/guide.md`: how to start the work and use its main controls. My Visuals opens it from Device → Guide.
 - `visuals/<slug>/thumbnails/`: the work's catalog covers. Optional playback inputs live under `media/` beside their slot index.
 - `catalog/`: selection, audio choreography and complete order keyed by scene ID.
 - `schemas/`: metadata schema and draft resource descriptor schema.

@@ -2,6 +2,7 @@
 
 ## [1.0.3]
 
+- Add a Guide and square covers.
 - The portable work includes its metadata, license and available covers.
 
 ## [1.0.2]

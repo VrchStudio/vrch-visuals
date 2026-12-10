@@ -71,126 +71,6 @@
       }
     },
     {
-      "scene_id": "vrch.halftone-dot",
-      "role": "filter-dot-screen",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Dot shape gains mass on low energy.",
-        "mid": "Tone contrast follows sustained musical body.",
-        "high": "Dot density adds crisp surface detail.",
-        "onset": "A brief shape accent articulates transients.",
-        "spatial_scope": "Individual halftone cells.",
-        "strong_input_limit": "Paper and source form stay visible."
-      }
-    },
-    {
-      "scene_id": "vrch.halftone-circle",
-      "role": "filter-concentric-screen",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Ring width breathes with low-frequency mass.",
-        "mid": "Phase drifts across the rings with musical body.",
-        "high": "Ring count adds fine concentric detail.",
-        "onset": "A short phase ripple marks transients.",
-        "spatial_scope": "Concentric bands, not frame luminance.",
-        "strong_input_limit": "Ink, paper and image tone remain distinct."
-      }
-    },
-    {
-      "scene_id": "vrch.halftone-line",
-      "role": "filter-line-screen",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Line weight grows with low energy.",
-        "mid": "The line field travels with sustained mid energy.",
-        "high": "Spacing opens to reveal fine source detail.",
-        "onset": "A short angle articulation marks attacks.",
-        "spatial_scope": "Directional print lines.",
-        "strong_input_limit": "The source remains recognizable between lines."
-      }
-    },
-    {
-      "scene_id": "vrch.graphic-pen",
-      "role": "filter-etched-motion",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Stroke scale gains weight with the low band.",
-        "mid": "Stroke direction turns slowly with musical body.",
-        "high": "Roughness reveals fine paper texture.",
-        "onset": "A short contrast accent sharpens an attack.",
-        "spatial_scope": "Hatched strokes and paper grain.",
-        "strong_input_limit": "No random whole-image shaking."
-      }
-    },
-    {
-      "scene_id": "vrch.stamp",
-      "role": "filter-threshold-print",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Ink coverage grows through the source tones and releases with low-frequency mass.",
-        "mid": "The printed contour gains a bounded spread.",
-        "high": "Fixed paper grain strengthens with upper-frequency detail.",
-        "onset": "The ink briefly shifts against the centered source, then returns to registration.",
-        "spatial_scope": "Printed regions derived from source tone.",
-        "strong_input_limit": "Paper and silhouette do not disappear."
-      }
-    },
-    {
       "scene_id": "vrch.bitmap",
       "role": "filter-pixel-quantization",
       "signal_ids": [
@@ -212,30 +92,6 @@
         "onset": "A brief quantization accent marks attacks.",
         "spatial_scope": "Pixel cells and local dither.",
         "strong_input_limit": "The source remains readable; pixel detail never reaches the minimum clamp."
-      }
-    },
-    {
-      "scene_id": "vrch.patchwork",
-      "role": "filter-segmented-motion",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Broad strip structure responds to low energy.",
-        "mid": "Block segmentation follows musical body.",
-        "high": "Seams gain fine surface definition.",
-        "onset": "Segments shift briefly on attacks.",
-        "spatial_scope": "Independent patchwork cells.",
-        "strong_input_limit": "Offsets stay bounded and never displace the entire frame."
       }
     },
     {
@@ -284,54 +140,6 @@
         "onset": "Local fragments separate briefly on attacks.",
         "spatial_scope": "The authored horizontal band only.",
         "strong_input_limit": "The untouched source remains visible outside the band."
-      }
-    },
-    {
-      "scene_id": "vrch.path-blur-dissolve",
-      "role": "filter-directed-trail",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Trail length breathes with low-frequency mass.",
-        "mid": "The trail direction turns smoothly.",
-        "high": "Dissolve texture gains detail.",
-        "onset": "Blur mix receives a short carried-motion accent.",
-        "spatial_scope": "Directional paths derived from local image grain.",
-        "strong_input_limit": "The original source remains carried through every path."
-      }
-    },
-    {
-      "scene_id": "vrch.channel-shift",
-      "role": "filter-chromatic-direction",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Chromatic separation widens with low energy.",
-        "mid": "The separation direction turns smoothly.",
-        "high": "Edge glow follows upper-frequency detail.",
-        "onset": "A short local separation accent marks attacks.",
-        "spatial_scope": "Source edges and colour channels.",
-        "strong_input_limit": "The centered source channel remains stable."
       }
     },
     {
@@ -408,30 +216,6 @@
       }
     },
     {
-      "scene_id": "vrch.embroidery",
-      "role": "filter-thread-field",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Stitch density grows with low-frequency mass.",
-        "mid": "Thread direction turns gradually with musical body.",
-        "high": "Fibre roughness reveals upper-frequency detail.",
-        "onset": "Thread contrast receives a short accent.",
-        "spatial_scope": "Visible stitches and fabric fibres.",
-        "strong_input_limit": "The fabric and subject do not dim or flash as a whole."
-      }
-    },
-    {
       "scene_id": "vrch.procedural-field",
       "role": "generator-layered-flow",
       "signal_ids": [
@@ -453,30 +237,6 @@
         "onset": "Flow speed receives a short directional impulse.",
         "spatial_scope": "Existing FBM ridges and moving structures.",
         "strong_input_limit": "No uniform field brightness or whole-frame flash."
-      }
-    },
-    {
-      "scene_id": "vrch.image-procedural-composite",
-      "role": "mixer-image-grid",
-      "signal_ids": [
-        "audio.v2.low",
-        "audio.v2.mid",
-        "audio.v2.high",
-        "audio.v2.onset"
-      ],
-      "simple_controls": [
-        "strength",
-        "low",
-        "mid",
-        "high"
-      ],
-      "choreography": {
-        "low": "Grid cells broaden with low-frequency mass.",
-        "mid": "Grid travel follows sustained musical motion.",
-        "high": "Line width reveals fine luminous structure.",
-        "onset": "A moving light sweep receives a short accent.",
-        "spatial_scope": "Grid lines and travelling sweep only.",
-        "strong_input_limit": "The source image remains dominant."
       }
     },
     {

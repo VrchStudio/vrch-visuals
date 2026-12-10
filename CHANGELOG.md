@@ -2,7 +2,11 @@
 
 ## [Unreleased]
 
-- Build any of the 57 visuals from its own directory. Mosaic includes a default source image.
+## [1.2.0]
+
+- Browse 35 Curated, Foundation and Demo visuals with square covers.
+- Read each work’s Guide from the visual package, including offline.
+- Build each visual from its own directory. Mosaic includes a default source image.
 
 - Editing a definition now updates its default audio bindings in the exported catalog.
 

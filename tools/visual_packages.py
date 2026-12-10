@@ -179,6 +179,7 @@ def v1_files(root, slug):
     from visuals import local_file
     base = root/'visuals'/slug
     roles = {'definition.json':'definition', 'visual.json':'metadata', 'CHANGELOG.md':'changelog', 'LICENSE':'license',
+             'guide.md':'guide',
              **{name:section for section,name in SECTIONS.items()}}
     files = []
     for path in sorted(base.rglob('*')):
@@ -195,7 +196,16 @@ def v1_files(root, slug):
 
 
 def check_sections(root, slug, meta, definition):
-    check_work_sections(root/'visuals'/slug, root/'schemas', meta, definition)
+    from PIL import Image
+    from visuals import local_file
+    folder = root/'visuals'/slug
+    check_work_sections(folder, root/'schemas', meta, definition)
+    guide = local_file(folder, 'guide.md').read_text(encoding='utf-8')
+    require(guide.strip(), slug + ': empty guide.md')
+    for name in meta['thumbnails']:
+        with Image.open(folder/'thumbnails'/name) as image:
+            image.load()
+            require(image.width == image.height, slug + ': non-square thumbnail ' + name)
 
 
 def check_work_sections(folder, schemas, meta, definition):

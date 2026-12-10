@@ -2,6 +2,7 @@
 
 ## [1.1.0]
 
+- Add a Guide and square covers.
 - Play with the bundled glass-ribbon image or choose another input.
 
 ## [1.0.1]

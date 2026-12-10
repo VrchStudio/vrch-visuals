@@ -32,6 +32,7 @@ def add_preview(root):
     r.save(work/'treatment.json',{'schema_version':1,'filters':{'contrast':1.15}})
     r.save(work/'controls.json',{'schema_version':1,'simple':['amount']})
     r.save(work/'media/index.json',{'schema_version':1,'items':[{'id':'grid','role':'source-image','path':'media/grid.png','slots':[0]}]})
+    (work/'guide.md').write_text('# Blue Mosaic\n\nChoose a picture for the blue grid.\n')
     (work/'thumbnails').mkdir()
     Image.new('RGB',(4,4),'blue').save(work/'media/grid.png')
     shutil.copyfile(work/'media/grid.png',work/'thumbnails/预览.png')
@@ -54,6 +55,7 @@ class PortableTests(unittest.TestCase):
                 for name in v.read(folder/'visual.json')['thumbnails']:
                     source = v.legacy_thumbnails(ROOT)[name]
                     self.assertEqual(work.read('thumbnails/'+name), source.read_bytes())
+                self.assertEqual(work.read('guide.md'), (folder/'guide.md').read_bytes())
                 self.assertNotIn('resource.json', work.namelist())
                 item = json.loads(work.read('media/index.json'))['items'][0]
                 self.assertEqual(item['slots'], [0])
