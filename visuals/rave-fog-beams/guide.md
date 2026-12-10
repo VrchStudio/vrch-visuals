@@ -8,4 +8,4 @@ Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play
 
 ## Controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance for faster drift in the beams. Watch the change over several seconds.
+Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance for faster drift in the dim fog between the beams. Watch the background texture over several seconds.

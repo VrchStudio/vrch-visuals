@@ -71,7 +71,7 @@
   ],
   "default_bindings": [],
   "quality": {
-    "cost_hint": "low",
+    "cost_hint": "high",
     "profiles": {
       "edge": {
         "variant": "edge",
