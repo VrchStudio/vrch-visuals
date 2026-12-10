@@ -119,6 +119,8 @@
       this.values['audio.v2.flux'] = 0;
       this.values['audio.v2.onset'] = 0;
       this.values['audio.v2.beat'] = 0;
+      this.values['audio.beats.v1.tick'] = 0;
+      this.values['audio.beats.v1.tail'] = 0;
       this.values['external.knock'] = 0;
       this._lastTimeMs = null;
       this._lowBaseline = 0.02;
@@ -129,6 +131,8 @@
       this._v2Ceiling = Math.max(this.config.v2NoiseGate + this.config.v2MinDynamicRange, 0.2);
       this._v2LowBaseline = 0.02;
       this._lastV2BeatMs = -Infinity;
+      this._lastBeatFrameMs = -Infinity;
+      this._beatPending = false;
       this._v2OnsetTarget = 0;
       this._v2FluxBaseline = 0;
       this._v2OnsetFast = 0;
@@ -253,6 +257,17 @@
         this._lastV2BeatMs = now;
         this._v2BeatTarget = 1;
       }
+      // Sample the discrete beat separately from the smoothed v2 trigger.
+      // Slower displays take one decay step per draw; faster displays hold each step.
+      // A beat between accepted draws waits for the next one, as the source sample does.
+      if (this._v2BeatTarget > 0) this._beatPending = true;
+      if (now < this._lastBeatFrameMs || now - this._lastBeatFrameMs >= 1000 / 60 - 1) {
+        this._lastBeatFrameMs = now;
+        const tick = this._beatPending ? 1 : 0;
+        this._beatPending = false;
+        this.values['audio.beats.v1.tick'] = tick;
+        this.values['audio.beats.v1.tail'] = 0.97 * this.values['audio.beats.v1.tail'] + 0.03 * tick;
+      }
       this.values['audio.v2.onset'] = approach(this.values['audio.v2.onset'] || 0, this._v2OnsetTarget, deltaMs, this.config.triggerAttackMs, this.config.triggerDecayMs);
       this.values['audio.v2.beat'] = approach(this.values['audio.v2.beat'] || 0, this._v2BeatTarget, deltaMs, this.config.triggerAttackMs, this.config.triggerDecayMs);
       this._v2OnsetTarget = 0;
@@ -353,6 +368,8 @@
       this._v2Ceiling = Math.max(this.config.v2NoiseGate + this.config.v2MinDynamicRange, 0.2);
       this._v2LowBaseline = 0.02;
       this._lastV2BeatMs = -Infinity;
+      this._lastBeatFrameMs = -Infinity;
+      this._beatPending = false;
       this._v2OnsetTarget = 0;
       this._v2FluxBaseline = 0;
       this._v2OnsetFast = 0;
