@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-hex-halo-ritual",
+  "title": "Hex Halo Ritual",
+  "description": "A six-part halo opens around a bright center and flashes with low notes.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(float n){ return fract(sin(n) * 43758.5453123); }\n    float sdSegment(vec2 p, vec2 a, vec2 b){\n      vec2 pa = p - a, ba = b - a;\n      float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.);\n      return length(pa - ba * h);\n    }\n    float sdRing(vec2 p, float r){ return abs(length(p) - r); }\n    float sdStar6(vec2 p, float r1, float r2){\n      float a = atan(p.y, p.x);\n      float k = cos(3.0 * a);\n      float r = mix(r1, r2, abs(k));\n      return length(p) - r;\n    }\n    vec3 pal(float t){\n      vec3 a = vec3(0.06, 0.03, 0.09);\n      vec3 b = vec3(0.45, 0.35, 0.25);\n      vec3 c = vec3(1.0, 0.9, 0.8);\n      vec3 d = vec3(0.00, 0.14, 0.28);\n      return a + b * cos(6.28318 * (c * t + d));\n    }\n\n    void starterImage(out vec4 fragColor, in vec2 fragCoord) {\n      vec2 uv = (fragCoord - 0.5 * (iResolution.xy)) / min((iResolution.xy).x, (iResolution.xy).y);\n      float t = (iTime);\n      float amp = ((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));\n      float beat = ((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)));\n      float energy = ((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(5))));\n      vec2 p = uv;\n\n      float bass = (starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0));\n      float lowmid = (starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1));\n      float mid = (starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1));\n      float upper = (starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1));\n      float pres = (starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(2));\n      float bril = (starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2));\n      float air = (starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(2));\n\n      float pulse = 0.6 + 1.2 * (uParam_accent) + 0.6 * beat + 0.3 * bass;\n      p *= 1.0 + 0.08 * sin(t * 0.7 + (42.0)) + 0.12 * bass;\n\n      float a0 = 1.04719755;\n      vec2 v1 = vec2(cos(0.0), sin(0.0));\n      vec2 v2 = vec2(cos(a0), sin(a0));\n      vec2 v3 = vec2(cos(2.0*a0), sin(2.0*a0));\n      vec2 v4 = -v1;\n      vec2 v5 = -v2;\n      vec2 v6 = -v3;\n\n      float r = length(p);\n      \n      float ring = sdRing(p, 0.72 + 0.06 * sin(t * 0.6 + (42.0)));\n      float halo = sdRing(p, 1.02 + 0.05 * cos(t * 0.9));\n      float star = sdStar6(p, 0.20, 0.88 + 0.08 * lowmid);\n\n      float lines = 1e5;\n      lines = min(lines, sdSegment(p, v1 * 0.20, v2 * (0.86 + 0.08 * mid)));\n      lines = min(lines, sdSegment(p, v2 * 0.20, v3 * (0.86 + 0.08 * mid)));\n      lines = min(lines, sdSegment(p, v3 * 0.20, v1 * (0.86 + 0.08 * mid)));\n      lines = min(lines, sdSegment(p, v4 * 0.20, v5 * (0.86 + 0.08 * mid)));\n      lines = min(lines, sdSegment(p, v5 * 0.20, v6 * (0.86 + 0.08 * mid)));\n      lines = min(lines, sdSegment(p, v6 * 0.20, v4 * (0.86 + 0.08 * mid)));\n      lines = min(lines, sdSegment(p, v1 * 0.00, v4 * (0.95 + 0.02 * bass)));\n      lines = min(lines, sdSegment(p, v2 * 0.00, v5 * (0.95 + 0.02 * bass)));\n      lines = min(lines, sdSegment(p, v3 * 0.00, v6 * (0.95 + 0.02 * bass)));\n\n      float inner = abs(length(p) - (0.23 + 0.02 * sin(t * 1.7 + (42.0))));\n      float glyph = smoothstep(0.035, 0.0, lines);\n      float glow = smoothstep(0.22, 0.0, ring) + 0.55 * smoothstep(0.12, 0.0, halo);\n      float core = smoothstep(0.11, 0.0, star);\n      float sigil = smoothstep(0.05, 0.0, inner);\n\n      \n      float shimmer = 0.5 + 0.5 * sin(30.0 * r - t * (5.0 + 8.0 * air) + (42.0) * 3.1);\n      float spark = smoothstep(0.985, 1.0, hash(floor((p.x + p.y + t * 0.2 + (42.0)) * 80.0))) * bril;\n      float grain = (hash(floor((p.x * 220.0 + t * 40.0) + (42.0))) - 0.5) * air * 0.18;\n\n      vec3 col = vec3(0.008, 0.006, 0.015);\n      vec3 gold = vec3(1.0, 0.77, 0.34);\n      vec3 violet = vec3(0.58, 0.31, 1.0);\n      vec3 cyan = vec3(0.38, 0.82, 1.0);\n\n      float hue = 0.18 + 0.12 * sin(t * 0.2 + (42.0)) + 0.08 * upper + 0.05 * mid;\n      vec3 base = pal(hue);\n      col += base * (0.12 + 0.25 * energy);\n      col += gold * (1.5 * glyph + 1.1 * core + 0.8 * sigil) * pulse;\n      col += violet * glow * (0.35 + 0.6 * bass + 0.25 * lowmid);\n      col += cyan * (0.30 * shimmer + 0.7 * spark + 0.12 * pres) * smoothstep(1.1, 0.0, r);\n\n      col += 0.15 * exp(-abs(r - 0.72) * 18.0) * gold;\n      col += 0.25 * exp(-abs(r - 1.02) * 10.0) * violet;\n      col += 0.30 * exp(-lines * 35.0) * gold;\n      col += 0.20 * exp(-star * 9.0) * base;\n      col += 0.06 * exp(-r * 2.2) * vec3(0.7, 0.85, 1.0) * (0.4 + amp * 1.2);\n      col += grain;\n\n      float vignette = smoothstep(1.4, 0.2, r);\n      col *= vignette;\n      col = pow(max(col, 0.0), vec3(0.95));\n      fragColor = vec4(col, 1.0);\n    }\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "pulse",
+      "label": "Pulse energy",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Add a steady glow to the decaying pulse."
+    },
+    {
+      "key": "accent",
+      "label": "Pulse",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2.0,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the pulse effect."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.beats.v1.tail",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [
+    {
+      "binding_version": 2,
+      "binding_id": "accent-audio",
+      "param_key": "accent",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 220,
+      "clamp": true
+    }
+  ],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-hex-halo-ritual.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-05-21T03:54:08Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom",
+      "pulse",
+      "accent"
+    ]
+  }
+}

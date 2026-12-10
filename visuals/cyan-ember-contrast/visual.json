@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-cyan-ember-contrast",
+  "title": "Cyan Ember Contrast",
+  "description": "Cool spokes and warm glints radiate from a cut-glass center. Beat accents shift the pattern.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:730498aff42400b32dd7b1c6611ce55a926edf3af87da190d9a874e9781d4a02",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.13d9522217d1503589dd07901350d505"
+      },
+      {
+        "key": "scene:legacy.starter-b7f0bebab617bfe844d9eb80"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-cyan-ember-contrast.webp"
+  ]
+}

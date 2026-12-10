@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-cyan-ember-contrast",
+  "title": "Cyan Ember Contrast",
+  "description": "Cool spokes and warm glints radiate from a cut-glass center. Beat accents shift the pattern.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat ornate(vec2 p,float sc){p*=sc;p.x+=((fract(sin(floor(vrchPhase_advance() * 8.0)) * 437.61) - 0.5) * 1.7)*(.12+sc*.018);p.y-=((fract(sin(floor(vrchPhase_advance() * 8.0)) * 437.61) - 0.5) * 1.7)*(.07+sc*.011);vec2 q=abs(fract(p*.5+.5)-.5)*2.;float a=atan(q.y,q.x),d=length(q);float k=12.+floor(sc)*2.;float ro=abs(sin(a*k+sin(a*3.)*.75));float pet=smoothstep(.34,.02,abs(ro-.48)+abs(d-.55)*.8);float bead=smoothstep(.12,.015,abs(sin(a*k*.5))*.16+abs(d-.72));float stem=smoothstep(.055,.008,abs(q.x*q.y*(q.x-q.y)*9.-.035));float relief=pet*.72+bead*.58+stem*.46;return relief/(1.+d*d*1.2);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))/3.;float hi=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));vec2 p=uv;float rad=length(p);float vign=smoothstep(1.18,.18,rad);float hall=exp(-rad*1.65);vec3 col=vec3(.004,.018,.035)+vec3(.006,.07,.11)*hall;float gold=0.;float shadow=0.;for(int i=0;i<7;i++){float sc=pow(1.42,float(i));float z=ornate(p,sc*(1.+mid*.035));gold+=z/(1.+float(i)*.42);shadow+=smoothstep(.2,.0,abs(z-.16))*.018;}float arch=abs(sin(atan(p.y,p.x)*8.+sin(t*.12)*.04));arch=smoothstep(.045,.005,abs(arch-.7))*smoothstep(1.1,.15,rad);float frame=smoothstep(.035,.004,abs(fract((abs(p.x)+abs(p.y))*5.5)-.18));float glint=pow(max(0.,sin(t*1.8+rad*28.+(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1))*4.)),18.)*hi*.75;vec3 g=vec3(.12,.95,1.0),g2=vec3(1.0,.12,.025);col+=g2*(gold*.42+arch*.22+frame*.12);col+=g*(gold*.62+arch*.38+frame*.22+glint);col-=vec3(shadow);float edge=smoothstep(1.2,.72,rad);col*=vign;col+=g*(uParam_flash)*.48*edge;col+=vec3(.005,.025,.08)*pow(max(0.,1.-rad),4.);col+=vec3(.01,.05,.06)*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "advance",
+      "label": "Pattern advance",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the pattern advance effect."
+    },
+    {
+      "key": "flash",
+      "label": "Flash",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2.0,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the flash effect."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [
+    {
+      "binding_version": 2,
+      "binding_id": "advance-audio",
+      "param_key": "advance",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1.0,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 80,
+      "clamp": true
+    },
+    {
+      "binding_version": 2,
+      "binding_id": "flash-audio",
+      "param_key": "flash",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 155,
+      "clamp": true
+    }
+  ],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-cyan-ember-contrast.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-04T07:11:56Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom",
+      "advance",
+      "flash"
+    ]
+  }
+}

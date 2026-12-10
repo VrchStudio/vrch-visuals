@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-vhs-signal-drift",
+  "title": "VHS Signal Drift",
+  "description": "Thin horizontal bands drift across vertical streaks like a misaligned tape signal.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}vec3 img(vec2 p,float q){float w=n(vec2(p.x*3.+q*1.7,p.y*18.-q));float scan=.84+.16*sin(p.y*(iResolution.xy).y*3.14159);float band=exp(-abs(p.y-(n(vec2(floor(p.y*9.),q))-.5)*.025)*90.);float warp=(n(vec2(p.y*7.,q*.7))-.5)*.018*(.25+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))*2.);p.x+=warp+sin(p.y*11.+q)*.006;vec2 z=p*vec2(1.7,1.);float a=sin(z.x*5.3+sin(z.y*3.+q)*1.4),b=cos(z.y*7.-z.x*2.+q*.4);float glow=exp(-(a*a+b*b)*2.2);vec3 col=vec3(.025,.055,.08)+vec3(.03,.16,.25)*glow;col+=vec3(.34,.04,.12)*exp(-abs(a)*7.)+vec3(.02,.28,.17)*exp(-abs(b)*8.);col*=scan*(.7+.3*w);col+=vec3(.16,.08,.03)*band*(.3+(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0))*2.);return col;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float pulse=clamp(hi*.85+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.9,0.,1.);float seg=floor((p.y+.5)*34.);float gate=step(.72,hash(vec2(seg,floor((iTime)*18.))));float glitch=gate*pulse;float shift=(n(vec2(seg,(iTime)*10.))-.5)*.22*glitch;vec3 col=img(p+vec2(shift,0.),(iTime)*.35);col.r=img(p+vec2(shift+.018*glitch,0.),(iTime)*.35).r;col.b=img(p+vec2(shift-.025*glitch,0.),(iTime)*.35).b;float stripes=step(.42,fract((p.y+shift)*(iResolution.xy).y*.11))*glitch;col+=vec3(.45,.12,.04)*stripes;float tear=step(.93,hash(vec2(floor(p.x*80.),floor((iTime)*24.))))*pulse;col+=vec3(.55,.32,.08)*tear;float vign=smoothstep(1.18,.28,length(p));col*=vign;col+=vec3(n(fragCoord+(iTime)*40.)-.5)*.035;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-vhs-signal-drift.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-31T04:08:04Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

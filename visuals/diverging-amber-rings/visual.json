@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-diverging-amber-rings",
+  "title": "Diverging Amber Rings",
+  "description": "Fine amber circles diverge and overlap on a dark field.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:758bec04573455ea49508157eff85b024880ee75ffcdf9734a0b55647e937772",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.06ba23be696e528b852e6dff17f5f590"
+      },
+      {
+        "key": "scene:legacy.starter-65d56700650b1151423450c4"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-diverging-amber-rings.webp"
+  ]
+}

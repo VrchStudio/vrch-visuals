@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-brighter-gem-shimmer",
+  "title": "Brighter Gem Shimmer",
+  "description": "A regular grid of small gems catches shifting flecks of color and light.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:7732db7923c43a9e5dbe6a561ee313a01a76aca99c633846c8472c7a01df7e2a",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.d0b6ef4e58955afdbcc8da6cc08d1346"
+      },
+      {
+        "key": "scene:legacy.starter-cc51d6a4644dc16d75c6ead5"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-brighter-gem-shimmer.webp"
+  ]
+}

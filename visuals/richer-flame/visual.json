@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-richer-flame",
+  "title": "Richer Flame",
+  "description": "A column of hot color ripples sideways in jagged bands.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:75a135e5123d2329f7f88a2ecf30570e30bb3085b6c2089c4e8a0918bc06bdcf",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.2e287344b6ef5dfb8695f0ee9e0eed06"
+      },
+      {
+        "key": "scene:legacy.starter-a7ff485ee080e7962a53209b"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-richer-flame.webp"
+  ]
+}

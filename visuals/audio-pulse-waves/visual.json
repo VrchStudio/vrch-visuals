@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-audio-pulse-waves",
+  "title": "Audio Pulse Waves",
+  "description": "Blue wave lines bend across a dark field. Beat accents travel from line to line.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:183e6d5cb65151aa3737d139fb45dabb7d5dec9547b0378a2473aca43b856d8e",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ae60f51f06135e4faef53b6ada7e4dbd"
+      },
+      {
+        "key": "scene:legacy.starter-95eacb6da66784971221766c"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-audio-pulse-waves.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-music-collapse",
+  "title": "Music Collapse",
+  "description": "A black-and-white checkerboard folds and bends across the frame.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:143be81e887ea9f21345a8fc5a818fe12a66148e0ca1552865f4e33b6e2b9ada",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.6faadb37412659648ae856989c54ff9d"
+      },
+      {
+        "key": "scene:legacy.starter-0453f6af3ba3128fa000bf80"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-music-collapse.webp"
+  ]
+}

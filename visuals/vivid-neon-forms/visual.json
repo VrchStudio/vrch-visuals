@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-vivid-neon-forms",
+  "title": "Vivid Neon Forms",
+  "description": "Bright outlined polygons overlap in a moving field of cyan, pink and yellow.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:cff605e805710090050a666e926f9771859efdc9b0d7840584103d188a018b24",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.8aee57614e1b538aa807114bbf16c644"
+      },
+      {
+        "key": "scene:legacy.starter-c94e15728322e5a5d728541b"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-vivid-neon-forms.webp"
+  ]
+}

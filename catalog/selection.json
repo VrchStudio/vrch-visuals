@@ -20,6 +20,12 @@
       "empty": "No demos."
     },
     {
+      "id": "other",
+      "label": "Other",
+      "description": "More official visuals.",
+      "empty": "No other visuals."
+    },
+    {
       "id": "library",
       "label": "My Library",
       "description": "Your saved visuals, favorites and recent choices.",
@@ -262,6 +268,391 @@
       "collection": "demos",
       "group": "body",
       "thumbnail": "scenes/v1/thumbnails/selector-vrch.body-reveal.webp"
+    },
+    {
+      "scene_id": "user.vp-amber-kaleidoscope",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-amber-kaleidoscope.webp"
+    },
+    {
+      "scene_id": "user.vp-amplified-audio-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-amplified-audio-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-audio-depth",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-audio-depth.webp"
+    },
+    {
+      "scene_id": "user.vp-audio-glitch-field",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-audio-glitch-field.webp"
+    },
+    {
+      "scene_id": "user.vp-audio-pulse-waves",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-audio-pulse-waves.webp"
+    },
+    {
+      "scene_id": "user.vp-audio-reactive-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-audio-reactive-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-beat-tiles",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-beat-tiles.webp"
+    },
+    {
+      "scene_id": "user.vp-black-hole-core",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-black-hole-core.webp"
+    },
+    {
+      "scene_id": "user.vp-blooming-flower-mosaic",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-blooming-flower-mosaic.webp"
+    },
+    {
+      "scene_id": "user.vp-bounce-collision",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-bounce-collision.webp"
+    },
+    {
+      "scene_id": "user.vp-brighter-gem-shimmer",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-brighter-gem-shimmer.webp"
+    },
+    {
+      "scene_id": "user.vp-chromatic-bloom",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-chromatic-bloom.webp"
+    },
+    {
+      "scene_id": "user.vp-chromatic-octopus",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-chromatic-octopus.webp"
+    },
+    {
+      "scene_id": "user.vp-chromatic-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-chromatic-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-clear-crystal-core",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-clear-crystal-core.webp"
+    },
+    {
+      "scene_id": "user.vp-clear-flow",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-clear-flow.webp"
+    },
+    {
+      "scene_id": "user.vp-crayon-jitter-field",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-crayon-jitter-field.webp"
+    },
+    {
+      "scene_id": "user.vp-crimson-thorn-slime",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-crimson-thorn-slime.webp"
+    },
+    {
+      "scene_id": "user.vp-crt-signal-rupture",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-crt-signal-rupture.webp"
+    },
+    {
+      "scene_id": "user.vp-cyan-ember-contrast",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-cyan-ember-contrast.webp"
+    },
+    {
+      "scene_id": "user.vp-cyber-coral-palace",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-cyber-coral-palace.webp"
+    },
+    {
+      "scene_id": "user.vp-datamosh-street",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-datamosh-street.webp"
+    },
+    {
+      "scene_id": "user.vp-deformed-audio-orb",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-deformed-audio-orb.webp"
+    },
+    {
+      "scene_id": "user.vp-diverging-amber-rings",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-diverging-amber-rings.webp"
+    },
+    {
+      "scene_id": "user.vp-energy-sphere-repair",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-energy-sphere-repair.webp"
+    },
+    {
+      "scene_id": "user.vp-expanded-cable-network",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-expanded-cable-network.webp"
+    },
+    {
+      "scene_id": "user.vp-fever-dream-repair",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-fever-dream-repair.webp"
+    },
+    {
+      "scene_id": "user.vp-floating-music-circles",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-floating-music-circles.webp"
+    },
+    {
+      "scene_id": "user.vp-fluorescent-gearflow",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-fluorescent-gearflow.webp"
+    },
+    {
+      "scene_id": "user.vp-fracture-matrix",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-fracture-matrix.webp"
+    },
+    {
+      "scene_id": "user.vp-fractured-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-fractured-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-ghost-stickmen",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-ghost-stickmen.webp"
+    },
+    {
+      "scene_id": "user.vp-gradient-louvers",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-gradient-louvers.webp"
+    },
+    {
+      "scene_id": "user.vp-hex-halo-ritual",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-hex-halo-ritual.webp"
+    },
+    {
+      "scene_id": "user.vp-independent-dot-rhythm",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-independent-dot-rhythm.webp"
+    },
+    {
+      "scene_id": "user.vp-independent-line-drift",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-independent-line-drift.webp"
+    },
+    {
+      "scene_id": "user.vp-independent-totems",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-independent-totems.webp"
+    },
+    {
+      "scene_id": "user.vp-infinite-tunnel-flow",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-infinite-tunnel-flow.webp"
+    },
+    {
+      "scene_id": "user.vp-iridescent-film-geometry",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-iridescent-film-geometry.webp"
+    },
+    {
+      "scene_id": "user.vp-iridescent-hologram",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-iridescent-hologram.webp"
+    },
+    {
+      "scene_id": "user.vp-iridescent-shimmer-weave",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-iridescent-shimmer-weave.webp"
+    },
+    {
+      "scene_id": "user.vp-kaleidoscopic-tiles",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-kaleidoscopic-tiles.webp"
+    },
+    {
+      "scene_id": "user.vp-laser-contours",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-laser-contours.webp"
+    },
+    {
+      "scene_id": "user.vp-layered-amber-field",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-layered-amber-field.webp"
+    },
+    {
+      "scene_id": "user.vp-liquid-neon-forms",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-liquid-neon-forms.webp"
+    },
+    {
+      "scene_id": "user.vp-mirage",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-mirage.webp"
+    },
+    {
+      "scene_id": "user.vp-more-blooming-flowers",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-more-blooming-flowers.webp"
+    },
+    {
+      "scene_id": "user.vp-moroccan-tile-dance",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-moroccan-tile-dance.webp"
+    },
+    {
+      "scene_id": "user.vp-music-collapse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-music-collapse.webp"
+    },
+    {
+      "scene_id": "user.vp-neon-pulse-mandala",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-neon-pulse-mandala.webp"
+    },
+    {
+      "scene_id": "user.vp-neon-thorns",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-neon-thorns.webp"
+    },
+    {
+      "scene_id": "user.vp-nested-kaleidoscope",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-nested-kaleidoscope.webp"
+    },
+    {
+      "scene_id": "user.vp-parallax-field",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-parallax-field.webp"
+    },
+    {
+      "scene_id": "user.vp-peacock-feather-radiance",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-peacock-feather-radiance.webp"
+    },
+    {
+      "scene_id": "user.vp-phosphor-lissajous",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-phosphor-lissajous.webp"
+    },
+    {
+      "scene_id": "user.vp-prismatic-light-flow",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-prismatic-light-flow.webp"
+    },
+    {
+      "scene_id": "user.vp-pulse-mirror-burst",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-pulse-mirror-burst.webp"
+    },
+    {
+      "scene_id": "user.vp-radiant-gem-kaleidoscope",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-radiant-gem-kaleidoscope.webp"
+    },
+    {
+      "scene_id": "user.vp-rave-fog-beams",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-rave-fog-beams.webp"
+    },
+    {
+      "scene_id": "user.vp-reactive-feather-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-reactive-feather-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-reactive-green-veins",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-reactive-green-veins.webp"
+    },
+    {
+      "scene_id": "user.vp-reactive-line-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-reactive-line-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-reactive-pulse",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-reactive-pulse.webp"
+    },
+    {
+      "scene_id": "user.vp-ribbon-oil-shimmer",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-ribbon-oil-shimmer.webp"
+    },
+    {
+      "scene_id": "user.vp-richer-flame",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-richer-flame.webp"
+    },
+    {
+      "scene_id": "user.vp-rotating-brush-flowers",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-rotating-brush-flowers.webp"
+    },
+    {
+      "scene_id": "user.vp-rotating-center-flower",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-rotating-center-flower.webp"
+    },
+    {
+      "scene_id": "user.vp-seamless-ripple-field",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-seamless-ripple-field.webp"
+    },
+    {
+      "scene_id": "user.vp-shader-line-repair",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-shader-line-repair.webp"
+    },
+    {
+      "scene_id": "user.vp-smooth-filament-field",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-smooth-filament-field.webp"
+    },
+    {
+      "scene_id": "user.vp-soap-wool-formation",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-soap-wool-formation.webp"
+    },
+    {
+      "scene_id": "user.vp-stable-filaments",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-stable-filaments.webp"
+    },
+    {
+      "scene_id": "user.vp-stronger-sand-resonance",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-stronger-sand-resonance.webp"
+    },
+    {
+      "scene_id": "user.vp-three-d-floral-depth",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-three-d-floral-depth.webp"
+    },
+    {
+      "scene_id": "user.vp-vhs-signal-drift",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-vhs-signal-drift.webp"
+    },
+    {
+      "scene_id": "user.vp-vivid-neon-forms",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-vivid-neon-forms.webp"
+    },
+    {
+      "scene_id": "user.vp-whirling-petal-dance",
+      "collection": "other",
+      "thumbnail": "scenes/v1/thumbnails/selector-user.vp-whirling-petal-dance.webp"
     }
   ]
 }

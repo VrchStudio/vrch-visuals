@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-peacock-feather-radiance",
+  "title": "Peacock Feather Radiance",
+  "description": "Gold and cyan loops intersect in a bright, feather-like repeating pattern.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float PI=3.14159265359;mat2 R(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}float E(vec2 p,vec2 q){return length(p/q)-1.;}float N(vec2 p){return fract(sin(dot(p,vec2(41.7,113.1)))*43758.5);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec2 p=uv;float beat=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(0)));float op=.88+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1)))*.46+beat*.15;vec3 col=vec3(.001,.003,.006);float vign=1.-smoothstep(.45,1.05,length(uv));col+=vec3(.002,.008,.012)*(vign+.25);for(int k=0;k<6;k++){float fr=float(k);float rad=.13+fr*.155;for(int j=0;j<18;j++){float fj=float(j);float a=fj*PI*2./18.+fr*.19;vec2 e=vec2(cos(a),sin(a));float rr=rad*op*(1.+.025*sin((iTime)*.7+fj));vec2 q=p-e*rr;q=R(-a)*q;float widen=.075+.012*fr;float tail=E(q-vec2(-.11,0.),vec2(.34,widen));float halo=exp(-max(tail,0.)*18.)*.32;float eye=E(q-vec2(.11,0.),vec2(.115,.073));float ring=exp(-abs(eye)*24.);float outer=exp(-abs(E(q-vec2(.11,0.),vec2(.142,.094)))*17.);float inner=exp(-abs(E(q-vec2(.11,0.),vec2(.085,.052)))*29.);float core=exp(-length((q-vec2(.11,0.))/vec2(.035,.027))*6.);float edge=exp(-abs(tail)*38.)*.8;float phase=.5+.5*sin(fj*2.7+fr*.8);vec3 teal=vec3(.015,.72,.48),cobalt=vec3(.01,.22,.95),gold=vec3(1.,.58,.06);col+=teal*(halo+edge)*(.45+.35*phase);col+=gold*outer*(.7+.2*phase);col+=cobalt*ring*(.8+.2*sin(fr+fj));col+=teal*inner*(.75+.25*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2))));col+=gold*core*(1.1+.8*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1))));col+=cobalt*exp(-length(q-vec2(.11,0.))*42.)*.22;}}float grain=(N(uv*vec2(900.,700.)+(iTime))-.5)*(.025+.12*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3))));col+=grain;col*=.82+vign*.9;col+=vec3(.01,.025,.04)*pow(max(0.,1.-length(uv)*1.25),3.);fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "high",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-peacock-feather-radiance.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-30T03:40:58Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

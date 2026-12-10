@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-liquid-neon-forms",
+  "title": "Liquid Neon Forms",
+  "description": "Bright soft-edged forms drift, pulse and gather into loose clusters.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float z=0.,a=.5;for(int i=0;i<4;i++){z+=a*n(p);p*=2.03;a*=.5;}return z;}float tube(vec2 p,float k,float phase,float breath){float d=9.;for(int j=0;j<4;j++){float x=float(j)-1.5;float y=.18*sin(x*3.1+k+phase)+.08*sin(x*8.-k*1.7);vec2 z=p-vec2(x*.27,y);float rr=.043+.012*sin(k+x*2.);d=min(d,length(z)-rr);p=vec2(p.x*.82-p.y*.12,p.x*.12+p.y*.82);}return d;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(.04,.8,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),mid=smoothstep(.02,.8,((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1))));float pulse=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.07;vec2 p=uv/pulse;p*=1.+.04*sin((iTime)*.7);float d=9.;for(int i=0;i<7;i++){float a=float(i)*.897+sin((iTime)*.18)*.14;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));vec2 z=R*p;d=min(d,tube(z,(iTime)*(.75+mid*.22)+float(i)*.9,float(i)*1.7,low));}float glow=exp(-max(d,0.)*38.);float core=1.-smoothstep(-.018,.018,d);float halo=exp(-abs(d)*10.);float at=fb(uv*3.2+vec2((iTime)*.025,-(iTime)*.018));float ph=(iTime)*.12+mid*.28;vec3 col=.5+.5*cos(6.28318*(vec3(.02,.34,.66)+ph+vec3(0,.12,.24)));col*=glow*1.25+core*1.8+halo*.09;col+=vec3(.01,.015,.035)*at;float sparks=pow(max(0.,n(uv*48.+(iTime)*2.)-.72),5.)*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.7;col+=vec3(.1,.35,1.)*sparks;float vig=1.-smoothstep(.55,1.1,length(uv));col*=vig;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-liquid-neon-forms.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-31T03:32:17Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

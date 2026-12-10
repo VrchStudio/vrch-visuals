@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-smooth-filament-field",
+  "title": "Smooth Filament Field",
+  "description": "Bands of fine cyan contours breathe around a dark center and pulse on beats.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:00705dff65f09d43ee75f3fac03f321426c3faf5d050d5531acbed97d016ba7b",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ef3f1be0ab595ec88f36a905d928f405"
+      },
+      {
+        "key": "scene:legacy.starter-ae6b08be5e90553dd7c39f9f"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-smooth-filament-field.webp"
+  ]
+}

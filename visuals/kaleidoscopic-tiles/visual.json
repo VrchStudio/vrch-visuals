@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-kaleidoscopic-tiles",
+  "title": "Kaleidoscopic Tiles",
+  "description": "Layered tiles rotate into a symmetrical rosette and change color with the music.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:b3dcda4c0753ca8faf148d3714e997e8011f8ede7aad346e3d486a21aa45d466",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.10e0ba8f8f375a41ad15680ac431e301"
+      },
+      {
+        "key": "scene:legacy.starter-2bd3742ddbf1719d15b7bff7"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-kaleidoscopic-tiles.webp"
+  ]
+}

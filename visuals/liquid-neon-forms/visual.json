@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-liquid-neon-forms",
+  "title": "Liquid Neon Forms",
+  "description": "Bright soft-edged forms drift, pulse and gather into loose clusters.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:aee8f34a3e19c21bef456bba73867d349fcdf353b3f112ac1ee3bbc146e11e59",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.a04f2ef52d8151f7ab346803828495ba"
+      },
+      {
+        "key": "scene:legacy.starter-985247ab3d2d2de5ee913220"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-liquid-neon-forms.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-chromatic-bloom",
+  "title": "Chromatic Bloom",
+  "description": "A glowing red rosette opens and contracts against a dark background.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:92000b15797b8d27716e992d6e523154117bd3fd678afcc43876cea77d61c69d",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.1071f4b53f7852649fcc511b299b143c"
+      },
+      {
+        "key": "scene:legacy.starter-762fd8fb2742839c9d43659a"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-chromatic-bloom.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-datamosh-street",
+  "title": "Datamosh Street",
+  "description": "The picture breaks into horizontal strips of shifting color, like a damaged video signal.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:9c64e96ebbd1359733c4a5198a4aa5b21b673191992ff9b5d54eebe4f6bdb785",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.4cdfa073313e5467a7d444fa14960277"
+      },
+      {
+        "key": "scene:legacy.starter-0b61ce8c29e8ced2ed0d15b9"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-datamosh-street.webp"
+  ]
+}

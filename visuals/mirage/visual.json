@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-mirage",
+  "title": "Mirage",
+  "description": "A soft, layered flower rises out of a shifting field of light.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:cb94565dd5362f93bb4a3e83723f107da9e4878a9932b806485027012a541a6d",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.4e4d363e575d5b15bdddc2621844da68"
+      },
+      {
+        "key": "scene:legacy.starter-b8d39ce18057286916061bd2"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-mirage.webp"
+  ]
+}

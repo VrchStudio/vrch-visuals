@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-iridescent-hologram",
+  "title": "Iridescent Hologram",
+  "description": "Bands of rainbow light slide across a repeating holographic pattern.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:1c9c411b2448b3bb4d1d45329f8a9793c7598cf12a0767efff9bc259afd2e29f",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.e1b02042d72653a6aa34a9847b4c39de"
+      },
+      {
+        "key": "scene:legacy.starter-19048c4646657a74cd173550"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-iridescent-hologram.webp"
+  ]
+}

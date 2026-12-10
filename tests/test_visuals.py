@@ -27,11 +27,25 @@ class VisualsTests(unittest.TestCase):
         path.write_text(json.dumps(data))
 
     def test_baseline(self):
-        self.assertEqual(visuals.check(self.root), {'definitions':35,'thumbnails':48,'order':41,'selected':35,'choreography':10,'export_files':86})
+        self.assertEqual(visuals.check(self.root), {'definitions':112,'thumbnails':125,'order':118,'selected':112,'choreography':10,'export_files':240})
         baseline = visuals.read(self.root / 'tests/migration-baseline.json')['visuals']
-        for path in (self.root / 'visuals').glob('*/definition.json'):
-            sid = visuals.read(path)['scene_id']
-            self.assertEqual(visuals.sha(path), baseline[sid]['sha256'])
+        definitions = {visuals.read(path)['scene_id']: path
+                       for path in (self.root / 'visuals').glob('*/definition.json')}
+        retained = definitions.keys() & baseline.keys()
+        self.assertEqual(len(retained), 35)
+        for sid in retained:
+            self.assertEqual(visuals.sha(definitions[sid]), baseline[sid]['sha256'])
+
+        selected = visuals.read(self.root / 'catalog/selection.json')['items']
+        other = [row['scene_id'] for row in selected if row['collection'] == 'other']
+        self.assertEqual(len(other), 77)
+        ancestors = []
+        for sid in other:
+            folder = definitions[sid].parent
+            metadata = visuals.read(folder / 'visual.json')
+            ancestors.extend(ref['key'] for ref in metadata['provenance']['derived_from']
+                             if ref['key'].startswith('visual:local.'))
+        self.assertEqual(len(set(ancestors)), 77)
 
     def test_hash_change_rejected(self):
         self.change('visuals/bitmap/definition.json', lambda d: d.update(title='Changed'))

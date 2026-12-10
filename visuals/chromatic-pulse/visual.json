@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-chromatic-pulse",
+  "title": "Chromatic Pulse",
+  "description": "Fine luminous contours fold into a moving, pulsating field.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:7800820595ed61c6edb493d3de8ea5d0852cf43b5c0a8d0f437643690b5cb0d5",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ee85eacc5c985dbcbc5b4a167ea2cbc5"
+      },
+      {
+        "key": "scene:legacy.starter-c5cee400fe6dd131bdc4f76f"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-chromatic-pulse.webp"
+  ]
+}

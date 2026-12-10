@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-neon-pulse-mandala",
+  "title": "Neon Pulse Mandala",
+  "description": "A bright green center radiates through a spiked violet halo. Bass and hits brighten the pulse.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:d1d0e815afe60c5e0d41bcc3a02b6285f5a3f6a591fe72c1cf1b77da37b718ba",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.7c3f3ce1041352969d9fa6eb6184274f"
+      },
+      {
+        "key": "scene:legacy.starter-aabbbd8f8955e9904ed26943"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-neon-pulse-mandala.webp"
+  ]
+}

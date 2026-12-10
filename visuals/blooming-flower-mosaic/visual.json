@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-blooming-flower-mosaic",
+  "title": "Blooming Flower Mosaic",
+  "description": "Colored daisies pack the screen into a moving mosaic of small petals and bright centers.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:652942a573aa6826f222ea938a0f4e25c86a68aebaa3ddaebc99ffff1f59e0b0",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.c5b87dd7e5e7523eb6c282a0fc09eb45"
+      },
+      {
+        "key": "scene:legacy.starter-09c9046a8e236a5692b862dd"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-blooming-flower-mosaic.webp"
+  ]
+}

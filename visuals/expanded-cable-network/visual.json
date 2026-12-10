@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-expanded-cable-network",
+  "title": "Expanded Cable Network",
+  "description": "Bright cables cross a fine grid. Beat accents alter their paths and send light through them.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:a3d1b8e6516c84f68c082f49b196e0f1bbf1f25232f0c282c4e13cefbba6e476",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.b2ab5852b1b25c148deb2b931f5bea4c"
+      },
+      {
+        "key": "scene:legacy.starter-10776bf098ecbdb9c1aa67ab"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-expanded-cable-network.webp"
+  ]
+}

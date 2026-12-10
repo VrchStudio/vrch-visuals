@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-infinite-tunnel-flow",
+  "title": "Infinite Tunnel Flow",
+  "description": "Colored tunnel walls converge on a dark opening. Bass drives the depth and hits change the layout.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:de47e2a9ffd990b4cd9a7567521b8a54f53cdedbf8bd2245072aefd33fa944a5",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.1b8ce1edd71d5b9e9de017a6883f2860"
+      },
+      {
+        "key": "scene:legacy.starter-bd0f989173088972ba729649"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-infinite-tunnel-flow.webp"
+  ]
+}

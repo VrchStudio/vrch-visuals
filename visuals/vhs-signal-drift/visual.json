@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-vhs-signal-drift",
+  "title": "VHS Signal Drift",
+  "description": "Thin horizontal bands drift across vertical streaks like a misaligned tape signal.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:36273e86b3a9757ac0c062885473b27fd6dea2d5ea93fe6726e7e9152ed4e721",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.0308ac0d623c5c318277854bf8200328"
+      },
+      {
+        "key": "scene:legacy.starter-5179024b5bf2d0f27a3a1eaa"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-vhs-signal-drift.webp"
+  ]
+}

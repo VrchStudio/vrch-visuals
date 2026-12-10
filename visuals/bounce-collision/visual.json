@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-bounce-collision",
+  "title": "Bounce Collision",
+  "description": "Bright shapes drift across diagonal streaks. Bass swells their halos and beat accents push the shapes apart.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:9d0e39f5a569241680a8c2a05225469341e032360c475ff84fb3691f95a88d8e",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.d55f0282caa05904b3c657c395397515"
+      },
+      {
+        "key": "scene:legacy.starter-b505b1c4ba5ae6b0027326e2"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-bounce-collision.webp"
+  ]
+}

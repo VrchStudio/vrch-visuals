@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-crayon-jitter-field",
+  "title": "Crayon Jitter Field",
+  "description": "Jagged golden strokes form a woven field. Beats add bright flecks between the marks.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+1.),q.x),q.y);}\nfloat fb(vec2 p){float z=0.,a=.5;for(int i=0;i<4;i++){z+=a*n(p);p=p*2.03+17.1;a*=.5;}return z;}\nmat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float beat=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*(.025+.065*(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)));float amp=.012+.045*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));vec2 wob=vec2(fb(p*5.+(iTime)*.3),fb(p*5.-(iTime)*.23))-.5;p+=wob*amp+sin(p.yx*19.+(iTime)*3.)*beat;vec3 col=vec3(.004,.003,.006);float ink=0.;float hot=0.;\nfor(int i=0;i<9;i++){float fi=float(i);float a=-1.15+fi*.29+sin(fi*4.7)*.035;vec2 q=rot(a)*p;float sc=10.+mod(fi,3.)*3.5;q*=sc;q+=vec2(fi*2.31,-fi*1.77)+vec2((iTime)*(.05+fi*.009),-(iTime)*.035);float rough=fb(q*.72+vec2((iTime)*.16,-(iTime)*.11));float bend=(rough-.5)*(.18+.5*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))))+sin(q.x*1.7+rough*5.)*.035;float z=fract(q.y+bend);float d=abs(z-.5);float w=.055+.025*n(q*1.8+fi);float line=1.-smoothstep(w,w+.045,d);float grain=.55+.65*fb(q*2.2+fi*9.);line*=grain;ink+=line*.8;hot+=line*(.35+.65*n(q*.6));}\nfloat edge=1.-smoothstep(.05,.42,abs(ink-1.4));float glow=pow(clamp(ink,0.,2.4),1.7);float phase=(iTime)*.045+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*.12;vec3 pal=vec3(.95,.16,.035)+vec3(.05,.32,.58)*sin(phase+vec3(0.,2.1,4.2));vec3 pal2=vec3(1.0,.66,.08)+vec3(.1,.08,.25)*sin(phase+vec3(1.3,3.1,5.2));col+=pal*glow*.72+pal2*hot*.22;col+=vec3(.9,.12,.025)*edge*.34*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)));float grain=n(p*52.+(iTime)*.8)*.035;col+=grain*vec3(1.,.3,.08);float vig=1.-smoothstep(.6,1.15,length(p));col*=.55+.45*vig;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "medium",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-crayon-jitter-field.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-03T09:17:33Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

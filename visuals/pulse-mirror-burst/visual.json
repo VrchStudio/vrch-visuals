@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-pulse-mirror-burst",
+  "title": "Pulse Mirror Burst",
+  "description": "A ring of mirrored light bursts outward, with spark highlights and beat-driven color changes.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:33c8de7ed4a7d6299f7a5a0e7ab6a054bb567ccd6e18409c94ed902c28eaef31",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.eded93ea93d156bb9204995700baf913"
+      },
+      {
+        "key": "scene:legacy.starter-7c24f82232b450cc20420edb"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-pulse-mirror-burst.webp"
+  ]
+}

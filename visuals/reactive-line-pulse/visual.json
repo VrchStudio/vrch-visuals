@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-reactive-line-pulse",
+  "title": "Reactive Line Pulse",
+  "description": "A bright ribbon of color bends through a grainy field and pulses on hits.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:0c7afd6a6860e466163641d86fbe34c414008d8b150ccea16efae5643416aa9d",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.f3eec2998e9351b2bf819cd69f2f05ab"
+      },
+      {
+        "key": "scene:legacy.starter-d78d21ff4a411e1c9be9fbc9"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-reactive-line-pulse.webp"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-nested-kaleidoscope",
+  "title": "Nested Kaleidoscope",
+  "description": "Fine colored rings and spokes rotate inside a dark kaleidoscope.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat glow(float d,float w){return exp(-abs(d)/w);}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.28,.58)+x*vec3(.9,1.15,1.35)));}\nfloat petal(vec2 p,float n,float rot,float wob){float a=atan(p.y,p.x)+rot;float q=abs(fract(a/(2.*starterPI/n)+.5)-.5)*2.;float rr=length(p);float edge=cos(q*starterPI*.5);float form=rr-(.105+.055*edge*edge+.018*sin(a*n+wob));return form;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);\n float bass=(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)),low=(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0)),mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))*.333,high=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(2)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(2))));\n vec3 col=vec3(0.001,0.002,0.008);float vign=1.-smoothstep(.42,1.05,length(uv));\n float rr=length(uv),aa=atan(uv.y,uv.x);col+=vec3(.004,.002,.012)*exp(-rr*2.4);\n float radii[5];radii[0]=.095;radii[1]=.19;radii[2]=.29;radii[3]=.40;radii[4]=.53;\n float ns[5];ns[0]=13.;ns[1]=11.;ns[2]=9.;ns[3]=7.;ns[4]=5.;\n float sp[5];sp[0]=7.5+high*7.;sp[1]=-4.9-mid*3.;sp[2]=2.8+mid*2.;sp[3]=-1.25-low*.7;sp[4]=.35+bass*.22;\n for(int i=0;i<5;i++){\n  float rad=radii[i],inner=i==0?0.:radii[i-1]+.012,outer=rad+.055+high*.008;\n  float q=clamp((rr-inner)/(outer-inner),0.,1.);float ring=smoothstep(0.,.08,q)*smoothstep(1.,.82,q);\n  float rot=t*sp[i]+sin(t*(.23+float(i)*.07))*0.16+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.045*float(i+1);\n  float seg=abs(sin((aa+rot)*ns[i]*.5));float rays=pow(max(0.,1.-seg),10.-high*4.);\n  float folds=abs(sin((aa+rot)*ns[i]+sin(q*starterPI*3.+t*(.3+float(i)*.13))));\n  float jewel=pow(max(0.,1.-folds),18.)*(.4+.9*mid);\n  vec3 cc=pal(float(i)*.17+q*.18+float(i)*.06);\n  float edge=glow(q-.5,.055+.025*high)*(rays*.8+jewel);\n  float fil=glow(sin((aa+rot)*ns[i]+q*starterPI*4.)*.5, .075)*ring*.18;\n  col+=cc*(edge*ring*(.65+float(i)*.09)+fil);\n  col+=cc*glow(q-.18,.018)*rays*.32;\n }\n float core=length(uv);float star=pow(max(0.,cos(aa*12.+t*8.)),24.)*exp(-core*8.);col+=pal(t*.015)*star*(1.2+high*2.);\n float halo=exp(-rr*rr*18.)*(.04+bass*.22+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.28);col+=vec3(.05,.16,.32)*halo;\n float grain=(hash21(fragCoord+floor(t*24.))-0.5)*.012*(.2+high);col+=grain;\n col*=vign;col=1.-exp(-col*(1.35+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(4)))*.5));fragColor=vec4(col,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-nested-kaleidoscope.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-04T03:00:21Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

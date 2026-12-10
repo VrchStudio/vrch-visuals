@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-parallax-field",
+  "title": "Parallax Field",
+  "description": "Bright layers appear to recede into depth as their center drifts across the frame.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:037bf0dff9d206261c464fc784c06f17336ed1eb4fecb7da12d02a78f226a9b6",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.9258acee25cf5e039709685e215be3a5"
+      },
+      {
+        "key": "scene:legacy.starter-77cc48ca65e2fbd40ad6bc2c"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-parallax-field.webp"
+  ]
+}

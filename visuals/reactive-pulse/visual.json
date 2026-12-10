@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-reactive-pulse",
+  "title": "Reactive Pulse",
+  "description": "A bright central disc pulses inside fine rippling contours and a ring of light.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:283549d3afa4bdc7f68d26f41c7f6ab14bbc6e173339fa0c1ddd04b93a473d1d",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.3c04e52d5786568cb3ad29216c11f7ef"
+      },
+      {
+        "key": "scene:legacy.starter-85310aa72046c22cbae87f51"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-reactive-pulse.webp"
+  ]
+}

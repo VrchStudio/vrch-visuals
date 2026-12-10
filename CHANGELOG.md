@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Play 77 audio-reactive GLSL works from Other, each with its own square cover and offline guide.
+
 ## [1.2.0]
 
 - Browse 35 Curated, Foundation and Demo visuals with square covers.

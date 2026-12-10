@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-vivid-neon-forms",
+  "title": "Vivid Neon Forms",
+  "description": "Bright outlined polygons overlap in a moving field of cyan, pink and yellow.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nvec2 rot(vec2 p,float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c)*p;}\nfloat poly(vec2 p,int n,float rr){float a=atan(p.y,p.x)+starterPI/float(n),q=2.*starterPI/float(n),d=cos(floor(.5+a/q)*q-a)*length(p);return d-rr;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float lo=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(1)));float flash=exp(-5.5*fract(t*.62))*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.75+lo*lo*.16;vec3 col=vec3(.018,.018,.07);// Even the largest triangle and its jitter fit inside three grid cells.\n  ivec2 cell = ivec2(floor(uv * vec2(1.02, 0.94) / 0.115 + 0.5));\n  for (int yIndex = 0; yIndex < 7; yIndex++) { int y = cell.y + yIndex - 3; if (abs(y) > 7) continue; for (int xIndex = 0; xIndex < 7; xIndex++) { int x = cell.x + xIndex - 3; if (abs(x) > 10) continue; {vec2 id=vec2(float(x),float(y));float h=hash21(id+3.7),h2=hash21(id+19.1),h3=hash21(id-8.4);vec2 q=uv*vec2(1.02,.94);q+=vec2(h-.5,h2-.5)*.075;q.x+=sin(t*.32+id.y*.7)*.018;q.y+=cos(t*.27+id.x*.53)*.014;vec2 center=id*.115+vec2((mod(id.y,2.)-.5)*.056,0.);vec2 p=q-center;p=rot(p,(h-.5)*.7+sin(t*.18+h*6.)*.22+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*(h2-.5)*.5);float sc=.047+.028*h2+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.012;float rr=0.;int typ=int(floor(h3*3.));if(typ==0)rr=poly(p,3,sc);else if(typ==1)rr=poly(p,4,sc);else rr=poly(p,6,sc);float inner=rr+.010+.008*h;float edge=smoothstep(.006,-.003,abs(rr))*.7+smoothstep(.009,.0,inner)*.3;float fill=smoothstep(.006,-.002,inner);float ang=atan(p.y,p.x);float sweep=.5+.5*sin(ang*7.-t*3.8);float line=smoothstep(.78,.98,sweep)*hi*edge;float burst=1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*(.8+.8*h);vec3 neon=h<.34?vec3(1.0,.015,.48):h<.68?vec3(.02,.38,1.):vec3(.75,1.,.015);neon*=burst;col+=neon*(fill*.18+edge*.42+line*.95);} } }float n=hash21(floor(uv*140.));col+=vec3(.08,.06,.15)*n*hi;float vign=1.-smoothstep(.72,1.15,length(uv));col*=vign+.52;col+=vec3(.9,.25,.75)*flash;col+=vec3(.2,.22,.48)*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.2;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "high",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-vivid-neon-forms.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-29T06:12:17Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

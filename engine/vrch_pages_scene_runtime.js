@@ -564,6 +564,7 @@
       this._applySourceUniforms();
       this.musicEvents = createTileMusicEvents(this);
       this.spectrumHistory = createSpectrumHistory(this);
+      this.starterAudio = globalThis.VrchStarterAudio?.createView(this, THREE);
     }
 
     _placeholderTexture(slot) {
@@ -843,6 +844,7 @@
       this.signalBus.reset();
       if (this.musicEvents) this.musicEvents.reset();
       if (this.spectrumHistory) this.spectrumHistory.reset();
+      this.starterAudio?.reset();
     }
 
     prepareFrame(timeSeconds, audioData) {
@@ -884,6 +886,7 @@
       const result = { time: sceneTime, delta: delta, frame: this.frame - 1, signals: signalMap, params: effectiveParams };
       if (this.musicEvents) this.musicEvents.update(now, audioData, result);
       if (this.spectrumHistory) this.spectrumHistory.update(now, audioData, result);
+      this.starterAudio?.update(now, audioData);
       return result;
     }
 
@@ -932,6 +935,7 @@
       this.disposed = true;
       this.musicEvents = null;
       this.spectrumHistory = null;
+      this.starterAudio = null;
       if (this.scene && this.mesh) this.scene.remove(this.mesh);
       if (this.geometry) this.geometry.dispose();
       if (this.material) this.material.dispose();
@@ -1440,6 +1444,7 @@
         }
         const restored = saved.active;
         const hash = restored.revision.scene_ref.content_hash;
+        if (await Contract.sha256Ref(restored.definition) !== hash) throw runtimeError('definition_hash_mismatch', 'persistence', 'Stored scene definition hash differs.');
         const trusted = this.trustedHashes.has(hash);
         this._assertTrusted(restored.definition, hash);
         Contract.validateDefinition(restored.definition, { trusted: trusted });
@@ -1473,7 +1478,7 @@
       return clone(this.persistence);
     }
 
-    async registerCatalog(catalog, definitions) {
+    async registerCatalog(catalog, definitions, trustedHistory = []) {
       const definitionById = new Map((definitions || []).map((definition) => [definition.scene_id, definition]));
       for (const entry of (catalog && catalog.entries) || []) {
         const definition = definitionById.get(entry.scene_ref.scene_id);
@@ -1483,6 +1488,12 @@
         Contract.validateDefinition(definition, { trusted: entry.trusted === true });
         this.definitionCache.set(hash, clone(definition));
         if (entry.trusted === true) this.trustedHashes.add(hash);
+      }
+      // Only the host supplies history from its pinned catalog. A work cannot add trust.
+      for (const ref of trustedHistory) {
+        if (/^vrch\.[a-z0-9.-]+$/.test(ref?.scene_id) && /^sha256:[0-9a-f]{64}$/.test(ref.content_hash)) {
+          this.trustedHashes.add(ref.content_hash);
+        }
       }
       return { definitions: this.definitionCache.size, trusted: this.trustedHashes.size };
     }
@@ -1649,7 +1660,7 @@
         device_profile: this.deviceProfile,
         source_slots: clone(this.sourceSlots),
         source_binding: clone(this.sourceBindingState),
-        signals: ['audio.rms', 'audio.low', 'audio.mid', 'audio.high', 'audio.centroid', 'audio.beat', 'audio.low_hit', 'external.knock'],
+        signals: Object.keys(this.signalBus.values).filter((id) => id.startsWith('audio.') || id === 'external.knock'),
         signal_textures: true,
         main_preview: true,
         runtime_version: 1,
@@ -1662,7 +1673,7 @@
 
     _assertTrusted(definition, hash) {
       if (definition.provenance && definition.provenance.kind === 'builtin' && !this.trustedHashes.has(hash)) {
-        throw runtimeError('policy_rejected', 'trust', 'Unrecognized content cannot self-declare the builtin trust tier.');
+        throw runtimeError('builtin_unverified', 'trust', 'Update Components to verify this builtin visual.');
       }
     }
 
@@ -2351,7 +2362,18 @@
       this.onRecord = typeof options.onRecord === 'function' ? options.onRecord : null;
     }
 
-    activate(definition) { this._activatePerformanceProfile(definition); this.lastPacedFrameAt = 0; }
+    activate(definition) { this.definition = definition || null; this._activatePerformanceProfile(definition); this.lastPacedFrameAt = 0; }
+
+    // The canvas changed size (or was laid out after the Visual started): the edge pixel budget is measured again.
+    resized() {
+      if (!this.definition) return false;
+      const next = this._preferredScale(this.definition);
+      if (Math.abs(next - (this.performanceState.profile_scale || 0)) < 0.001) return false;
+      this.performanceState.profile_scale = next;
+      if (this.renderBudget) this._applyRenderBudget();
+      else this._applyRenderScale(next);
+      return true;
+    }
 
     observe(frameTimeMs) { this._observeFrame(frameTimeMs); }
 

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-stronger-sand-resonance",
+  "title": "Stronger Sand Resonance",
+  "description": "Fine ridges ripple outward like grains on a vibrating plate.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:da0ad7ab322c745ba1f91f5909ce0183aa5aebb52c243fc9a18be4cb007a20d7",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.3c174279926b53a88b33c0472b1e0847"
+      },
+      {
+        "key": "scene:legacy.starter-d0ca0c38d21b62c799a39382"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-stronger-sand-resonance.webp"
+  ]
+}

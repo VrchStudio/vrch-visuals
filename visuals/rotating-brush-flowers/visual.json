@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-rotating-brush-flowers",
+  "title": "Rotating Brush Flowers",
+  "description": "Fine petal marks rotate in a dark red field. Stronger sound brings out the small flowers.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:7c60cfc3ec59b03754a8d78e240cf1bc721a6b1e2cee082c2011067667299968",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.5a3c9dba8375586ba85c472a794c1eaa"
+      },
+      {
+        "key": "scene:legacy.starter-e28fa935f948f970166a9873"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-rotating-brush-flowers.webp"
+  ]
+}

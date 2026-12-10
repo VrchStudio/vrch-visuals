@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-floating-music-circles",
+  "title": "Floating Music Circles",
+  "description": "Small rings float among bright, intertwined curves.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:22c8ad050be6d92cd2e19c25988c0d75eec9fb230c5dba434706e4fd755b8c69",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.054444eff1ce5b81a1e33d2d4c283f67"
+      },
+      {
+        "key": "scene:legacy.starter-110aee5111bf3a503bebe733"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-floating-music-circles.webp"
+  ]
+}

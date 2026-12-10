@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-amplified-audio-pulse",
+  "title": "Amplified Audio Pulse",
+  "description": "Thin copper rings and jade-edged diamonds overlap. Bass changes their spacing and higher notes sharpen the outlines.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:cccecc7debc600ae205af58e3ae16dc3b99d6b1624df1207b6e61377d0e90d82",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.62a31095a11352d1a98a1068ed2e2d0b"
+      },
+      {
+        "key": "scene:legacy.starter-f08b9495ce1002104a3b36b8"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-amplified-audio-pulse.webp"
+  ]
+}

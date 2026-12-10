@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-deformed-audio-orb",
+  "title": "Deformed Audio Orb",
+  "description": "Black and white rays spread from a distorted center. Bass changes the shape of the burst.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:4aea166e2f2c60e68f00c8fc7722ed3eab567622369ef089441b2e39ec131fba",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.e150ddfee63d5cd688bd17a8fe2f57f6"
+      },
+      {
+        "key": "scene:legacy.starter-100a0db71b692d913f7a092c"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-deformed-audio-orb.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-reactive-feather-pulse",
+  "title": "Reactive Feather Pulse",
+  "description": "Fine monochrome rays pulse outward from a bright core.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:664c91d9aeb97148ed5a290d7c0c030ceae01917ac5ed44c1e82d69067f984f1",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.7afb4eb21072502b880aba1d29be49df"
+      },
+      {
+        "key": "scene:legacy.starter-0470f84058c872ff90cccb52"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-reactive-feather-pulse.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-clear-flow",
+  "title": "Clear Flow",
+  "description": "Pale green and blue filaments curl into repeated star-like vortices.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:d84851d83f39f8dec30ff550c8bcfcfc378c67669695779c8bcc4ac622188455",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.3fa04c227b0d55e1ac6ad3e52d987b10"
+      },
+      {
+        "key": "scene:legacy.starter-a52c3332ae1fdee426d0779e"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-clear-flow.webp"
+  ]
+}

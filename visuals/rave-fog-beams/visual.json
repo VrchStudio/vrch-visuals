@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-rave-fog-beams",
+  "title": "Rave Fog Beams",
+  "description": "Colored beams spread from a central opening and shift through a bank of light.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:968dfabbfa6e613b14a890e80a9920cdc325849bfc813cbf8a5edd27d0fcc9b0",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.0df14cbae1b6515eb10de62ee3a461df"
+      },
+      {
+        "key": "scene:legacy.starter-6bb73c7d2c9ec4aed5f879fe"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-rave-fog-beams.webp"
+  ]
+}

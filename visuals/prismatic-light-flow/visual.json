@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-prismatic-light-flow",
+  "title": "Prismatic Light Flow",
+  "description": "Colored bands flow through one another like marbled liquid.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:f6006b1aa0ceabefa1f6d974d40843205254cdce2f63b57e37c9a42e2b539ed6",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.5ff45e8d6e4358feaca6895ba3ed4842"
+      },
+      {
+        "key": "scene:legacy.starter-8a40d492b384266f87299e71"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-prismatic-light-flow.webp"
+  ]
+}

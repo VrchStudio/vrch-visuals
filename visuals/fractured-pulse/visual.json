@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-fractured-pulse",
+  "title": "Fractured Pulse",
+  "description": "Horizontal slices displace a glowing zigzag and shift its colors.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:c6e6b37f79f09eee2bf7d0b1266e30398e8ff7880f50875c651ba1c1b51f5364",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.723ea4f3740c56d0965fa778365ed763"
+      },
+      {
+        "key": "scene:legacy.starter-c27ea278ab15250a435ef454"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-fractured-pulse.webp"
+  ]
+}

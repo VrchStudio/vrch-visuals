@@ -1,0 +1,11 @@
+# Clear Flow
+
+Pale green and blue filaments curl into repeated star-like vortices.
+
+## Start
+
+Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+
+## Controls
+
+Raise Zoom to bring the center closer, or lower it for a wider view.

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-independent-dot-rhythm",
+  "title": "Independent Dot Rhythm",
+  "description": "A grid of colored dots shifts its rhythm and brightness across the screen.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:e34474a636ad91fd41329f1477b0901219cfb948c6d4722758fc1d4b4d411d1e",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.6792e85294865b9192f227e15df62a3c"
+      },
+      {
+        "key": "scene:legacy.starter-3ae16180a1c55d129a9f95a4"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-independent-dot-rhythm.webp"
+  ]
+}

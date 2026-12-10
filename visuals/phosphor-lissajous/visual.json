@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-phosphor-lissajous",
+  "title": "Phosphor Lissajous",
+  "description": "Green points trace Lissajous curves like phosphor on a dark instrument screen.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:2dbc444b23e2fbe4cad46c18dbd20257dd1dace9644dd29bf78634d8f812d085",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.6557bc7e2d225d7b9b0e59260fdc592f"
+      },
+      {
+        "key": "scene:legacy.starter-ebe3165a489ed7fde5bf52d1"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-phosphor-lissajous.webp"
+  ]
+}
