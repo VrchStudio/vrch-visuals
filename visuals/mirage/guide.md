@@ -8,4 +8,4 @@ Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play
 
 ## Controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance to keep the pattern advancing between beats. Raise Pulse energy to sustain the pulse glow between beats.
+Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance to keep the pattern advancing between beats.

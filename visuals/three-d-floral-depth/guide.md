@@ -4,7 +4,7 @@ A glowing flower changes its petal shape with the music. With hand tracking acti
 
 ## Start
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio. Choose a camera for Source A to enable hand tracking.
 
 ## Controls
 
