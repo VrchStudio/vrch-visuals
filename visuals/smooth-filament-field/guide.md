@@ -8,4 +8,4 @@ Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play
 
 ## Controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pulse energy to sustain the pulse glow between beats. Raise Pulse to increase the underlying pulse.
+Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pulse energy to curl the lines and shift the opening of the center. Raise Pulse to brighten the coral ring as the center opens.

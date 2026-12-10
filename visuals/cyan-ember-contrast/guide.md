@@ -4,7 +4,7 @@ Cool spokes and warm glints radiate from a cut-glass center. Beat accents shift 
 
 ## Start
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio. Sound brings the nearly still spokes into motion.
 
 ## Controls
 

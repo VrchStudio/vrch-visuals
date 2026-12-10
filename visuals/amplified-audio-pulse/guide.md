@@ -4,7 +4,7 @@ Thin copper rings and jade-edged diamonds overlap. Bass changes their spacing an
 
 ## Start
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio. In silence the pattern holds still.
 
 ## Controls
 
