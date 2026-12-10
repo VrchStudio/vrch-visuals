@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-radiant-gem-kaleidoscope",
+  "title": "Radiant Gem Kaleidoscope",
+  "description": "Layers of colored facets unfold around a star-shaped center.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:32986e318d58d7a4955b069724ae9d5d1da468a94ff4334b72c04d7557705951",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.6774a0d74b5f54da825f234f5ac94d56"
+      },
+      {
+        "key": "scene:legacy.starter-796d7b18800bd231e36c4276"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-radiant-gem-kaleidoscope.webp"
+  ]
+}

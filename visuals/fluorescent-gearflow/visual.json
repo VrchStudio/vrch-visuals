@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-fluorescent-gearflow",
+  "title": "Fluorescent Gearflow",
+  "description": "Bright gears mesh across a dark field. Changes in the music bring out different colors.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:148a0fa7f0f51c8b33faf1611a9b22c155b056102b95acf200eddac2be3fc02f",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ec27a295e14a5e64af970089b0808e4e"
+      },
+      {
+        "key": "scene:legacy.starter-735c3f3a1e58833976c10c4e"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-fluorescent-gearflow.webp"
+  ]
+}

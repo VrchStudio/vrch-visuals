@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-independent-totems",
+  "title": "Independent Totems",
+  "description": "Rows of fine geometric totems lean and shift across a dark ground.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:de56d8657bd6659737e0e56106771308434a7e87a558bafaa3f6b245706cf8a1",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.b649034860dd5e6e8223ae08bb290595"
+      },
+      {
+        "key": "scene:legacy.starter-c5794cd795eac2b48fa046b1"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-independent-totems.webp"
+  ]
+}

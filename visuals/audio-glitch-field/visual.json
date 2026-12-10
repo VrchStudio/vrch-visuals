@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-audio-glitch-field",
+  "title": "Audio Glitch Field",
+  "description": "Horizontal scan lines break a field of red, green and blue blocks into moving strips.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:6e16005267a3f71275440d8665ea95f89fd01fe76634fe173de2f7803385c645",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.81144a0722ad58bf966eef0de8f76794"
+      },
+      {
+        "key": "scene:legacy.starter-dca569a458287258022d5708"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-audio-glitch-field.webp"
+  ]
+}

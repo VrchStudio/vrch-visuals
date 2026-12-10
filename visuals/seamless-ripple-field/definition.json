@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-seamless-ripple-field",
+  "title": "Seamless Ripple Field",
+  "description": "Rings ripple from a moving center. Beats shift the center and renew the wave.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec2 p=uv-((vec2(0.36,0.25) * sin(vec2(14.3,17.9) * floor(vrchPhase_advance() * 8.0))));float rr=length(p);float ang=atan(p.y,p.x);float spread=1.0+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1)))*1.35+(uParam_accent)*.34;float waves=0.;float glow=0.;for(int i=0;i<5;i++){float fi=float(i);float rad=rr/(spread*(.72+fi*.16));float ph=rad*28.-t*(1.6+fi*.18);float ring=sin(ph+sin(ang*3.+fi)*.22);float env=exp(-pow((rad-(.19+fi*.13+(uParam_accent)*.09)),2.)/(.0025+.0015*fi));waves+=ring*env/(1.+fi*.22);glow+=env/(1.+fi*.35);}float warp=n(uv*5.+t*.06)+.45*n(uv*11.-t*.035);float oil=waves*.72+glow*.5+warp*.16;float spectral=oil*2.1+sin(ang)*.72+rr*6.2+t*.035;vec3 col=vec3(.025,.032,.04);vec3 rainbow=.5+.5*cos(6.28318*(vec3(0.,.16,.33)+spectral));rainbow*=smoothstep(.82,.08,rr);col+=rainbow*(.11+glow*.28+(uParam_accent)*.3);col+=rainbow*max(0.,oil)*(.2+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1)))*.7);float fleck=pow(max(0.,n(uv*55.+t*.2)-.63),5.)*(.25+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))*.8);col+=rainbow*fleck;col+=vec3(.15,.19,.22)*glow*(.13+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1)))*.34);float vign=smoothstep(1.18,.25,rr);col*=vign;col=pow(max(col,0.),vec3(.82));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "advance",
+      "label": "Pattern advance",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the pattern advance effect."
+    },
+    {
+      "key": "accent",
+      "label": "Pulse",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2.0,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the pulse effect."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [
+    {
+      "binding_version": 2,
+      "binding_id": "advance-audio",
+      "param_key": "advance",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1.0,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 80,
+      "clamp": true
+    },
+    {
+      "binding_version": 2,
+      "binding_id": "accent-audio",
+      "param_key": "accent",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 220,
+      "clamp": true
+    }
+  ],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-seamless-ripple-field.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-29T07:46:34Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom",
+      "advance",
+      "accent"
+    ]
+  }
+}

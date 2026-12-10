@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-crimson-thorn-slime",
+  "title": "Crimson Thorn Slime",
+  "description": "Crimson branches split a field of cyan islands, with a glow that builds on beats.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:affc65566cb2131401613d090687999977061ea546d0c879d252f6d54c75e3e3",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.e3de949f20c159d391cc7ba4294ad370"
+      },
+      {
+        "key": "scene:legacy.starter-bcd0b383f561a83d542be802"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-crimson-thorn-slime.webp"
+  ]
+}

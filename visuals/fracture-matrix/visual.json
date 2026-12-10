@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-fracture-matrix",
+  "title": "Fracture Matrix",
+  "description": "A tiled field breaks into bright facets. Kicks, flashes and shifting color mark musical accents.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:fbbfd490cc32eb2e44ede5694168ff04b3b025fdce66e21da99e10d1181eeeb1",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.7da0c97e5f975ad287417a81d0bba7b7"
+      },
+      {
+        "key": "scene:legacy.starter-61604eed38a3d4d2a9b17310"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-fracture-matrix.webp"
+  ]
+}

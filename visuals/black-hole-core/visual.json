@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-black-hole-core",
+  "title": "Black Hole Core",
+  "description": "A pale halo forms around a central point of light. Beats build up the glow and it fades between hits.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:67b8d3c6fc3c54c373ad50f6f59dd3ae27a830bf38d6e6855382b980b6b32da8",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.f377913f64805b1e8c4e68ee800f0e68"
+      },
+      {
+        "key": "scene:legacy.starter-c74abc32eb779a39ade24420"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-black-hole-core.webp"
+  ]
+}

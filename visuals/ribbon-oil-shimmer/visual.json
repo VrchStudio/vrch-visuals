@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-ribbon-oil-shimmer",
+  "title": "Ribbon Oil Shimmer",
+  "description": "Narrow rainbow ribbons weave across a dark field and shimmer where they cross.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:e5a67e125a061d829c493eea5f2566022ce69a283889e52c384df771b8f9e966",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.c9e6419a6e56594eba0fb35867b3c688"
+      },
+      {
+        "key": "scene:legacy.starter-676ad940e84821b7f1fac247"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-ribbon-oil-shimmer.webp"
+  ]
+}

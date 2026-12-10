@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-audio-reactive-pulse",
+  "title": "Audio Reactive Pulse",
+  "description": "A bright central disc pulses inside fine rippling contours and a ring of light.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:cbfb8ae919429ea7d653915629d6efb895566dd1685e65e66f55734264317d19",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ad7cc1e9823b59b490d17f198c6e9979"
+      },
+      {
+        "key": "scene:legacy.starter-85310aa72046c22cbae87f51"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-audio-reactive-pulse.webp"
+  ]
+}

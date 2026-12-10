@@ -1,6 +1,6 @@
 # VRCH Visuals
 
-VRCH's official free catalog has 35 visuals across Curated, Foundations and Demos.
+VRCH's official free catalog has 112 visuals across Curated, Foundations, Demos and Other.
 Each includes square thumbnails, a guide and an editable definition. The migration baseline is 1.0.0
 for every visual. Each visual is an independently described resource; bundle publication is a delivery convenience.
 
@@ -48,8 +48,8 @@ validator or private documentation is included. Third-party notices in the copie
 files remain in force. See [LICENSE](LICENSE) for the MIT scope and engine exclusion.
 
 Only maintainers contribute in this first phase; external pull requests are not
-accepted yet. Publisher, free tier, and execution trust are separate: the 22
-`user.vp-*` definitions retain their original untrusted provenance. They do not gain
+accepted yet. Publisher, free tier, and execution trust are separate: the original and adapted
+`user.vp-*` definitions run under the untrusted shader policy. They do not gain
 execution privileges because this is an official repository.
 
 ## Portable visuals

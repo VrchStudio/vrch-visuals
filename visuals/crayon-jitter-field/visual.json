@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-crayon-jitter-field",
+  "title": "Crayon Jitter Field",
+  "description": "Jagged golden strokes form a woven field. Beats add bright flecks between the marks.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:f45e61bd961c37b3d3de22d2ed25f114b376307d9afedea3b367724830a74cea",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.23e1102b56d1561ba42472d0f0e62f47"
+      },
+      {
+        "key": "scene:legacy.starter-ad55a5f49bb05cc60db2331a"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-crayon-jitter-field.webp"
+  ]
+}

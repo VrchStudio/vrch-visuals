@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-reactive-green-veins",
+  "title": "Reactive Green Veins",
+  "description": "Bright green veins flare outward over a dark ground.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:c013515cb550f4e921e36b2aae53f9318c8f48f046d905f3b2a88207659ea240",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.09cb5dbfec6b53799865673de0541832"
+      },
+      {
+        "key": "scene:legacy.starter-f8e793d110bce43dc77ab323"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-reactive-green-veins.webp"
+  ]
+}

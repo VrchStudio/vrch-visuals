@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-peacock-feather-radiance",
+  "title": "Peacock Feather Radiance",
+  "description": "Gold and cyan loops intersect in a bright, feather-like repeating pattern.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:29faea3375ff24255c63eb499f2d28b0ba16c94d36913a7fa43501f5c09bf2fa",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.d1dd5b19137b5ddcbefbc84d9d15da2a"
+      },
+      {
+        "key": "scene:legacy.starter-8673f9ef3c29aa1571575117"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-peacock-feather-radiance.webp"
+  ]
+}

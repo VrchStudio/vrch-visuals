@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-whirling-petal-dance",
+  "title": "Whirling Petal Dance",
+  "description": "Pink petal rings turn around a dark center and expand with the music.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:c35a20800afac1bebb129e1823d1f2c3a61138e9bd433f58e500a8882817e59b",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.caab8215859256bc86981530aa5a49c2"
+      },
+      {
+        "key": "scene:legacy.starter-29526e0ee0adb96263b5a4c5"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-whirling-petal-dance.webp"
+  ]
+}

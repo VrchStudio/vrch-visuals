@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-iridescent-shimmer-weave",
+  "title": "Iridescent Shimmer Weave",
+  "description": "Tiny colored dots trace rippling contour lines like a finely woven textile.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:8dc7bf57d620c6fc32a79cad4cae9454a591eebc7363db334d1a2232d556e2f9",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.72a752d6416d5b1fac8efda4e9d5b94e"
+      },
+      {
+        "key": "scene:legacy.starter-32de33e3f66bd2dc270c431f"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-iridescent-shimmer-weave.webp"
+  ]
+}

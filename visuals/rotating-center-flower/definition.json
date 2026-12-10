@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-rotating-center-flower",
+  "title": "Rotating Center Flower",
+  "description": "White nested flower outlines rotate against a black ground.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(7.1,3.7);a*=.5;}return v;}float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;float t=clamp(dot(p-a,d)/dot(d,d),0.,1.);return length(p-(a+d*t));}float rose(vec2 p,float sc){p*=sc;float an=atan(p.y,p.x),rr=length(p),pet=.18+.09*sin(5.*an+1.8*sin(2.*an));float q=abs(rr-pet);q=min(q,abs(rr-(.34+.08*sin(7.*an))));q=min(q,abs(rr-(.52+.07*cos(6.*an+1.))));return smoothstep(.035,.004,q)*smoothstep(1.1,.08,rr);}float vine(vec2 p,vec2 o,float aa,float len,float grow){vec2 d=vec2(cos(aa),sin(aa)),z=p-o;float hit=0.;for(int j=0;j<9;j++){float x=float(j)/8.,reach=len*x;vec2 q=o+d*reach+vec2(-d.y,d.x)*sin(x*8.+o.x*5.)*.035*reach;float wd=.007*(1.-x*.45);hit=max(hit,smoothstep(wd,wd*.18,length(p-q))*smoothstep(reach+.025,reach-.035,dot(z,d))*smoothstep(grow+.08,grow-.02,x));for(int k=0;k<3;k++){float tx=x+.08+float(k)*.17;if(tx<grow+.03){vec2 ta=o+d*reach+vec2(-d.y,d.x)*sin(x*8.+o.x*5.)*.035*reach;float side=1.;if(mod(float(j+k),2.)>=1.)side=-1.;vec2 td=vec2(cos(aa+side*1.05),sin(aa+side*1.05));hit=max(hit,smoothstep(.014,.002,seg(p,ta,ta+td*.07*tx))*smoothstep(tx+.04,tx-.02,grow));}}}return hit;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec2 p=uv;float t=(iTime);float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))/3.;float hi=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(2)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(2))));float growth=fract(t*.018+mid*.08+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.035);float ink=0.;float haze=fb(p*3.2+t*.008)*.10;for(int i=0;i<14;i++){float fi=float(i),ang=fi*2.399+h(vec2(fi,3.));vec2 o=vec2(cos(ang)*(.10+.42*fract(fi*.73)),sin(ang)*(.10+.42*fract(fi*.41)));float g=fract(growth+fi*.071);ink=max(ink,vine(p,o,ang+.10*sin(fi*2.1),.48+.23*h(vec2(fi,9.)),g));}for(int i=0;i<7;i++){float fi=float(i),a=fi*.897+1.2,ph=h(vec2(fi,14.)),mv=t*(.045+.02*ph)+mid*.12+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.025;vec2 o=vec2(cos(a+mv)*(.52+.012*sin(t*.7+fi)),sin(a+mv)*(.52+.012*sin(t*.7+fi)));vec2 q=p-o;float ca=cos(mv*.8+fi),sa=sin(mv*.8+fi);q=mat2(ca,-sa,sa,ca)*q;float fs=2.5+.7*h(vec2(fi,4.));fs*=1.+low*.08+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(4)))*.05+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.06;ink=max(ink,rose(q,fs));}float rm=1.+low*.08+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.06;float ra=t*.32;vec2 cp=mat2(cos(ra),-sin(ra),sin(ra),cos(ra))*p;ink=max(ink,rose(cp,2.8*rm));float grain=fb(p*18.+t*.035);float th=fb(p*42.-t*.025);float sm=smoothstep(.18,.82,grain)*.11+smoothstep(.45,.8,th)*.08;float pulse=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.35;float vign=smoothstep(1.05,.18,length(uv));vec3 col=vec3(.004)+vec3((ink*pulse+sm*haze)*(.25+.25*vign)+ink*.48);col*=.72+.28*grain;col+=vec3(ink*hi*.12);fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-rotating-center-flower.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-04T06:33:23Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-iridescent-film-geometry",
+  "title": "Iridescent Film Geometry",
+  "description": "Thin iridescent films fold across a dark field, picking up red and blue highlights.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:3d09c945c1db2c06f876cab9481dce592965a87824f78bb0cc2e19a8431c7d1b",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.7affc2b28534532e91b102d8a665cd5f"
+      },
+      {
+        "key": "scene:legacy.starter-a0ba09cbad5be34570910340"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-iridescent-film-geometry.webp"
+  ]
+}

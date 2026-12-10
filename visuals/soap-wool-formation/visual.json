@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-soap-wool-formation",
+  "title": "Soap Wool Formation",
+  "description": "Blue and green flecks spiral inside a bright, round cluster.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:42c5c6759d48c7d50a18e0d41478f6da0d53098060d6672b3050f8f0fb964d9f",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.147e5bc8b6de5965b4f7df7057308975"
+      },
+      {
+        "key": "scene:legacy.starter-6a2b0f6c476d219e775f0de3"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-soap-wool-formation.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-three-d-floral-depth",
+  "title": "Three-D Floral Depth",
+  "description": "A glowing flower changes its petal shape with the music. With hand tracking active, move your hand to steer its center and pinch to open the bloom.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:536e034b1b3839212fe365fac4a7fa23fe8794663165746cc486178bd52a677c",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ce1d5087c3a15f4d9a62db5d1fde5a22"
+      },
+      {
+        "key": "scene:legacy.starter-805aa2447bdef861bf3347b5"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-three-d-floral-depth.webp"
+  ]
+}

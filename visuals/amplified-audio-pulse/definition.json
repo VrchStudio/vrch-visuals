@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-amplified-audio-pulse",
+  "title": "Amplified Audio Pulse",
+  "description": "Thin copper rings and jade-edged diamonds overlap. Bass changes their spacing and higher notes sharpen the outlines.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat box(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}\nfloat dia(vec2 p,float a){p=abs(p);return (p.x+p.y-a)*.7071;}\nfloat cloud(vec2 p){p=mod(p+.5,1.)-.5;float d=9.;d=min(d,abs(length(p-vec2(-.25,.02))-.20));d=min(d,abs(length(p-vec2(.25,.02))-.20));d=min(d,abs(length(p-vec2(0.,.16))-.22));d=min(d,abs(length(p-vec2(0.,-.15))-.15));d=min(d,abs(length(p-vec2(-.12,-.08))-.12));d=min(d,abs(length(p-vec2(.12,-.08))-.12));return d;}\nfloat motif(vec2 p){vec2 a=mod(p,2.)-1.;float d=9.;d=min(d,abs(box(a,vec2(.46,.025))));d=min(d,abs(box(a,vec2(.025,.46))));d=min(d,abs(dia(a,.62)));d=min(d,abs(dia(a,.30)));d=min(d,cloud(p*.92));return d;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(0.,.72,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0))));float beat=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*(.8+.8*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2))));float breath=.68+.58*low+.12*sin((iTime)*.72)*low;float pulse=.42*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+.38*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+beat;float scale=3.1+pulse;vec2 p=uv*scale;float d1=motif(p);float d2=motif(p*(.5+.05*beat)+vec2(.5));float cl=cloud(p*(1.16+.24*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+beat*.16)+vec2(.5));float g1=exp(-d1*(62.+90.*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+55.*beat));float g2=exp(-d2*(72.+110.*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+65.*beat));float gc=exp(-cl*(88.+95.*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+55.*beat));float edge=exp(-abs(d1)*(190.+230.*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+100.*beat))*(.42+.52*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+.35*beat)+exp(-abs(d2)*(150.+170.*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))))*(.22+.36*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+.2*beat);vec3 ink=vec3(.055,.012,.018),red=vec3(.42,.035,.018),gold=vec3(.72,.31,.045),jade=vec3(.035,.27,.24);vec3 col=ink+red*g1+gold*g2+jade*gc+vec3(.18,.055,.015)*edge;float depth=.62+.38*sin(p.x*3.1415)*sin(p.y*3.1415);col*=breath*depth*(1.+.62*beat);float vign=1.-.14*smoothstep(.45,1.05,length(uv));col*=vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-amplified-audio-pulse.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-31T04:33:05Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

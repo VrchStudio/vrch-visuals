@@ -34,7 +34,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(info.date_time,(1980,1,1,0,0,0))
                 self.assertEqual(info.compress_type,zipfile.ZIP_STORED)
                 self.assertEqual((info.external_attr>>16)&0o777,0o644)
-        self.assertEqual(len(release['resources']),35)
+        self.assertEqual(len(release['resources']),112)
 
     def test_parameter_compatibility_version_policy(self):
         before={'parameters':[{'key':'speed','type':'float','default':1}]}
@@ -86,7 +86,7 @@ class ReleaseTests(unittest.TestCase):
             r.update_index(self.index,self.release,record)
         index=copy.deepcopy(self.index);index['versions']['1.1.0']={**self.record,'source_commit':'b'*40};index['latest']='1.1.0'
         self.assertEqual(r.update_index(index,self.release,self.record)['latest'],'1.1.0')
-        self.assertEqual(len(index['visuals']),35)
+        self.assertEqual(len(index['visuals']),112)
 
     def test_assets_reused_missing_published_refused(self):
         asset={'digest':'sha256:'+v.sha(self.package),'size':self.package.stat().st_size}

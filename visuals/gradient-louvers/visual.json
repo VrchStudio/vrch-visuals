@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-gradient-louvers",
+  "title": "Gradient Louvers",
+  "description": "Vertical louvers pinch into rows of narrow diamonds and glow against black.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:9ae8d94ad216c26ec419cd658b55c4e8c1241bae59a5616b2c1909d66ca806b5",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.8029c93f29ce52649d7ce6c6d29dba19"
+      },
+      {
+        "key": "scene:legacy.starter-aad4fa1179ee92ac930c8f2f"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-gradient-louvers.webp"
+  ]
+}

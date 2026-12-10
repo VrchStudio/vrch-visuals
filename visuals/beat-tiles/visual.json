@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-beat-tiles",
+  "title": "Beat Tiles",
+  "description": "A tiled neon cityscape flips and flickers. Beats advance the panels and brighten the seams.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:f1f67b256a8f8ae2823c4468fcaa6b9202061e6f585885cfb53c0d7aa09419e7",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.1b8d28b9c4b153c1939c62592448b05c"
+      },
+      {
+        "key": "scene:legacy.starter-0b6da4d5bda0052d0c8023d9"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-beat-tiles.webp"
+  ]
+}

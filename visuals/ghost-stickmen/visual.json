@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-ghost-stickmen",
+  "title": "Ghost Stickmen",
+  "description": "Ghostly stick figures appear and dissolve in pools of pale light.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:f7d27b7ed2c97b4d20a8bcbe5f55a9231f40a583ec9df6a742cea0a333a55bef",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.d5e0bfa0b8015b5aaa69247d511d20d9"
+      },
+      {
+        "key": "scene:legacy.starter-11cc3515afa137ffae2646b7"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-ghost-stickmen.webp"
+  ]
+}

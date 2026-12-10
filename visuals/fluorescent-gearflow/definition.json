@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-fluorescent-gearflow",
+  "title": "Fluorescent Gearflow",
+  "description": "Bright gears mesh across a dark field. Changes in the music bring out different colors.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat gear(vec2 p,float rot){float r=length(p),a=atan(p.y,p.x)+rot;float teeth=16.;float edge=.25+.035*cos(teeth*a);float body=smoothstep(.69,.67,r);float tooth=smoothstep(edge+.06,edge-.015,r);float hole=1.-smoothstep(.18,.2,r);return (body+tooth)*hole;}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.22,.56)+x*vec3(.98,1.04,.88)));}\nfloat arrow(vec2 p,float ang,float sp,float seed){p=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*p;p.x+=(iTime)*sp+seed;vec2 g=fract(p*vec2(5.2,3.4))-.5;float lane=smoothstep(.16,.12,abs(g.y));float shaft=smoothstep(.035,.012,abs(g.y))*smoothstep(.35,.28,abs(g.x));float head=max(smoothstep(.045,.012,abs(g.y-(.24-abs(g.x))*.72)),smoothstep(.045,.012,abs(g.y+(.24-abs(g.x))*.72)));float tip=smoothstep(.13,.035,length(g-vec2(.27,0.)));return lane*(shaft+head*.8+tip*.5);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec3 col=vec3(0.001,0.002,0.008);float g1=gear(uv*.92,t*.055),g2=gear(uv*1.34,-t*.072+starterPI/16.);col+=vec3(.015,.025,.05)*(g1*.9+g2*.45);col-=vec3(.025)*smoothstep(.5,.95,length(uv));\nfloat a=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2))),b=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0))));float m=0.;vec3 ac=vec3(0.);float ang[6];ang[0]=.0;ang[1]=starterPI*.5;ang[2]=starterPI*.25;ang[3]=starterPI*.75;ang[4]=-.32;ang[5]=1.18;\nfor(int i=0;i<6;i++){float z=arrow(uv,ang[i],(.12+float(i)*.018)*(1.+(starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))*.9),float(i)*.73);vec3 cc=pal(float(i)*.19+float(i%3)*.21);m+=z*.8;ac+=cc*z*(1.2+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*1.8);}\nfloat cross=pow(max(0.,m-1.35),2.)*7.;float burst=(.35+.65*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3))))*(0.4+a*2.);float spark=0.;for(int j=0;j<10;j++){vec2 p=uv*vec2(2.2,1.6)+vec2(float(j)*1.71,t*(.3+float(j)*.04));spark+=smoothstep(.018,.0,length(fract(p)-.5))*b*.18;}\ncol+=ac*(.7+a*.9)+pal(t*.06)*cross*burst+vec3(1.,.72,.34)*spark;float glow=exp(-length(uv)*2.2);col+=vec3(.015,.02,.06)*glow;col*=1.-.45*smoothstep(.75,1.05,length(uv));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-fluorescent-gearflow.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-04T02:53:16Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

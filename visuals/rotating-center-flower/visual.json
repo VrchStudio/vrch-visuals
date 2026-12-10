@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-rotating-center-flower",
+  "title": "Rotating Center Flower",
+  "description": "White nested flower outlines rotate against a black ground.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:ff952454e496ad61273e033ec56683feb323cf0d9dec4990f1eeceaeb0fdacf8",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.88027213bb51519083d7edbf12766b1f"
+      },
+      {
+        "key": "scene:legacy.starter-5f5bd7f9485b8085be74bf62"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-rotating-center-flower.webp"
+  ]
+}

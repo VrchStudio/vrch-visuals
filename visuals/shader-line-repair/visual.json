@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-shader-line-repair",
+  "title": "Shader Line Repair",
+  "description": "Soft green filaments circle a dark core and flare as the music grows.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:caaf8235ab97f3053ae1ffafc4ef9d87d7a2bb4e8322720563a57f2e5f8fd618",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.7c79ea8020e95c8ea8c25b26b03794a9"
+      },
+      {
+        "key": "scene:legacy.starter-79652427ba9ff44f45d92eeb"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-shader-line-repair.webp"
+  ]
+}

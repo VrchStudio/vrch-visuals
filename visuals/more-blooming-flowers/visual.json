@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-more-blooming-flowers",
+  "title": "More Blooming Flowers",
+  "description": "Small blossoms drift along luminous curves amid broad pools of warm color.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:12e4d3fd32f68fd10b58dcddc1f860e45bd80d21f84fad7e1fed6ccc21e711c6",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.f7f4a9b7ffbf589690e5c5367273893b"
+      },
+      {
+        "key": "scene:legacy.starter-9dcef9e7928f6df0e0a1c20f"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-more-blooming-flowers.webp"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-crt-signal-rupture",
+  "title": "CRT Signal Rupture",
+  "description": "Faint scan lines bend across a grainy dark screen. Low notes and hits bring out the signal.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:997878f95464ecc7b533bebba6ff90a2334af41e368165b43854b3eaad47e0e7",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.79ca566d88a559ccbf8ed6149205ac93"
+      },
+      {
+        "key": "scene:legacy.starter-edd64bce5d828c37c7bd4352"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-crt-signal-rupture.webp"
+  ]
+}

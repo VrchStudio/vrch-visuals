@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-seamless-ripple-field",
+  "title": "Seamless Ripple Field",
+  "description": "Rings ripple from a moving center. Beats shift the center and renew the wave.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:aaf41c8f0f774bd9d400803a16f41951217da8cc3917c45417e459cc99ecd441",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.c832985de1845c77974600ca43502e73"
+      },
+      {
+        "key": "scene:legacy.starter-79e4232d6e409378d4229fca"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-seamless-ripple-field.webp"
+  ]
+}

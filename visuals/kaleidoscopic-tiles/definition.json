@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-kaleidoscopic-tiles",
+  "title": "Kaleidoscopic Tiles",
+  "description": "Layered tiles rotate into a symmetrical rosette and change color with the music.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nmat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}vec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.22,.52)+x*vec3(.94,1.07,1.18)));}float edge(float x,float w){return smoothstep(w,0.,abs(x));}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float tm=(iTime)*.055+(vrchReadSignal(0))*.18;vec2 p=rot(tm)*uv;float rr=length(p);float aa=atan(p.y,p.x);float n=5.+floor((min(1.0, 1.2 * vrchReadSignal(1)))*3.);float sector=2.*starterPI/n;aa=mod(aa+sector*.5,sector)-sector*.5;float flip=step(0.,cos(aa*n*.5));aa=abs(aa);vec2 z=vec2(cos(aa),sin(aa))*rr;z*=rot(tm*.23+sin((iTime)*.11)*.35);float scale=3.0+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(2)))*.42+sin((iTime)*.17)*.12;vec2 cell=z*scale;vec2 id=floor(cell);vec2 f=fract(cell)-.5;float seed=hash21(id);float skew=(seed-.5)*.18;f.x+=skew*f.y;float diamond=abs(f.x)+abs(f.y);float tile=smoothstep(.49,.405,diamond);float inner=smoothstep(.26,.08,abs(abs(f.x)-abs(f.y)));float notch=smoothstep(.13,.02,abs(f.x*f.y-.035*sin(seed*6.28)));float seam=1.-smoothstep(.018,.045,min(abs(f.x-.5),abs(f.x+.5)));seam=max(seam,1.-smoothstep(.018,.045,min(abs(f.y-.5),abs(f.y+.5))));float wave=.5+.5*cos(seed*6.283+rr*12.-(iTime)*.22);vec3 col=pal(seed*.18+rr*.075+(iTime)*.012);float face=tile*(.62+.28*wave)+inner*.32+notch*.24;float glow=exp(-rr*1.7)*.12+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.045*(.5+.5*sin(id.x*4.+id.y*3.+(iTime)*2.));col*=face*(.52+.18*(vrchReadSignal(0)));col+=vec3(.03,.05,.08)*seam;col+=pal(.65+seed*.1)*glow;float ring=exp(-pow((rr-0.43-0.035*sin((iTime)*.3))*9.,2.))*.08;col+=pal(.25+(iTime)*.01)*ring;float vign=smoothstep(1.18,.2,rr);col*=vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-kaleidoscopic-tiles.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-30T03:56:45Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-layered-amber-field",
+  "title": "Layered Amber Field",
+  "description": "Fine amber lines cross in layers. The balance of frequencies changes the repeating pattern.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:8ac755b2eec6eb1f3b664f75bf747941d8363f1f4f2bbf5aaf49e7e4316c6c3b",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.70b27989ee70523e96f5f049a89c3277"
+      },
+      {
+        "key": "scene:legacy.starter-6a020d57b15f68910c6e0787"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-layered-amber-field.webp"
+  ]
+}

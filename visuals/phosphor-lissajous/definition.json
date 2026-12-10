@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-phosphor-lissajous",
+  "title": "Phosphor Lissajous",
+  "description": "Green points trace Lissajous curves like phosphor on a dark instrument screen.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}vec2 curve(float q,float n){float a=q*n+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)));float b=q*(n+1.0)+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))*.73;return vec2(sin(a)+.18*sin(q*(n*2.0+1.0)+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))),sin(b)+.18*cos(q*(n*2.0+2.0)-((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))))*.31;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float d=length(uv),ang=atan(uv.y,uv.x);float n=floor(((3.0 + floor(7.0 * min(1.0, 0.06 * vrchReadSignal(1) + 0.38 * vrchReadSignal(0) + 0.56 * vrchReadSignal(2)))))+.5);float md=1e3;float md2=1e3;for (int part=0; part<2; part++) { for (int sub=0; sub<90; sub++) { int i=part*90+sub;float q=6.2831853*(float(i)+.5)/180.0;vec2 z=curve(q,n);float dd=length(uv-z);md=min(md,dd);if(i%3==0)md2=min(md2,dd); } }float line=exp(-md*105.0);float halo=exp(-md*20.0);float scope=exp(-pow((d-.34)/.012,2.0))*.09;float vign=smoothstep(.88,.18,d);float scan=.86+.14*sin(fragCoord.y*2.1+(iTime)*3.0);float grain=(hash(fragCoord+(iTime))-.5)*.035*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)));float pulse=1.0+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.65+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(4)))*.45;vec3 phosphor=vec3(.08,1.0,.32);vec3 col=phosphor*(line*1.5+halo*.25+scope)*vign*scan*pulse;col+=phosphor*(.018+grain)*vign;col+=vec3(.01,.12,.035)*smoothstep(.62,.05,d);fragColor=vec4(col,1.0);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-phosphor-lissajous.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-29T09:20:48Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

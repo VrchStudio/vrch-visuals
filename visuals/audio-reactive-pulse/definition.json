@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-audio-reactive-pulse",
+  "title": "Audio Reactive Pulse",
+  "description": "A bright central disc pulses inside fine rippling contours and a ring of light.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash12(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=hash12(i),b=hash12(i+vec2(1,0)),c=hash12(i+vec2(0,1)),d=hash12(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float bass=(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0))*.8+(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0))*.55;float mid=(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*.7+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1))*.5;float air=(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2))*.65+(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(2))*.45;vec2 p=uv;float amp=clamp(((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*2.2+bass*.7+air*.25,0.,1.);float wob=n2(uv*5.+t*.35);float beat=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)));float pulse=bass*.045+beat*.08;p+=.05*vec2(sin(t*1.7+uv.y*8.+wob*6.),cos(t*1.4+uv.x*8.-wob*6.));p+=pulse*normalize(uv+vec2(.0001))*sin(length(uv)*28.-t*4.);p+=.02*vec2(sin((uv.y+sin(t*.7))*18.+t*2.+mid*5.),cos((uv.x+cos(t*.6))*18.-t*2.-mid*5.));p+=.025*air*vec2(sin(uv.y*42.-t*7.),cos(uv.x*38.+t*6.));float r=length(p);float a=atan(p.y,p.x);float rays=0.;float th=t*-.15;for(int i=0;i<96;i++){float fi=float(i);float ang=fi*6.2831853/96.;float d=abs(sin((a+th-ang)*48.+wob*2.5))+abs(cos((a+th-ang)*24.-wob*1.7))*0.25;rays+=smoothstep(.12+bass*.08,.0,d)*exp(-r*(1.8-bass*.7))*(1.2+.8*hash12(vec2(fi,1.7)));}float core=smoothstep(.18+bass*.08,.0,r)*1.8;float jag=smoothstep(.95,.15,n2(p*(18.+mid*12.)+t*.5+wob*4.));float glow=exp(-r*(2.6-bass*.8));float spike=pow(max(0.,1.-abs(sin(a*48.+t*.5+wob*3.))*1.8),10.);float swirl=sin(r*(22.+mid*18.)-t*(4.+bass*5.)+wob*8.)*sin(a*12.+t*2.);vec3 bg=vec3(.08,.01,.14)+.05*vec3(sin(t*.7),sin(t*.9+.7),sin(t*1.1+1.4));vec3 col=bg;col+=vec3(1.0,.42,.05)*(rays*(.65+.9*amp+beat*.7));col+=vec3(1.0,.18,.0)*(spike*glow*(.45+bass*.5));col+=vec3(1.,.92,.1)*(core*(1.2+.9*beat+1.1*bass));col*=1.+.5*jag*(.25+(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2))+air);col+=vec3(1.0,.55,.08)*glow*(.15+bass*.2);col+=.18*vec3(.4,.2,1.0)*swirl*(.3+(starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))*1.4);col+=.12*vec3(.1,1.0,.8)*sin(p.x*(16.+air*20.)-t*(5.+air*8.)+p.y*8.)*sin(p.y*(18.+mid*14.)+t*3.);col+=.08*vec3(1.0,.3,1.0)*sin((p.x+p.y)*(22.+air*18.)+t*(6.+mid*8.)+wob*10.)*(.5+air);col+=.08*vec3(1.0,.9,.2)*sin(r*(30.+bass*20.)-t*(8.+air*10.)+wob*14.)*amp;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-audio-reactive-pulse.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-20T06:23:16Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

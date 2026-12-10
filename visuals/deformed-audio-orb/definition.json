@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-deformed-audio-orb",
+  "title": "Deformed Audio Orb",
+  "description": "Black and white rays spread from a distorted center. Bass changes the shape of the burst.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1.,0.,0.)),f.x),mix(hash(i+vec3(0.,1.,0.)),hash(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(hash(i+vec3(0.,0.,1.)),hash(i+vec3(1.,0.,1.)),f.x),mix(hash(i+vec3(0.,1.,1.)),hash(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}\nfloat map(vec3 p){float rr=length(p);float a=atan(p.y,p.x),z=acos(clamp(p.z/(rr+.001),-1.,1.));float n=noise(vec3(a*7.,z*5.,(iTime)*.12));float wave=sin(a*13.+sin(z*7.)*2.4+(iTime)*.4+n*2.);float lobes=pow(max(0.,wave),12.);float fine=pow(max(0.,sin(a*29.+z*9.+(iTime)*.18+n)),30.);float spikes=(.28+3.9*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))+3.2*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1))))*lobes*(.42+.58*n)+(.08+.8*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))+.55*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1))))*fine;float ripple=.035*sin(z*17.+a*11.+(iTime)*1.1)*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)));return rr-(.08+spikes+ripple+.055*n);}\nvec3 nor(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec3 ro=vec3(0.,0.,3.25),rd=normalize(vec3(uv,-1.9));float t=0.,d;vec3 p=ro;for(int i=0;i<110;i++){p=ro+rd*t;d=map(p);if(abs(d)<.0015||t>6.)break;t+=max(d*.72,.002);}if(t>=6.){fragColor=vec4(1.);return;}vec3 n=nor(p),l=normalize(vec3(-.55,.8,1.4)),v=-rd;float dif=max(dot(n,l),0.),rim=pow(1.-max(dot(n,v),0.),3.),spec=pow(max(dot(reflect(-l,n),v),0.),30.),pulse=.9+.35*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))+.2*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)));vec3 ink=vec3(.004),edge=vec3(.024),hot=vec3(.08);vec3 col=ink*(.8+dif*.45)+edge*(rim*.65+dif*.28)+hot*spec*pulse;col+=edge*exp(-abs(d)*22.)*(.12+.2*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0))));float vig=1.-.28*length(uv);col*=vig;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-deformed-audio-orb.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-29T09:38:36Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

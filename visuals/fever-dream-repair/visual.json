@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-fever-dream-repair",
+  "title": "Fever Dream Repair",
+  "description": "Curved bands of red and blue stretch around dark shapes and bend with the music.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:e45ceb4333bbbfac8e24f5c7de78219fd7069dece1f709d3357f74e559ba8307",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.23f28ef6492e53e7a0216720655d0974"
+      },
+      {
+        "key": "scene:legacy.starter-1c760720df8c0012f0581e47"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-fever-dream-repair.webp"
+  ]
+}

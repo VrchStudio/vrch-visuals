@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-black-hole-core",
+  "title": "Black Hole Core",
+  "description": "A pale halo forms around a central point of light. Beats build up the glow and it fades between hits.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }\n    float noise(vec2 p){\n      vec2 i = floor(p), f = fract(p);\n      float a = hash21(i), b = hash21(i+vec2(1.,0.)), c = hash21(i+vec2(0.,1.)), d = hash21(i+vec2(1.,1.));\n      vec2 u = f*f*(3.0-2.0*f);\n      return mix(mix(a,b,u.x), mix(c,d,u.x), u.y);\n    }\n    float fbm(vec2 p){\n      float v = 0.0, a = 0.5;\n      mat2 m = mat2(1.6, -1.2, 1.2, 1.6);\n      for(int i=0;i<5;i++){ v += a * noise(p); p = m * p + 0.17; a *= 0.5; }\n      return v;\n    }\n    vec3 palette(float t){\n      vec3 a = vec3(0.06, 0.08, 0.15);\n      vec3 b = vec3(0.55, 0.35, 0.25);\n      vec3 c = vec3(1.00, 1.00, 1.00);\n      vec3 d = vec3(0.00, 0.18, 0.38);\n      return a + b * cos(6.28318 * (c * t + d));\n    }\n\n    void starterImage(out vec4 fragColor, in vec2 fragCoord) {\n      vec2 uv = (fragCoord - 0.5 * (iResolution.xy)) / min((iResolution.xy).x, (iResolution.xy).y);\n      float t = (iTime);\n      float amp = pow(((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))), 0.7);\n      float bass = (starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0));\n      float mid = (starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1));\n      float high = (starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2));\n      float energy = ((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(4))));\n\n      vec2 p = uv;\n      float r = length(p);\n      float a = atan(p.y, p.x);\n\n      float spin = 0.18 + 0.45 * bass + 0.25 * energy;\n      float twist = spin * exp(-r * 1.7);\n      float ca = cos(twist), sa = sin(twist);\n      p = mat2(ca, -sa, sa, ca) * p;\n\n      p *= 1.0 + 0.08 * sin(t * 0.23);\n      p += 0.12 * vec2(sin(p.y * 2.4 + t * 0.35), cos(p.x * 2.0 - t * 0.27));\n      p += 0.07 * vec2(cos(p.y * 5.0 - t * 0.9), sin(p.x * 4.0 + t * 0.7));\n\n      float core = smoothstep(0.18, 0.0, r);\n      float eventHorizon = 1.0 - smoothstep(0.10, 0.20, r);\n      float ring1 = exp(-abs(r - 0.34) * 18.0);\n      float ring2 = exp(-abs(r - 0.58) * 10.0);\n      float rings = 0.5 + 0.5 * cos(15.0 * r - t * (1.7 + 1.0 * bass) + 3.0 * fbm(p * 1.3));\n      rings = pow(rings, 4.0);\n      float spiral = sin(8.0 * a + 7.0 * r - t * (0.7 + 1.0 * mid));\n      spiral = 0.5 + 0.5 * spiral;\n      spiral = pow(spiral, 3.0);\n\n      float stars = smoothstep(0.987, 1.0, noise(p * 140.0 + t * vec2(3.0, 1.7)));\n      stars += smoothstep(0.994, 1.0, noise(p * 240.0 - t * vec2(1.2, 2.1))) * 0.8;\n      stars += smoothstep(0.996, 1.0, noise(p * 420.0 + vec2(17.0, -9.0))) * 1.4;\n      stars *= 0.7 + 1.6 * high;\n      stars *= 0.45 + 0.55 * smoothstep(1.3, 0.0, r);\n\n      float starGlow = smoothstep(0.999, 1.0, noise(p * 220.0 + t * 0.2));\n      starGlow += smoothstep(0.9995, 1.0, noise(p * 360.0 - t * 0.12)) * 0.9;\n\n      float dust = smoothstep(0.10, 0.95, fbm(p * 1.9 + vec2(0.0, t * 0.04))) * (0.18 + 0.82 * core);\n      float voids = smoothstep(0.35, 0.80, fbm(p * 4.2 - vec2(t * 0.05, t * 0.02)));\n      float halo = exp(-r * 1.3) * (0.55 + 1.8 * bass) + 0.55 * ring1 + 0.28 * ring2;\n\n      float pulse = ((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(5))) * 0.8 + energy * 0.6;\n      vec3 col = vec3(0.0);\n      col += palette(0.12 + 0.10 * fbm(p * 1.9) + 0.04 * t) * (0.16 + 0.50 * dust);\n      col += palette(0.62 + 0.12 * spiral + 0.08 * t) * (0.15 + 0.85 * rings) * (0.30 + 0.70 * core);\n      col += vec3(0.55, 0.75, 1.15) * halo * (0.28 + 0.72 * pulse);\n      col += vec3(1.0, 0.88, 0.65) * stars * (0.55 + 1.1 * pulse);\n      col += vec3(0.9, 0.95, 1.0) * starGlow * (0.12 + 0.35 * high);\n      col -= vec3(0.10, 0.12, 0.16) * eventHorizon;\n      col -= vec3(0.20, 0.16, 0.26) * core;\n\n      float vignette = smoothstep(1.45, 0.10, r);\n      col *= vignette;\n      col += 0.10 * exp(-r * 3.2) * vec3(0.6, 0.7, 1.0) * (0.2 + amp + 0.7 * pulse);\n      col += 0.03 * vec3(0.2, 0.3, 0.6) * fbm(uv * 12.0 + t * 0.1);\n      col = max(col, 0.0);\n      fragColor = vec4(col, 1.0);\n    }\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "pulse",
+      "label": "Pulse energy",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Add a steady glow to the decaying pulse."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.beats.v1.tail",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-black-hole-core.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-04-18T15:24:12Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom",
+      "pulse"
+    ]
+  }
+}

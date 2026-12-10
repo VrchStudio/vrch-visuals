@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-hex-halo-ritual",
+  "title": "Hex Halo Ritual",
+  "description": "A six-part halo opens around a bright center and flashes with low notes.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:0369765a53699b70daed794938eadf553c9763b853a609cca853871d0a8321f2",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.54081071a1415f08a49f8341998cba72"
+      },
+      {
+        "key": "scene:legacy.starter-f2ff841aca905ae6c33212f8"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-hex-halo-ritual.webp"
+  ]
+}

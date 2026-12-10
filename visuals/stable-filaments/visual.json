@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-stable-filaments",
+  "title": "Stable Filaments",
+  "description": "Mirrored filaments meet at the center. Beat accents switch their arrangement and add a flash.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:6f476696dd3b0ad65698b61a6b44d9f78915b20f6933209b9d014dc53cb8a942",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ce85902160ce5dadb468f07758bf309e"
+      },
+      {
+        "key": "scene:legacy.starter-0fe42215a3b226063cdef835"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-stable-filaments.webp"
+  ]
+}

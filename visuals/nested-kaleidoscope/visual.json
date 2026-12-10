@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-nested-kaleidoscope",
+  "title": "Nested Kaleidoscope",
+  "description": "Fine colored rings and spokes rotate inside a dark kaleidoscope.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:9d0bb828fbd7100fc3fdda94febe500a6b09f64a959ccb50a2dd723d1a4f09ed",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.805cf864d5cb5478aab96b4c87d5e8df"
+      },
+      {
+        "key": "scene:legacy.starter-8ef34834e4d2f525a7a3f45d"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-nested-kaleidoscope.webp"
+  ]
+}

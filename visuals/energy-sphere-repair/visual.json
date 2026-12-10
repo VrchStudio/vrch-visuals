@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-energy-sphere-repair",
+  "title": "Energy Sphere Repair",
+  "description": "A red core sends blue rings outward. Low frequencies enlarge the core and hits launch another wave.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:b12dbc2083757b2e7d45b596cff6fab288d9531670e91221113aabcbbac430ff",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.161fe02e98355fde9fa92e4bcc0a2346"
+      },
+      {
+        "key": "scene:legacy.starter-7a56fcf75f9a9b988b930858"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-energy-sphere-repair.webp"
+  ]
+}

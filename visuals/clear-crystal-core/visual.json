@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-clear-crystal-core",
+  "title": "Clear Crystal Core",
+  "description": "A bright circular core breaks into fine facets and rings as the sound grows.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:f49b8bc2df954b0edb51bcf3dffa00ce1452ba849bc9a46c898a8a084983e1f1",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ab17d202a61653419545b823b24d7de4"
+      },
+      {
+        "key": "scene:legacy.starter-5df956a84729d83396366a36"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-clear-crystal-core.webp"
+  ]
+}

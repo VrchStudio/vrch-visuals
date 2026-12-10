@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-stable-filaments",
+  "title": "Stable Filaments",
+  "description": "Mirrored filaments meet at the center. Beat accents switch their arrangement and add a flash.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float nse(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec2 p=uv;float ang=atan(p.y,p.x),rad=length(p);float beat=smoothstep(0.,1.,(uParam_cut));p*=1.+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1)))*.045;float glow=0.;float fil=0.;for(int i=0;i<8;i++){float k=float(i);p=abs(p)-vec2(.19+.018*sin(t*.17+k*.7),.105);p*=mat2(cos(.34),-sin(.34),sin(.34),cos(.34));p.x+=.18*sin(k*1.7+t*.11)+(mod(floor(vrchPhase_advance() * 2.5), 2.0))*.075*sin(k*2.1);float d=abs(p.x-.105-.028*sin(p.y*6.+k+t*.25+((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))*1.8))-.012-((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.018-((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))*.012;glow+=.012/(abs(d)+.003);float ornate=abs(sin(atan(p.y,p.x)*7.+nse(p*9.+k)*2.));fil+=smoothstep(.035,0.,abs(d))*(.55+.45*ornate)*(1.+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(4)))*.8);p=clamp(p,-1.4,1.4);}float grain=nse(uv*28.+t*.2);vec3 gold=vec3(1.,.34,.055),wine=vec3(.34,.012,.025),silver=vec3(.28,.42,.5);vec3 bassCol=mix(wine,vec3(1.,.06,.18),((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1))));vec3 midCol=mix(gold,vec3(.08,.75,1.),((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2))));vec3 highCol=mix(silver,vec3(.72,.18,1.),((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(4))));vec3 col=vec3(.004,.002,.006);col+=bassCol*(.018+glow*.018);col+=midCol*(fil*1.7+glow*.006);col+=highCol*grain*.008;float edge=smoothstep(1.12,.72,rad);col*=edge;col+=midCol*beat*(.12+glow*.02);col*=1.+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1)))*.7+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.28;col+=highCol*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(4)))*grain*.1;col*=1.-smoothstep(.55,1.15,rad)*.55;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "cut",
+      "label": "Cut flash",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2.0,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the cut flash effect."
+    },
+    {
+      "key": "advance",
+      "label": "Pattern advance",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Set the base level of the pattern advance effect."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [
+    {
+      "binding_version": 2,
+      "binding_id": "cut-audio",
+      "param_key": "cut",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 75,
+      "clamp": true
+    },
+    {
+      "binding_version": 2,
+      "binding_id": "advance-audio",
+      "param_key": "advance",
+      "signal_id": "audio.v2.beat",
+      "signal_type": "trigger",
+      "operator": "add",
+      "depth": 1.0,
+      "input_min": 0,
+      "input_max": 1,
+      "curve": "linear",
+      "polarity": "positive",
+      "attack_ms": 0,
+      "release_ms": 80,
+      "clamp": true
+    }
+  ],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-stable-filaments.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-07-29T08:38:54Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom",
+      "cut",
+      "advance"
+    ]
+  }
+}

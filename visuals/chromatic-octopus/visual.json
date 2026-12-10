@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-chromatic-octopus",
+  "title": "Chromatic Octopus",
+  "description": "Soft blue ribbons coil around one another and brighten where their arcs overlap.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:51bf55794c4291a0ed750ac3401efc3b96792e71f2a6f5614b48284253f3e4ea",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.ca225e5cc6355822a0e92004235c1646"
+      },
+      {
+        "key": "scene:legacy.starter-a37717361ba69fecf96ee0f2"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-chromatic-octopus.webp"
+  ]
+}

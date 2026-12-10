@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-more-blooming-flowers",
+  "title": "More Blooming Flowers",
+  "description": "Small blossoms drift along luminous curves amid broad pools of warm color.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat starterBand(int i) { if (i == 0) return (starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)); if (i == 1) return (starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0)); if (i == 2) return (starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1)); if (i == 3) return (starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1)); if (i == 4) return (starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)); if (i == 5) return (starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(2)); if (i == 6) return (starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2)); return (starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(2)); }\n\n    \n      \n      \n    vec3 vaGrade(vec3 c, vec2 fc){\n      c = max(c, 0.0);\n      float m = max(max(c.r, c.g), c.b);\n      float k = m < 0.8 ? m : 0.8 + 0.2 * (1.0 - exp(-(m - 0.8) * 5.0));\n      c *= k / max(m, 1e-5);\n      return c + (fract(sin(dot(fc*0.00317, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * (1.6/255.0);\n    }\nconst float starterPI = 3.14159265359;\n    float hash21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y); }\n    float petal(vec2 p,float a){\n      p*=mat2(cos(a),-sin(a),sin(a),cos(a));\n      float d=length(p-vec2(.0,.115))-.105;\n      d=max(d,abs(p.x)-(.055+.10*max(0.,1.-abs(p.y)*5.)));\n      return d;\n    }\n    float flower(vec2 p,float scale,float phase){\n      p/=scale; float d=10.;\n      for(int i=0;i<8;i++){ float a=float(i)*starterPI*.25+phase; d=min(d,petal(p,a)); }\n      d=min(d,length(p)-.11); return d*scale;\n    }\n    float spark(vec2 p, vec2 center, float radius, float size){\n      float d=length(p-center)-radius;\n      return exp(-abs(d)*size);\n    }\n    void starterImage(out vec4 fragColor, in vec2 fragCoord) {\n      vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);\n      float time=(iTime); float macro=time*.035, meso=time*.4, micro=time*2.6;\n      float kick=(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0)); float mids=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))*.333;\n      float highs=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(2)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(2)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(2))));\n      float pulse=.55+.55*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.8*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))+.25*((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(5))));\n      vec3 col=vec3(.012,.009,.018);\n      float paper=noise(uv*5.0+vec2(macro*2.,-macro))*0.055+noise(uv*14.0)*.018;\n      col+=vec3(.035,.012,.028)+paper*vec3(.55,.18,.30);\n      vec2 q=uv;\n      q.x+=.12*sin(q.y*4.2+meso*.55)+.035*sin(q.y*15.-micro*.18);\n      float diag=q.x+q.y*.42;\n      float w1=exp(-pow(abs(fract(diag*1.35+macro*.22)-.5)*2.,2.)*18.);\n      float w2=exp(-pow(abs(fract(diag*1.35+0.18+macro*.22)-.5)*2.,2.)*22.);\n      float w3=exp(-pow(abs(fract(diag*1.35+0.36+macro*.22)-.5)*2.,2.)*26.);\n      col+=w1*vec3(.88,.22,.045)*(.42+.48*mids+.22*pulse);\n      col+=w2*vec3(.38,.08,.65)*(.38+.35*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.14*kick);\n      col+=w3*vec3(.22,.62,.12)*(.32+.30*highs+.12*pulse);\n      vec2 sunp=uv-vec2(.31,.19); sunp.x+=.035*sin(meso);\n      float sunr=length(sunp);\n      float rays=0.5+0.5*cos(atan(sunp.y,sunp.x)*18.+.16*sin(meso));\n      float sun=1.-smoothstep(.19+.018*pulse,.215+.018*pulse,sunr);\n      float halo=exp(-sunr*(10.-2.*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))))*(.14+.1*pulse);\n      col+=vec3(.98,.31,.045)*(sun*(.8+.18*kick+.22*pulse)+halo);\n      col+=vec3(.65,.12,.42)*smoothstep(.22,.14,sunr)*.08*(.5+.5*rays);\n      vec2 f1=uv-vec2(-.36,-.23); f1+=vec2(.025*sin(meso*.7),.015*cos(meso));\n      vec2 f2=uv-vec2(.02,-.03); f2+=vec2(.018*cos(meso*.8),-.02*sin(meso));\n      vec2 f3=uv-vec2(.42,-.35); f3+=vec2(-.015*sin(meso),.02*cos(meso*.6));\n      vec2 f4=uv-vec2(-.15,.28); f4+=vec2(.018*cos(meso*.55),.022*sin(meso*.72));\n      vec2 f5=uv-vec2(.22,.34); f5+=vec2(-.022*sin(meso*.62),.016*cos(meso*.48));\n      vec2 f6=uv-vec2(-.48,.08); f6+=vec2(.014*sin(meso*.9),-.018*cos(meso*.65));\n      float d1=flower(f1,.22+.018*mids+.008*pulse,meso*.12), d2=flower(f2,.16+.012*kick+.006*pulse,1.3-meso*.09), d3=flower(f3,.12+.01*highs+.005*pulse,meso*.1+2.2);\n      float d4=flower(f4,.105+.009*mids+.004*pulse,meso*.08+0.7), d5=flower(f5,.09+.008*highs+.004*pulse,1.8-meso*.07), d6=flower(f6,.075+.007*kick+.003*pulse,meso*.11+3.4);\n      float g1=exp(-abs(d1)*(55.+18.*pulse)),g2=exp(-abs(d2)*(65.+16.*pulse)),g3=exp(-abs(d3)*(75.+14.*pulse));\n      float g4=exp(-abs(d4)*(78.+14.*pulse)),g5=exp(-abs(d5)*(84.+12.*pulse)),g6=exp(-abs(d6)*(92.+10.*pulse));\n      float pet1=smoothstep(.012,-.005,d1),pet2=smoothstep(.01,-.005,d2),pet3=smoothstep(.008,-.004,d3);\n      float pet4=smoothstep(.007,-.003,d4),pet5=smoothstep(.006,-.003,d5),pet6=smoothstep(.005,-.002,d6);\n      col+=pet1*vec3(.70,.10,.58)+g1*vec3(1.0,.28,.06)*(.5+.55*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.35*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));\n      col+=pet2*vec3(.16,.68,.11)+g2*vec3(.76,.13,.48)*(.65+.2*pulse);\n      col+=pet3*vec3(.92,.27,.035)+g3*vec3(.20,.62,.14)*(.7+.18*highs);\n      col+=pet4*vec3(.62,.12,.72)+g4*vec3(.96,.22,.06)*(.42+.3*mids+.2*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));\n      col+=pet5*vec3(.12,.58,.34)+g5*vec3(.92,.18,.42)*(.5+.2*highs+.12*pulse);\n      col+=pet6*vec3(.84,.24,.05)+g6*vec3(.18,.62,.22)*(.46+.25*kick+.12*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));\n      float stem=exp(-abs(uv.y-(.56*uv.x+.18+.045*sin(uv.x*8.+meso)))*80.)*(.35+.35*mids);\n      float stem2=exp(-abs(uv.y-(-.72*uv.x-.34+.035*sin(uv.x*11.-meso)))*95.)*.7;\n      col+=stem*vec3(.22,.62,.12)+stem2*vec3(.75,.15,.38);\n      for(int i=0;i<12;i++){\n        float fi=float(i), a=fi*starterPI*2./12.+meso*(.28+.035*fi)+.08*sin(macro*4.+fi);\n        float rr=.285+.018*sin(fi*2.7+macro*5.)+.028*starterBand(int(i%8))+.018*((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(5))));\n        vec2 orbit=vec2(cos(a),sin(a))*rr+vec2(.31,.19);\n        float s=spark(uv,orbit,.0,170.-35.*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))));\n        vec3 ink=(i%3==0)?vec3(.96,.22,.05):((i%3==1)?vec3(.25,.68,.16):vec3(.48,.10,.72));\n        col+=s*ink*(.18+.22*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.35*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))+.08*highs);\n      }\n      for(int j=0;j<7;j++){\n        float fj=float(j), aa=fj*starterPI*2./7.-meso*.18;\n        vec2 bead=vec2(cos(aa)*(.63+.03*sin(macro*3.+fj)),sin(aa)*.42)+vec2(-.05,.02);\n        float beadGlow=spark(uv,bead,.0,95.-28.*highs);\n        col+=beadGlow*vec3(.72,.12,.42)*(.12+.18*kick+.4*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));\n      }\n      float burst=exp(-abs(sunr-(.235+.025*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))))*80.)*(.3+.9*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))+.25*kick+.2*pulse);\n      col+=burst*vec3(.95,.24,.04);\n      float grain=(noise(uv*85.+micro)-.5)*(.018+.055*highs+.018*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));\n      col+=grain*vec3(.75,.22,.12);\n      float emboss=0.5+0.5*sin((uv.x-uv.y)*42.+macro*9.); \n      col+=emboss*vec3(.07,.025,.09)*(0.35+0.65*sin(macro*2.));\n      float vign=1.-.18*smoothstep(.45,1.05,length(uv*vec2(.82,.92)));\n      col*=vign;\n      fragColor=vec4(vaGrade(col,fragCoord),1.);\n    }\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "pulse",
+      "label": "Pulse energy",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Add a steady glow to the decaying pulse."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.beats.v1.tail",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-more-blooming-flowers.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-06T03:37:42Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom",
+      "pulse"
+    ]
+  }
+}

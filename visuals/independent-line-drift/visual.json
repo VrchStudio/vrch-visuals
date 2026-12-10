@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-independent-line-drift",
+  "title": "Independent Line Drift",
+  "description": "Bright lines slide past one another at different angles and flare on beats.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:f4c99f83e429c94111a2672f3b9115794796cacda3e6bb06fee34cf51ed54acc",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.3524990a6d275314ae8d3e09c2f005ef"
+      },
+      {
+        "key": "scene:legacy.starter-1201ed959660d2ec2362fe5e"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-independent-line-drift.webp"
+  ]
+}

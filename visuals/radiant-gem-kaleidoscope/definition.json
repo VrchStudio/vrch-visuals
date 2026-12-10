@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scene_id": "user.vp-radiant-gem-kaleidoscope",
+  "title": "Radiant Gem Kaleidoscope",
+  "description": "Layers of colored facets unfold around a star-shaped center.",
+  "runtime": {
+    "abi": "vrch-mainimage",
+    "abi_version": 1,
+    "glsl": "300-es",
+    "min_sources": 0,
+    "max_sources": 0,
+    "alpha_mode": "straight",
+    "working_color_space": "linear-srgb",
+    "missing_source_policy": "defined-fallback"
+  },
+  "fragment": {
+    "entry_point": "mainImage",
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nvec3 vaGrade(vec3 c, vec2 fc){\n c = max(c, 0.0);\n float m = max(max(c.r, c.g), c.b);\n float k = m < 0.8 ? m : 0.8 + 0.2 * (1.0 - exp(-(m - 0.8) * 5.0));\n c *= k / max(m, 1e-5);\n return c + (fract(sin(dot(fc*0.00317, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * (1.6/255.0);\n}\nfloat hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);\n float t=(iTime), amp=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2))), beat=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)));\n float macro=sin(t*.035)*.5+.5;float meso=t*.4;float micro=t*2.6;\n vec2 p=uv;float r=length(p);float a=atan(p.y,p.x);\n float symmetry=mix(7.,13.,macro);float sector=6.28318/symmetry;\n a=abs(mod(a+sector*.5,sector)-sector*.5);\n p=vec2(cos(a),sin(a))*r;\n p+=.035*vec2(sin(p.y*18.+meso),cos(p.x*15.-meso));\n float facets=sin(p.x*34.+sin(p.y*12.+meso)*1.7)+sin(p.y*41.-cos(p.x*9.-meso)*1.3);\n float grain=noise(p*28.+vec2(meso*.25,-meso*.18));\n float lattice=pow(abs(sin(p.x*52.+facets*1.8)*sin(p.y*48.-facets)),7.);\n float rays=pow(max(0.,cos(a*symmetry+facets*.5)),18.)*(.55+.45*sin(r*35.-meso));\n float gem=exp(-abs(sin(r*20.-facets*.25+meso*.18))*.9)*(.35+.65*grain);\n float edge=smoothstep(.02,.22,r)*(.35+.65*sin(r*9.-meso*.12)*sin(r*15.+meso*.08));\n vec3 green=vec3(.18,1.25,.22),magenta=vec3(1.25,.04,.62),violet=vec3(.45,.06,1.0),gold=vec3(1.15,.55,.04);\n vec3 col=vec3(.006,.002,.012);\n col+=green*(.20+.22*noise(p*7.+meso*.04))*(.35+.65*edge);\n col+=magenta*(.22*gem+.48*lattice+.18*grain);\n col+=violet*(.16+rays*.7+facets*.025);\n col+=gold*pow(max(0.,sin(r*31.-meso*.3+facets)),20.)*.75;\n float sparkle=pow(max(0.,sin(p.x*91.+micro)*sin(p.y*83.-micro)),22.);\n col+=vec3(.35,1.0,.8)*sparkle*(.3+(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))*1.8+(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0))*.8);\n col*=1.0+(starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))*.35+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*.28;\n col+=magenta*beat*.65*(.25+.75*noise(p*18.));\n float vign=1.-.18*smoothstep(.55,1.15,r);col*=vign;\n fragColor=vec4(vaGrade(col,fragCoord),1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+  },
+  "parameters": [
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Motion",
+      "description": "Enlarge the pattern around the center."
+    }
+  ],
+  "signals": [
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.beat",
+      "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    }
+  ],
+  "default_bindings": [],
+  "quality": {
+    "cost_hint": "low",
+    "profiles": {
+      "edge": {
+        "variant": "edge",
+        "preferred_scale": 0.5
+      },
+      "standard": {
+        "variant": "standard",
+        "preferred_scale": 0.75
+      },
+      "high": {
+        "variant": "high",
+        "preferred_scale": 1.0
+      }
+    }
+  },
+  "catalog": {
+    "category": "Generate",
+    "tags": [],
+    "thumbnail_ref": "scenes/v1/thumbnails/selector-user.vp-radiant-gem-kaleidoscope.webp",
+    "roles": [
+      "experience-example"
+    ]
+  },
+  "provenance": {
+    "kind": "ai-derived",
+    "created_at": "2026-08-05T01:40:19Z"
+  },
+  "ui": {
+    "simple_parameters": [
+      "zoom"
+    ]
+  }
+}

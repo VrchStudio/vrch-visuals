@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-amber-kaleidoscope",
+  "title": "Amber Kaleidoscope",
+  "description": "Colored spokes twist around the center and repeat into a bright rosette as the music builds.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:9a573aa0b577031dd257449504da9dea91d278c05ccadf102591394f57799410",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.38a202d15e095e638e659c9adbd312b1"
+      },
+      {
+        "key": "scene:legacy.starter-d9dfc8d000cf1504194202b8"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-amber-kaleidoscope.webp"
+  ]
+}

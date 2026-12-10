@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "visual_id": "user.vp-cyber-coral-palace",
+  "title": "Cyber Coral Palace",
+  "description": "Neon coral outlines curl and overlap in a circular cluster.",
+  "publisher": "vrch",
+  "tier": "free",
+  "license": "MIT",
+  "content_hash": "sha256:86461cd9ae8b56172a6b20cd92fd91332b560bc354bb74df10f4cba785a9829e",
+  "version": "1.0.0",
+  "provenance": {
+    "kind": "ai-derived",
+    "derived_from": [
+      {
+        "key": "visual:local.df49d10a3e255227a58a9e8a90ec39fe"
+      },
+      {
+        "key": "scene:legacy.starter-43a340f36ba80fc23f53fd4b"
+      }
+    ]
+  },
+  "thumbnails": [
+    "selector-user.vp-cyber-coral-palace.webp"
+  ]
+}
