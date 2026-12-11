@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass turns the inner facets and lights the central blue halo.
-- **Mid** — Mids turn the rings by different amounts and brighten the jewels in their facets.
-- **High** — Highs turn the outer rings, broaden the glowing relief and brighten the core star.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Low bands drive the outer ring and the central halo.
+- **Mid** — Middle bands animate the middle rings and their jeweled facets.
+- **High** — Treble animates the innermost ring and the relief surrounding the core.

@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the diamond grid.
-- **Mid** — Mids rock the reflected wedges around the center.
-- **High** — Treble traces the tile seams in cold light.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass changes the spacing of the diamond courses with a gradual attack.
+- **Mid** — Midrange changes the number of mirror wedges when its smoothed level crosses a threshold.
+- **High** — Treble flickers gently across the center of the tiles.

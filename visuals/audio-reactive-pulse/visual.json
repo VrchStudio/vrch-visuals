@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-audio-reactive-pulse",
   "title": "Audio Reactive Pulse",
-  "description": "A pale-gold sun throws a broken corona across a field of blue ripples.",
+  "description": "A yellow core throws broken orange rays across a purple ground threaded with colored interference.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:864799892cd341ee30641842b5af6b34fd5009f5fcaf3eaa6b8875f1ee44965d",
-  "version": "1.1.0",
+  "content_hash": "sha256:2be41e758b2454673377d0a288c0b7ab153d40165a46552dd2ad3eafba6011fb",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

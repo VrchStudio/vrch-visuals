@@ -1,5 +1,9 @@
 # Fluorescent Gearflow
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Fluorescent Gearflow live with Arrow lanes, Junction angle, Arrowheads, and Cross flare.

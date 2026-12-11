@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass changes rose size and brightens the etched strokes.
-- **Mid** — Mids advance the vine growth and the orbit of the satellite flowers.
-- **High** — Treble lights the fine ink lines against the darker paper.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass expands the rose and the visible center bloom.
+- **Mid** — Mids adjust the growth phase and the motion of the surrounding wreath.
+- **High** — Treble alters the finer flower highlights and detail.

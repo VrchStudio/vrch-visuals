@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass displaces the rings radially and deepens the broken grooves.
-- **Mid** — Mids wobble the rake pattern sideways and light its edges.
-- **High** — Treble reveals coarse and fine sand grains.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass displaces the broad sand ripples and strengthens broken grooves.
+- **Mid** — Mids warp the rake lines and brighten their narrow edges.
+- **High** — Treble brings up two scales of sand grain.

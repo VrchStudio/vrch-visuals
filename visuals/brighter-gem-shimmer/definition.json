@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-brighter-gem-shimmer",
   "title": "Brighter Gem Shimmer",
-  "description": "Ruby, emerald and sapphire cuts sit in staggered gold settings on dark blue enamel. Light travels over the broad faces and flashes along the edges.",
+  "description": "Three layers of blue, violet and gold diamond facets drift across a dark ground with narrow diagonal reflections.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(2), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(0), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(3), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  float spacing = (0.96+uParam_pave*0.142)*(0.83+0.39*low);\n  vec2 bed = p*spacing+vec2(0.037*t,-0.026*t);\n  bed.x += mod(floor(bed.y),2.0)*0.5;\n  vec2 cell=floor(bed),q=fract(bed)-0.5;\n  float seed=fract(sin(dot(cell,vec2(127.1,311.7)))*45572.9);\n  float angle=0.23+uParam_facet*(0.48+0.45*seed)+1.33*mid+0.07*t;\n  vec2 v=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*q;\n  float fit=0.13+0.24*sqrt(uParam_inlay/1.2);\n  vec2 cut=v/vec2(fit,fit*1.29);\n  vec2 ac=abs(cut);\n  float stoneD=max(max(ac.x,ac.y),0.69*(ac.x+ac.y));\n  float outside=1.0-smoothstep(1.08,1.15,stoneD);\n  float stone=1.0-smoothstep(0.975,1.025,stoneD);\n  float table=1.0-smoothstep(0.52,0.69,stoneD);\n  vec3 metal=mix(vec3(0.07,0.115,0.17),vec3(0.15,0.235,0.31),0.5+0.5*cos(2.2*(bed.x-bed.y)));\n  vec3 color=mix(metal,mix(vec3(0.39,0.24,0.13),vec3(0.99,0.78,0.45),smoothstep(-0.50,0.50,v.y-v.x)),outside);\n  vec3 base=seed<0.37 ? vec3(0.88,0.12,0.35) : (seed<0.71 ? vec3(0.04,0.77,0.58) : vec3(0.17,0.49,0.98));\n  float face=ac.x>ac.y ? (cut.x>0.0 ? 0.29 : 0.82) : (cut.y>0.0 ? 1.0 : 0.43);\n  float bisect=smoothstep(0.13,0.36,abs(ac.x-ac.y));\n  vec3 bezel=base*(0.41+0.62*face)+vec3(0.27,0.21,0.19)*face*bisect;\n  vec3 center=base*(0.56+0.28*smoothstep(-0.7,0.7,cut.x-cut.y));\n  color=mix(color,mix(bezel,center,table),stone);\n  vec2 crossPos = cut-vec2(0.42*sin(0.83*t+seed*7.0)+0.28*beat,0.46*cos(0.75*t+seed*4.0));\n  float axis=min(abs(crossPos.x),abs(crossPos.y));\n  float spread=(32.0-uParam_sparkline)/30.0;\n  float width=0.018+0.58*spread*spread;\n  float glint=(1.0-smoothstep(0.16*width,1.8*width,axis))*exp(-0.59*length(crossPos));\n  float polish=0.5+0.5*cos(cut.x*3.2-cut.y*2.0-0.82*t-seed*5.0);\n  vec3 flash=vec3(1.0,0.96,0.83);\n  color=mix(color,flash,stone*0.77*sqrt(high)*polish);\n  float edgeFade=1.0-smoothstep(0.90,1.34,stoneD);\n  float open=0.36+0.47*spread+0.16*sqrt(high);\n  color=mix(color,flash,glint*edgeFade*open);\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nfloat h(vec2 p){\n  return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);\n}\nfloat n(vec2 p){\n  vec2 i=floor(p),q=fract(p);\n  q=q*q*(3.-2.*q);\n  return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+1.),q.x),q.y);\n}\nfloat dia(vec2 p){\n  return abs(p.x)+abs(p.y);\n}\nvec3 gem(vec2 p,float g,float sc,float seed){\n  vec3 col=vec3(0.);\n  float grid=uParam_pave;\n  vec2 z=p*grid*sc;\n  vec2 id=floor(z);\n  vec2 q=fract(z)-.5;\n  float rr=length(id+q);\n  float k=h(id+seed);\n  float ang=(k-.5)*uParam_facet+iTime*(.08+k*.12);\n  mat2 R=mat2(cos(ang),-sin(ang),sin(ang),cos(ang));\n  vec2 cc=(id+.5)/grid/sc;\n  float wob=n(id*.17+seed+iTime*.12)-.5;\n  cc+=normalize(cc+.0001)*wob*.018*(.3+(.72*band0.x+.28*band0.y));\n  cc*=1.-.62*g;\n  vec2 d=(R*(p-cc))*exp(-1.65*(uParam_inlay-.33));\n  float sz=(uParam_inlay+(.55*k))*(.76+.72*g)/grid/sc;\n  float edge=smoothstep(sz,sz-.012,dia(d));\n  float inner=smoothstep(sz*.82,sz*.12,dia(d));\n  float shine=pow(max(0.,1.-abs(d.x+d.y)*(9.*uParam_sparkline/15.)),8.)+pow(max(0.,1.-abs(d.x-d.y)*(9.*uParam_sparkline/15.)),8.)*.7;\n  vec3 a=vec3(.05,.42,.72),b=vec3(.72,.08,.95),e=vec3(1.,.72,.2);\n  vec3 ccx=mix(a,b,k);\n  ccx=mix(ccx,e,smoothstep(.7,1.,k));\n  float gl=exp(-dia(d)/(sz*.92))*edge;\n  col+=ccx*(edge*.6+inner*.5+shine*.58)*(.4+gl*1.8);\n  col+=e*shine*(.58+.14*abs(uParam_sparkline-15.)*band1.z);\n  return col;\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  float low=smoothstep(.08,.72,(.72*band0.x+.28*band0.y));\n  float beat=smoothstep(.2,1.,levels.y);\n  float pulse=low*.78+beat*.2;\n  vec2 drift=vec2(sin(iTime*.23),cos(iTime*.19))*.018*(.25+band0.z*.5);\n  vec2 p=uv+drift;\n  float field=n(p*2.4+iTime*.035);\n  vec3 col=vec3(.002,.004,.012);\n  col+=vec3(.008,.015,.035)*pow(max(0.,1.-length(uv)*.55),2.);\n  vec3 a=gem(p,pulse,1.,1.7);\n  vec3 b=gem(p*1.01+vec2(.013,-.009),pulse*.9,1.55,8.3)*.58;\n  vec3 d=gem(p*.99-vec2(.018,.014),pulse*1.05,.67,15.1)*.36;\n  float hi=max(max(band1.y,band1.z),band1.w);\n  float sparkle=pow(max(0.,n(p*42.+iTime*.3)-.7),7.)*(.45+hi*3.1);\n  col+=a+b+d;\n  col+=vec3(.2,.55,1.)*sparkle;\n  col*=1.-smoothstep(.62,1.05,length(uv));\n  col+=vec3(.5,.12,.8)*beat*.07;\n  fragColor=vec4(col,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(2),vrchReadSignal(2),vrchReadSignal(0),vrchReadSignal(0));\n    band1=vec4(vrchReadSignal(0),vrchReadSignal(1),vrchReadSignal(1),vrchReadSignal(1));\n    levels=vec4(vrchReadSignal(4),vrchReadSignal(3),0.,0.);\n  }\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -40,7 +40,7 @@
       "step": 0.75,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Change how many cut stones fit across the setting."
+      "description": "Change the grid spacing in all three layers of gemstones."
     },
     {
       "key": "facet",
@@ -52,7 +52,7 @@
       "step": 0.14,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Spread the cuts through different orientations, or align the whole setting."
+      "description": "Turn the sloping faces by different amounts from stone to stone."
     },
     {
       "key": "inlay",
@@ -64,7 +64,7 @@
       "step": 0.043,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Grow each stone until adjacent settings nearly meet."
+      "description": "Grow the colored stone faces across their settings."
     },
     {
       "key": "sparkline",
@@ -76,7 +76,7 @@
       "step": 0.9,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Broaden or narrow the crossed light streaks across each facet."
+      "description": "Spread or tighten the two diagonal reflections and raise their treble response off the starting width."
     }
   ],
   "signals": [
@@ -107,6 +107,12 @@
     {
       "id": "audio.vibingart.v1.features",
       "type": "texture",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
       "optional": true,
       "default": 0
     }

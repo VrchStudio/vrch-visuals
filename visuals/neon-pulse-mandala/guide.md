@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pushes the wheel outward in time with low notes.
-- **Mid** — Midrange rotates the ray pattern and adds light behind the spokes.
-- **High** — Treble lifts the fine grain and adds brightness along the wheel.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass crosses a gate to launch an outward pulse; the pulse then decays even if the note sustains.
+- **Mid** — Mids swell the wheel, rotate its rays and lift the surrounding aura.
+- **High** — Treble increases the fine grain in the wheel.

@@ -1,5 +1,9 @@
 # Music Collapse
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Music Collapse live with Checker pitch, Aperture floor, Check bending, and Aperture roll.

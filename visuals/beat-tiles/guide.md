@@ -1,22 +1,22 @@
 # Beat Tiles
 
-Large blocks of dusk sky and stepped rooftops slide across a bank of city panels. Amber windows sit beneath mint cornices.
+Neon cyan streets and pink tower outlines repeat in dark panels. A stepped shutter moves from panel to panel.
 
 ## Play
 
-Start with wide columns and a low horizon. Bring in midrange to watch neighboring towers trade height, then deepen the moving shade.
+Adjust columns and horizon to frame a panel. Move Tower height off its starting position to play the roofline with midrange.
 
 ## Performance controls
 
-- **E1 · Panel columns** — Divide the wall into broad city panels or a run of narrower ones.
-- **E2 · Tower height** — Raise or lower the roofs together above each panel horizon.
-- **E3 · Horizon** — Lift or lower the entire skyline and its window rows inside their fixed frames.
-- **E4 · Shutter depth** — Deepen the moving shutter shadows that sweep through each panel.
+- **E1 · Panel columns** — Divide the wall into broad or narrow skyline panels.
+- **E2 · Tower height** — Raise the tower outlines and increase their midrange movement away from the starting height.
+- **E3 · Horizon** — Raise or lower the road grid and vanishing line in each panel.
+- **E4 · Shutter depth** — Deepen or soften the moving shade, and reveal violet window highlights with treble away from its starting depth.
 
 ## Sound
 
-- **Low** — Bass brings more skyline panels into the frame.
-- **Mid** — Midrange raises every other rooftop and lowers its neighbor. Their amber window rows travel with the cornices.
-- **High** — Treble widens and lights the amber window panes and brightens the panel seams. Beats move the shutters.
+- **Low** — A bass peak or detected beat advances the shutter and briefly lights the center.
+- **Mid** — At the source setting mids leave the geometry alone. Move Tower height off center to let mids move the rooflines.
+- **High** — The original adds a faint blue wash. Move Shutter depth to hear treble pick out the violet windows.
 
-Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

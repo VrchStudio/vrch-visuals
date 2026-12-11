@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-clear-flow",
   "title": "Clear Flow",
-  "description": "Pale green and blue filaments curl into repeated star-like vortices.",
+  "description": "A turquoise current winds among folded layers. Treble brings out a field of square sparkles.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:4a0e875cbdc85ac91d6c342d3649fd30e08397f9e9c46f77955b7cb06cda60bd",
-  "version": "1.1.0",
+  "content_hash": "sha256:f051a2938b12fe37bb5d9ba7883ed6133a31de64ad000aa44f42c48e4f74071a",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

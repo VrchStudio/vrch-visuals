@@ -1,8 +1,10 @@
 # Chromatic Pulse
 
-Fine luminous contours fold into a moving, pulsating field.
+Fine luminous contours fold into a moving field of coloured ribbons.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Broaden the ribbons and reduce Glass density to see each fold. Bring the glass back when the contours are thin.
 
@@ -15,8 +17,8 @@ Broaden the ribbons and reduce Glass density to see each fold. Bring the glass b
 
 ## Sound
 
-- **Low** — Bass crowds more contours into each folded layer.
-- **Mid** — Midrange tightens the illuminated ribbons into fine edges.
-- **High** — Treble adds lobes around the fold.
+- **Low** — Bass alters the speed of the radial wave crossing the folds.
+- **Mid** — Midrange shifts the colour phase of each layer.
+- **High** — Treble moves the angular wave faster and adds pale highlights to the strongest ridges.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

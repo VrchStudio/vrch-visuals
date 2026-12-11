@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the red core.
-- **Mid** — Mids change the phase of the shock fronts.
-- **High** — Treble lights the blue corona and fine sparks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — A bass threshold crossing launches a shock wave. Sustained bass swells the red core.
+- **Mid** — The original sphere has no independent midrange input. Move Crown offset away from its starting position to let this band pull crown offset back toward its original setting on each accent.
+- **High** — Treble lights a fine scattering of stars and grain around the nucleus.

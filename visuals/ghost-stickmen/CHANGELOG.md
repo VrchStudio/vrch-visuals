@@ -1,5 +1,9 @@
 # Ghost Stickmen
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Ghost Stickmen live with Figure height, Procession span, Arm reach, and Spirit mist.

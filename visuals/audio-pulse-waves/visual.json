@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-audio-pulse-waves",
   "title": "Audio Pulse Waves",
-  "description": "A staff of electric-blue traces bends across the screen while a cyan chase moves between the rows.",
+  "description": "Forty-eight fine blue traces form a waving staff. On beats, a luminous chase advances along the rows.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:4203d32e179d64a562af1295195df603e6584818d38d644d00beac58fad7fbf5",
-  "version": "1.1.0",
+  "content_hash": "sha256:e766ec6fc66a8018777987739df4c5a78e76d19a96f52ac3a6ab4ebe2074701d",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

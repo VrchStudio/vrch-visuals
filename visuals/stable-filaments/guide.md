@@ -17,6 +17,10 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the folds and lifts the wine-colored glow.
-- **Mid** — Mids move the narrow lines and turn their gold toward cyan.
-- **High** — Treble picks out a second hairline just beside each fold, with pale silver glints and violet tips.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass pushes the folds outward and shifts their wine-red color.
+- **Mid** — Mids undulate and widen the filaments, moving the gold toward cyan.
+- **High** — Treble increases the edge energy and shifts silver toward violet, with a finer grain on top.
+
+With sustained loud input, the source gradually broadens the filaments until they can fill the frame. Lower **Gilt brightness** to soften the gold and preserve their outlines during long passages.

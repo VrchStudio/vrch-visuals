@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass shakes the shards and displaces scan lines.
-- **Mid** — Mids shift the colors within the broken folds.
-- **High** — Treble slices horizontal bars through the image.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass pushes the fractured pattern and its pulse.
+- **Mid** — Midrange disturbs the mirrored shards.
+- **High** — Treble draws out the interference and colored edges.

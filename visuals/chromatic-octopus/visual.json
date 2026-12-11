@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-chromatic-octopus",
   "title": "Chromatic Octopus",
-  "description": "Soft blue ribbons coil around one another and brighten where their arcs overlap.",
+  "description": "Eight curling arms surround a pulsing mantle. The ink jet and ripples move with the music.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:ab9cf3d60d38a7f5960ff7b7b2744181b0e454d6df1e7dafee7a839d85a29ca6",
-  "version": "1.1.0",
+  "content_hash": "sha256:1ef064f0228e52cacf56d1fe927d1a0e65f9e82818f9ce01beef548d4bd57dc0",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

@@ -1,5 +1,9 @@
 # Three-D Floral Depth
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Three-D Floral Depth live with Corolla radius, Petal relief, Petal count, and Depth haze.

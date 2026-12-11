@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-cyber-coral-palace",
   "title": "Cyber Coral Palace",
-  "description": "Neon coral outlines curl and overlap in a circular cluster.",
+  "description": "Glowing coral arches, radial ribs and a circular moat surround the central chambers.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:e13be62e15c7bc086c3942680626516e1e9608dcaa135ca6151be5f509eb4bcf",
-  "version": "1.1.0",
+  "content_hash": "sha256:e1082a391b13568940d5be941fb4cc6e0f8a065b98c17c4a77e96f586a6d306c",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

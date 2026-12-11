@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pushes the rings wider and brightens their amber edges.
-- **Mid** — Mids displace alternating ring banks horizontally.
-- **High** — Treble picks out the specular edge and small glints inside the rings.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass eases into the breathing motion and separates the expanding and contracting rings.
+- **Mid** — The rings originally follow overall level and beat, with no separate midrange input. Move Cell drift away from its starting position to let this band pull cell drift back toward its original setting on each accent.
+- **High** — The rings originally have no separate treble input. Move Wire gauge away from its starting position to let this band pull wire gauge back toward its original setting on each accent.

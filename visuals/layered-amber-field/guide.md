@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass rocks the standing wave across the sand.
-- **Mid** — Mids twist the standing modes and send ripples along the amber echo.
-- **High** — Treble brings buried grains to the surface.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — A low spectral center selects a different plate mode after a short hold.
+- **Mid** — The spectral center selects plate modes; the lower mids also affect the resonance pattern.
+- **High** — A high spectral center can select another mode, while the upper bands light the amber rings.

@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass opens the petals and lights the central heart.
-- **Mid** — Mids turn the lace spiral against the petals.
-- **High** — Treble raises the pink hoop glow and adds tiny sparkling flecks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass expands the petals and advances their turn.
+- **Mid** — The original flower has no independent midrange input. Move Lace spiral away from its starting position to let this band pull lace spiral back toward its original setting on each accent.
+- **High** — Treble brings out fine bright detail on the petals.

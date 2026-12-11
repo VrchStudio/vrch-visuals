@@ -1,5 +1,9 @@
 # Mirage
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Mirage live with Mirage fringes, Petal divisions, Heat refraction, and Apparition radius.

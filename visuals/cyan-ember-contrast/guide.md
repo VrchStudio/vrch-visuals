@@ -1,8 +1,10 @@
 # Cyan Ember Contrast
 
-Cool spokes and warm glints radiate from a cut-glass center. Beat accents shift the pattern.
+Cyan and ember-coloured ornaments repeat through a dark vault, with a sideways jolt on accents.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Use a wide Vault depth for separated layers. Tune the diamond spacing against the arches before bringing in the treble glints.
 
@@ -15,8 +17,8 @@ Use a wide Vault depth for separated layers. Tune the diamond spacing against th
 
 ## Sound
 
-- **Low** — Bass subdivides the hall into more gold arches.
-- **Mid** — Midrange repeats the diamond window frames more tightly.
-- **High** — Treble separates the nested vaults into more pronounced layers.
+- **Low** — A bass surge or beat can throw the view sideways and trigger a fading flash.
+- **Mid** — Midrange changes the scale of the nested ornaments.
+- **High** — Treble sparks gold glints along the radial bands.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

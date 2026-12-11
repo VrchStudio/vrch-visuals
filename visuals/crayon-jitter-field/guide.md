@@ -1,8 +1,10 @@
 # Crayon Jitter Field
 
-Jagged golden strokes form a woven field. Beats add bright flecks between the marks.
+Wax-like strokes cross a textured sheet and shake when the bass strikes.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Begin with parallel thick strokes. Increase Crosshatch fan for a woven surface; add Paper shake to break up the lines.
 
@@ -15,8 +17,8 @@ Begin with parallel thick strokes. Increase Crosshatch fan for a woven surface; 
 
 ## Sound
 
-- **Low** — Bass swings the hatch strokes toward the opposite slant.
-- **Mid** — Midrange spreads the angles between crossing strokes.
-- **High** — Treble packs the chalk texture into shorter intervals.
+- **Low** — Bass on the lowest band can trigger a decaying shake that bends the wax strokes.
+- **Mid** — Midrange offsets the phase of the crayon colour.
+- **High** — The original has no independent treble mapping. Raise Paper shake to introduce a fine treble vibration in the strokes.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

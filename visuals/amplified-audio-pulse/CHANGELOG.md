@@ -1,5 +1,9 @@
 # Amplified Audio Pulse
 
+## [1.1.1]
+
+- Restore the original artwork and its audio response at the default controls.
+
 ## [1.1.0]
 
 - Perform with Layer offset, Jade spacing, Line width, Cloth relief; the guide describes each encoder and audio band.

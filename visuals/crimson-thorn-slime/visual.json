@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-crimson-thorn-slime",
   "title": "Crimson Thorn Slime",
-  "description": "Crimson branches split a field of cyan islands, with a glow that builds on beats.",
+  "description": "Crimson thorned stalks emerge through a translucent, wet membrane.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:f5f4db64847f1eb1e54bed44d63bbda475bf2613239626266563dcbe42737afd",
-  "version": "1.1.0",
+  "content_hash": "sha256:b6f82079593bc9751dc912ce3191bef2ea9e4f001e62b5d40ac8905cf9171d69",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

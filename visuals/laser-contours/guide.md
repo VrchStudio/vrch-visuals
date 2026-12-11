@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass changes the contour spacing.
-- **Mid** — Mids shift the terrain sideways and lift its outlines.
-- **High** — Treble picks out the fine intermediate lines.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass adds contour lines to the relief.
+- **Mid** — Mids shift the terrain sideways and brighten its laser contours.
+- **High** — Treble adds a fine dust texture behind the contours. Move Laser stroke away from its starting position to let this band pull laser stroke back toward its original setting on each accent.

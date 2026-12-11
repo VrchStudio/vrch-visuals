@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the whole set of wavefronts and lights their crests.
-- **Mid** — Mids twist the three lobes out of a circle.
-- **High** — Treble strengthens the spectral glint on the tops of the crests.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass spreads the wavefronts and strengthens the oil-colored glow. A beat moves the ripple center.
+- **Mid** — The original wavefronts have no separate midrange input. Move Ripple lobes away from its starting position to let this band pull ripple lobes back toward its original setting on each accent.
+- **High** — Treble raises the fine flecks on the ripple surface. Move Crest width away from its starting position to let this band pull crest width back toward its original setting on each accent.

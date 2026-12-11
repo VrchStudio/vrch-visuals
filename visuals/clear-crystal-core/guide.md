@@ -1,8 +1,10 @@
 # Clear Crystal Core
 
-A bright circular core breaks into fine facets and rings as the sound grows.
+An icy tower and orbiting shards stand against a horizontal aurora.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Open Shard orbit first. Broaden the bevel and reduce Facet etching to make large readable faces.
 
@@ -15,8 +17,8 @@ Open Shard orbit first. Broaden the bevel and reduce Facet etching to make large
 
 ## Sound
 
-- **Low** — Bass carries the orbiting shards outward from the tower.
-- **Mid** — Midrange steepens the side cuts in the wedges.
-- **High** — Treble broadens their reflective bevels.
+- **Low** — Bass makes the icy tower and its shards breathe brighter.
+- **Mid** — Midrange lifts the horizontal aurora behind the crystal.
+- **High** — Treble lights the reflective facets and sparks at the tower and the orbiting shards.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

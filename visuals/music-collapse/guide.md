@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pinches the aperture.
-- **Mid** — Mids roll the checkerboard within its frame.
-- **High** — Treble reveals bright outlines between neighboring checks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — At the original settings, only volume and beat drive the collapsing aperture; low frequencies have no separate input. Move Aperture floor away from its starting position to let this band pull aperture floor back toward its original setting on each accent.
+- **Mid** — Midrange has no separate role in the original aperture. Move Check bending away from its starting position to let this band pull check bending back toward its original setting on each accent.
+- **High** — Treble has no separate role in the original aperture. Move Aperture roll away from its starting position to let this band pull aperture roll back toward its original setting on each accent.

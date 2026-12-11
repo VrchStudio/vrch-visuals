@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-cyan-ember-contrast",
   "title": "Cyan Ember Contrast",
-  "description": "Cool spokes and warm glints radiate from a cut-glass center. Beat accents shift the pattern.",
+  "description": "Cyan and ember-coloured ornaments repeat through a dark vault, with a sideways jolt on accents.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:735ac433ed941c1b1343080c65cbdc676ecaf5d3722589a921540b29c40eda5d",
-  "version": "1.1.0",
+  "content_hash": "sha256:914c726aab961f005c938f8a8fb98a1be2add3f9be66991324883d5225ba224c",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

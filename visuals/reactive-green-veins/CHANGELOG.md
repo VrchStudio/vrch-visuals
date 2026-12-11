@@ -1,5 +1,9 @@
 # Reactive Green Veins
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Reactive Green Veins live with Vein count, Vein thickness, Vein curl, and Sap shine.

@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pulls the horizontal tears farther sideways.
-- **Mid** — Mids displace sections of the street on alternating scan rows.
-- **High** — Treble opens the glitch burst, intensifying blocks and colored streaks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass lengthens horizontal tears when treble or a beat opens the burst gate.
+- **Mid** — With the original settings, midrange alone leaves the street unchanged. Move Block drag away from its starting position to let this band pull block drag back toward its original setting on each accent.
+- **High** — Treble opens the block-tear gate and adds a faint violet wash.

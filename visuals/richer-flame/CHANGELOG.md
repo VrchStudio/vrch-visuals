@@ -1,5 +1,9 @@
 # Richer Flame
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Richer Flame live with Flame width, Updraft, Ember filigree, and Violet fire.

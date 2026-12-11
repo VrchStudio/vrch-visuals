@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass flashes a pink wash across the field.
-- **Mid** — Mids tilt the individual tiles in alternating directions.
-- **High** — Treble sweeps bright strokes around the neon rims and adds fine flecks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass splits the shapes and adds a flash.
+- **Mid** — The original neon tiles have no independent midrange input. Move Tile tilt away from its starting position to let this band pull tile tilt back toward its original setting on each accent.
+- **High** — High bands accent the fine neon edges and detail.

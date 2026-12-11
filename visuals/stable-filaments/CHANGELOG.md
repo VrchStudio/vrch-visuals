@@ -1,5 +1,9 @@
 # Stable Filaments
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Stable Filaments live with Horizontal fold, Vertical fold, Fold turn, and Gilt brightness.

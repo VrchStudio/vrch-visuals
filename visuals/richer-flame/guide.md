@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass flares the bases of the flame tongues.
-- **Mid** — Mids lift the rising flame curtain forward in its cycle.
-- **High** — Treble makes the edges jagged and brings out the fine ember strands.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Flame flashes follow beat and overall level at the original settings; bass has no independent input. Move Flame width away from its starting position to let this band pull flame width back toward its original setting on each accent.
+- **Mid** — Mids speed the upward-moving flame.
+- **High** — Treble adds sharp side-to-side flicker and fine orange-violet ember filigree.

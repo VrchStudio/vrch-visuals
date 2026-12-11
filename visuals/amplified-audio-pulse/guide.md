@@ -1,22 +1,22 @@
 # Amplified Audio Pulse
 
-Copper rings, gold diamonds and jade loops slide past each other across a folded brocade.
+Red, gold and jade outlines interlock over a dark embroidered ground.
 
 ## Play
 
-Start with narrow Line width, then offset the gold print by half a cell. Increase Cloth relief to watch the misregistered prints bend over the same folds.
+Align the two motif layers, spread out the jade loops, and thicken the embroidery to bring its forms forward.
 
 ## Performance controls
 
-- **E1 · Layer offset** — Slide the gold diamond print sideways across the copper rings. Center it for interlocking medallions, then pull it out of register.
-- **E2 · Jade spacing** — Space the jade loops into a few broad shapes or weave them into a dense green print. The copper repeat keeps its spacing.
-- **E3 · Line width** — Broaden the copper and gold outlines into ribbons that overlap the jade layer.
-- **E4 · Cloth relief** — Lift the cloth into rolling folds. The three prints bend together and the troughs darken.
+- **E1 · Layer offset** — Slide the secondary gold motif horizontally across the red layer.
+- **E2 · Jade spacing** — Change the spacing of the intertwined cloud-loop outlines.
+- **E3 · Line width** — Broaden the luminous outlines of the two motif layers.
+- **E4 · Cloth relief** — Bend the woven grid into rolling folds.
 
 ## Sound
 
-- **Low** — Bass opens up the repeat of the copper and gold medallions.
-- **Mid** — Midrange shifts the gold diamonds across the copper rings.
-- **High** — Treble broadens the jade outlines until they cover more of the woven ground.
+- **Low** — Bass swells the brightness of the embroidered ground with a soft attack.
+- **Mid** — Midrange opens the repeat of the motif and tightens its red and jade edges.
+- **High** — Upper bands change the spacing of the cloud loops and sharpen the secondary gold lines.
 
-Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

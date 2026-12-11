@@ -1,24 +1,22 @@
 # Audio Depth
 
-Turquoise and copper strata recede into an off-center underwater cavern. Moving contour lines reveal the depth of each terraced wall.
+The source uses the same multicolored radial pattern as Amber Kaleidoscope. Here the encoders emphasize layers of rings, lateral sway and color bands.
 
 ## Play
 
-Find the dark opening in the rock. Start with widely spaced Depth rings, turn Current drift until the passage leans to one side, and raise Valley depth. Each ledge now catches the light on one face and falls into shadow on the other.
+Hold the ring count low, increase the drift, then deepen the relief until individual ridges stand out.
 
 ## Performance controls
 
-- **E1 · Depth rings** — Space the rock shelves into large terraces or draw many fine contours around the vanishing point.
-- **E2 · Current drift** — Swing the opening farther from the center and shear the near and far walls in opposing directions.
-- **E3 · Valley depth** — Broaden the lit surfaces at the low end or narrow them to ridges above deep dark gaps.
-- **E4 · Color strata** — Stretch the teal and copper minerals into broad seams or alternate narrow mineral layers that displace the contours further down the tunnel.
-
-Zoom remains available in Adjust for framing the mouth of the cavern.
+- **E1 · Depth rings** — Add closely spaced concentric ridges inside the radial pattern.
+- **E2 · Current drift** — Widen the sideways sway in the marbled waves.
+- **E3 · Valley depth** — Narrow the lit crests and open dark gaps between the waves.
+- **E4 · Color strata** — Tighten the radial spacing of the alternating color bands.
 
 ## Sound
 
-- **Low** — Sends a broad pulse toward the rim across successive ledges. Beats add a sharper displacement to the same wave.
-- **Mid** — Pushes four uneven folds into the passage walls, changing the shape of the opening.
-- **High** — Brings out fine, pale sediment bands along the illuminated faces.
+- **Low** — Bass brightens the radial layers and changes how rapidly the marbling sways.
+- **Mid** — Midrange advances and compresses the broad waves while shifting their palette.
+- **High** — Treble speeds up the fine rings and brightens purple spoke details.
 
-Compare a held bass note with a high percussion tap in Demo rhythm or Mic / Line In. The passage continues moving in silence.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

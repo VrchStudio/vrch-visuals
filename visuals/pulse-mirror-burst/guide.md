@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass divides the picture into extra mirror sectors.
-- **Mid** — Mids change the colored noise within each wedge.
-- **High** — Highs intensify the white ridges and shift the tiny sparks around them.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass changes mirror sectors. A strong bass beat can relight the burst and choose a hue target.
+- **Mid** — Middle bands reshape the mirrored ring and its color layers.
+- **High** — A strong upper-band crossing triggers a short spark envelope and shifts the mirror distortion.

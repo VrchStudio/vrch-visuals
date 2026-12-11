@@ -1,5 +1,9 @@
 # Cyber Coral Palace
 
+## [1.1.1]
+
+- Restore the original default picture and sound response while keeping four live controls.
+
 ## [1.1.0]
 
 - Perform with Coral lobes, Rib fan, Palace moat, Arch thickness; the guide describes each encoder and audio band.

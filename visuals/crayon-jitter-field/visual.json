@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-crayon-jitter-field",
   "title": "Crayon Jitter Field",
-  "description": "Jagged golden strokes form a woven field. Beats add bright flecks between the marks.",
+  "description": "Wax-like strokes cross a textured sheet and shake when the bass strikes.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:1295869544d0845984481391b33da1f6370b8cd47d9703f51cc4828f5cf29af3",
-  "version": "1.1.0",
+  "content_hash": "sha256:2fe1c1135bb1eb50dab878c56d4cfafd7f21d12c11ab5f71015769694fe567ce",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

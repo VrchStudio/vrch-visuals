@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass displaces the rings outward.
-- **Mid** — Mids rotate the spokes against the cells.
-- **High** — Treble lights the cell centers in blue.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass brightens the rings; a strong second band fires the kick envelope.
+- **Mid** — Midrange gates can replace the palette or charge the fracture pattern.
+- **High** — Presence flashes the faults; higher hits change the retained palette, and band six lights the cells.

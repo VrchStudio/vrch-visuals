@@ -1,8 +1,10 @@
 # Chromatic Bloom
 
-A glowing red rosette opens and contracts against a dark background.
+A red corolla opens around a dark center, surrounded by a halo and eye-shaped ornaments.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Bring the outer halo toward the corolla. Change the petal count while keeping the eye ornaments large enough to read.
 
@@ -15,8 +17,8 @@ Bring the outer halo toward the corolla. Change the petal count while keeping th
 
 ## Sound
 
-- **Low** — Bass divides the corolla into more petals.
-- **Mid** — Midrange extends the petal tips toward the rim.
-- **High** — Treble draws the outer halo inward.
+- **Low** — Bass pushes the original petals with the kick and the overall pulse.
+- **Mid** — Midrange intensifies the petals and shifts their hue.
+- **High** — Treble brightens the eye-shaped glows and adds fine coloured grain.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

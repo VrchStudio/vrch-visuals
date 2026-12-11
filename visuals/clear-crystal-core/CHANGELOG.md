@@ -1,5 +1,9 @@
 # Clear Crystal Core
 
+## [1.1.1]
+
+- Restore the original default picture and sound response while keeping four live controls.
+
 ## [1.1.0]
 
 - Perform with Shard orbit, Wedge cut, Glass bevel, Facet etching; the guide describes each encoder and audio band.

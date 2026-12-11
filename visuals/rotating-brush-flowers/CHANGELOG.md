@@ -1,5 +1,9 @@
 # Rotating Brush Flowers
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Rotating Brush Flowers live with Brush width, Print offset, Cream ink, and Petal curl.

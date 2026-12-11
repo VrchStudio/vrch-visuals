@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the yellow core and widens the orange rays.
-- **Mid** — Mids warp the violet swirl and change the spacing of inner ripples.
-- **High** — Treble shivers the ray edges and accelerates the colored streaks.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass opens the ray field and pulses the core.
+- **Mid** — Mids alter the violet swirl and the ray field.
+- **High** — Upper bands increase the jagged edge shimmer.

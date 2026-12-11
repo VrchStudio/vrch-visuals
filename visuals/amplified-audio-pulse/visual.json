@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-amplified-audio-pulse",
   "title": "Amplified Audio Pulse",
-  "description": "Copper rings, gold diamonds and jade loops slide past each other across a folded brocade.",
+  "description": "Red, gold and jade outlines interlock over a dark embroidered ground.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:110e126c5ddefffdf271b9b27212b7977a21bc59495dcb7be8f80870e70fa6c7",
-  "version": "1.1.0",
+  "content_hash": "sha256:2af316c71c81888018063dae9e12619007eacf1bb54009d697af55fd22ebb059",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

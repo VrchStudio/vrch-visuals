@@ -1,22 +1,22 @@
 # Audio Reactive Pulse
 
-A pale-gold sun throws a broken corona across a field of blue ripples.
+A yellow core throws broken orange rays across a purple ground threaded with colored interference.
 
 ## Play
 
-Start with a small disc and long rays against wide ripples. Raise Field wobble to break the symmetry, then increase Ripple count for a busier background.
+Pull out the rays, then vary ripple density and bend the entire field around the bright core.
 
 ## Performance controls
 
-- **E1 · Disc radius** — Grow the solid solar disc independently of the background ripples.
-- **E2 · Ray spread** — Extend the broken gold rays far beyond the rim or pull them in to a tight corona.
-- **E3 · Ripple count** — Open the blue field into broad waves or compress it into many narrow concentric ripples.
-- **E4 · Field wobble** — Bend the disc, rays and ripples together into an orbital wobble. At the low end the center stays nearly circular.
+- **E1 · Disc radius** — Change the radius of the yellow solar core.
+- **E2 · Ray falloff** — Draw the broken rays inward or stretch them into the outer field.
+- **E3 · Ripple count** — Change the spacing of the colored radial interference.
+- **E4 · Field wobble** — Increase the displacement of the core, rays and ripples together.
 
 ## Sound
 
-- **Low** — Bass expands the sun and sends the corona outward.
-- **Mid** — Midrange rotates the ray pattern and bends the disc away from its circular path.
-- **High** — Treble exposes the bright blue crests of the surrounding ripples.
+- **Low** — Bass swells the core, lengthens rays and sends radial distortions outward.
+- **Mid** — Midrange changes the spacing and lateral movement of the colored interference.
+- **High** — Treble adds fine rapid displacement and accentuates the colored crossing lines.
 
-Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

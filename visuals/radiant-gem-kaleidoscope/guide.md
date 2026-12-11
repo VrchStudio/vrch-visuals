@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pushes the gemstone facets outward.
-- **Mid** — Mids brighten the body of the gem.
-- **High** — Treble scatters bright mint-colored sparks over the facets.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — At default, overall level and beat drive broad accents; bass alone has no separate effect. Move Gem cut away from its starting position to let this band pull gem cut back toward its original setting on each accent.
+- **Mid** — Middle bands brighten the gem surfaces.
+- **High** — The top bands increase the mint-colored sparkles on the facets.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-beat-tiles",
   "title": "Beat Tiles",
-  "description": "Large blocks of dusk sky and stepped rooftops slide across a bank of city panels. Amber windows sit beneath mint cornices.",
+  "description": "Neon cyan streets and pink tower outlines repeat in dark panels. A stepped shutter moves from panel to panel.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(2), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(3), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(0), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(1), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  vec2 board = p * vec2(0.40 + 0.65*uParam_panels + 0.77*low,1.36) + vec2(0.055*t + 0.24*uParam_advance,0.018*t);\n  vec2 panel = floor(board), uv = fract(board);\n  float seed = fract(sin(dot(panel,vec2(71.1,127.5)))*34193.173);\n  float city = 3.2*uv.x + seed*2.0, tower = floor(city), bay = fract(city);\n  float alternates = 2.0*mod(tower,2.0)-1.0;\n  float ledge = 0.12 + 0.25*uParam_skyline + 0.13*sin(1.8*tower+seed*4.0);\n  float horizon = 0.22 + 0.67*uParam_horizon;\n  float rise = uv.y-horizon;\n  float roof = ledge + 0.37*sqrt(mid)*alternates;\n  vec3 sky = mix(vec3(0.84,0.56,0.62),vec3(0.28,0.52,0.72),uv.y);\n  vec3 wall = mix(vec3(0.12,0.18,0.36),vec3(0.54,0.30,0.48),0.5+0.5*sin(tower*2.0+seed));\n  float face = 1.0-smoothstep(roof-0.009,roof+0.009,rise);\n  float lamps = sqrt(high);\n  float sash = 1.0-smoothstep(0.18+0.15*lamps,0.21+0.15*lamps,abs(bay-0.5));\n  float floorRow = abs(fract((rise-roof)*3.7)-0.5);\n  float panes = sash*(1.0-smoothstep(0.12+0.12*lamps,0.15+0.12*lamps,floorRow));\n  wall = mix(wall,vec3(0.98,0.74,0.37),panes*(0.35+0.62*lamps));\n  vec3 color = mix(sky,wall,face);\n  float cornice = 1.0-smoothstep(0.009,0.027,abs(rise-roof));\n  color = mix(color,vec3(0.48,0.94,0.81),cornice);\n  float seam = 1.0-smoothstep(0.007,0.023,min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y)));\n  color = mix(color,vec3(0.98,0.52,0.33),seam*(0.53+0.44*lamps));\n  float shutter = smoothstep(-0.64,0.74,cos(5.7*uv.y+seed*6.283185+0.84*t+beat*0.86));\n  color *= 1.0-uParam_shutter*shutter*0.59;\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nvec4 memory;\nfloat originalStep;\nfloat originalBeat;\nfloat hash(vec2 p){\n  return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);\n}\nfloat noise(vec2 p){\n  vec2 i=floor(p),f=fract(p);\n  f=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);\n}\nfloat line(float x,float w){\n  return smoothstep(w,0.,abs(x));\n}\nfloat box(vec2 p,vec2 b){\n  vec2 d=abs(p)-b;\n  return line(max(d.x,d.y),.012);\n}\nvec3 neon(vec3 c,float d){\n  return c*(.35+2.5*d);\n}\nvec3 scene(vec2 p,float id,float flip){\n  float z=hash(vec2(id,4.));\n  p.y=(p.y+.35)/max(.3,.42+.58*uParam_skyline)-.35-(uParam_horizon-.18)*.73;\n  p.x+=(uParam_shutter-.8)*.72*cos(flip*6.283185);\n  vec3 col=vec3(.006,.008,.016);\n  p.x+=sin(p.y*5.+iTime*.4+id)*.025;\n  float horizon=uParam_horizon+hash(vec2(id,2.))*.18;\n  float grd=line(p.y-horizon,.009)*(smoothstep(.9,.1,abs(p.x)));\n  for(int i=0;i<5;i++){\n    float y=horizon+float(i+1)*.13;\n    grd+=line(p.y-y,.006)*smoothstep(1.,0.,abs(p.x));\n  }\n  float van=length(p-vec2(0.,horizon));\n  float roads=line(p.x/(van+.05)-sin(id),.018);\n  float towers=0.;\n  for(int i=0;i<5;i++){\n    float x=-.85+float(i)*.43+hash(vec2(id,float(i)))*.14;\n    float h=(.25+hash(vec2(float(i),id))*.5)*uParam_skyline*(1.+(uParam_skyline-1.)*.50*band0.w);\n    towers+=box(p-vec2(x,-.5+h*.5),vec2(.13,h*.5));\n    towers+=line(p.x-x,.008)*step(p.y,-.5+h);\n  }\n  float sun=length(p-vec2(-.45,.42+z*.08));\n  float ring=line(sun,.012)+line(sun-.07,.008);\n  float wires=line(p.y-(.6*sin(p.x*8.+id)+.2),.006);\n  float sg=box(p-vec2(.35,.2),vec2(.18,.1));\n  float windows=0.;\n  for(int k=0;k<7;k++){\n    float yy=-.5+float(k)*.12;\n    windows+=line(p.y-yy,.012)*step(abs(p.x-.2),.22);\n  }\n  vec3 cyan=vec3(.02,.8,1.),pink=vec3(1.,.03,.38),vio=vec3(.35,.08,1.);\n  vec3 x=col;\n  x+=cyan*(grd+roads*.7+wires*.55);\n  x+=pink*(towers*.55+sg+ring*.7);\n  x+=vio*(windows*.5)*(1.+abs(uParam_shutter-.8)*9.*band1.z);\n  x+=vec3(1.,.55,.08)*(sun<.08?line(sun,.035):0.);\n  float grain=noise(p*24.+id)*.06;\n  x+=grain*vec3(.1,.15,.2);\n  float page=smoothstep(.02,.18,flip)*smoothstep(.95,.72,flip);\n  x*=1.-page*uParam_shutter;\n  return x;\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  vec3 bg=vec3(.003,.004,.009);\n  float haze=noise(uv*2.+iTime*.03)*.025;\n  bg+=haze*vec3(.03,.04,.09);\n  vec2 g=uv*vec2(uParam_panels,1.7);\n  vec2 cell=floor(g+vec2(2.,1.5));\n  vec2 p=fract(g+vec2(2.,1.5))-.5;\n  float id=cell.x+cell.y*7.;\n  float flip=fract((originalStep+1.4*vrchPhase_advance())+hash(vec2(id,9.)));\n  vec3 x=scene(p,id,flip);\n  float edge=1.-smoothstep(.015,.035,max(abs(p.x)-.47,abs(p.y)-.44));\n  x*=edge;\n  float seam=(1.-smoothstep(.008,.018,abs(p.x)))*(1.-smoothstep(.008,.018,abs(p.y)));\n  x+=seam*vec3(.025,.025,.04);\n  float flash=exp(-length(uv)*3.)*originalBeat*.16;\n  x+=flash*vec3(.2,.35,1.);\n  x+=.012*vec3(.1,.18,.3)*(band1.y+band1.z);\n  fragColor=vec4(bg+x,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(2),vrchReadSignal(2),vrchReadSignal(3),vrchReadSignal(3));\n    band1=vec4(vrchReadSignal(3),vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(0));\n    levels=vec4(vrchReadSignal(4),vrchReadSignal(1),0.,0.);\n  }\n  memory=vrchSampleSignalTexture(1,vec2(.125,.5));\n  originalStep=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.x : (iTime*.9);\n  originalBeat=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.y : levels.y;\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -52,7 +52,7 @@
       "step": 0.15,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Divide the cityscape into more narrow panels or a few broad panels."
+      "description": "Divide the wall into broad or narrow skyline panels."
     },
     {
       "key": "skyline",
@@ -64,7 +64,7 @@
       "step": 0.07,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Stretch the outlined towers upward from their bases."
+      "description": "Raise the tower outlines and increase their midrange movement away from the starting height."
     },
     {
       "key": "horizon",
@@ -76,7 +76,7 @@
       "step": 0.028,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Raise or lower the vanishing line inside every tile."
+      "description": "Raise or lower the road grid and vanishing line in each panel."
     },
     {
       "key": "shutter",
@@ -88,7 +88,7 @@
       "step": 0.035,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Control how far each lit tile falls into darkness as it flips."
+      "description": "Deepen or soften the moving shade, and reveal violet window highlights with treble away from its starting depth."
     }
   ],
   "signals": [
@@ -121,6 +121,18 @@
       "type": "scalar",
       "default": 0,
       "optional": true
+    },
+    {
+      "id": "audio.vibingart.v1.state.beat-tiles",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
     }
   ],
   "default_bindings": [

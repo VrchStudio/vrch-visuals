@@ -1,5 +1,9 @@
 # Floating Music Circles
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Floating Music Circles live with Vine spacing, Vine reach, Stem width, and Bud drift.

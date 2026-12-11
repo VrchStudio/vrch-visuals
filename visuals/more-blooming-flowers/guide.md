@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pushes the orange sun and its halo outward.
-- **Mid** — Mids brighten the ribbon behind the flower stems.
-- **High** — Treble brightens the green ribbon and its paper grain.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass brings up the colored petal halos and pushes the beaded orbit outward.
+- **Mid** — Middle bands brighten inner petal details and shift the radius of matching beads.
+- **High** — Treble adds twinkling grains around the flowers and the orbiting sparks.

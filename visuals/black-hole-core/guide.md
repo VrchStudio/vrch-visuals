@@ -1,22 +1,22 @@
 # Black Hole Core
 
-Orange accretion ridges wind around a dark horizon through a stream of cool blue dust.
+A dark center interrupts a luminous blue accretion field, broken spiral ridges, dust and fine stars.
 
 ## Play
 
-Lower Accretion ridges and Spiral arms to find one broad stream. Sweep Gravity drag slowly through zero, then enlarge Halo radius to draw the inner disk under the rim.
+Open the two inner rings, turn the dust against the spiral, then increase the number of arms.
 
 ## Performance controls
 
-- **E1 · Accretion ridges** — Spread the concentric orange ridges apart or wind many narrow ridges across the disk.
-- **E2 · Gravity drag** — Twist the streams around the horizon. Moving through zero reverses the direction of the winding.
-- **E3 · Spiral arms** — Split the dust into a few broad spiral arms or many narrow streams.
-- **E4 · Halo radius** — Expand the black opening and its bright rim together while the outer disk remains in place.
+- **E1 · Accretion ridges** — Pack additional rippling crests into the accretion field.
+- **E2 · Gravity drag** — Twist the dust field around the core; negative values reverse the twist.
+- **E3 · Spiral arms** — Split the broken spiral bands into closer arms.
+- **E4 · Halo radius** — Expand the inner bright ring and central dark region relative to the outer halo.
 
 ## Sound
 
-- **Low** — Bass opens the black horizon and pushes the accretion ridges outward.
-- **Mid** — Midrange shears the paths of the spiral arms around the turning disk.
-- **High** — Treble brings pale-blue dust lanes out of the accretion field. Beats displace the orange ridges and highlight the rim.
+- **Low** — Bass twists the dust, drives the ridges and strengthens the blue halo.
+- **Mid** — Midrange changes how the spiral arms travel through the dust field.
+- **High** — Treble lifts the star glints above the blue dust.
 
-Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

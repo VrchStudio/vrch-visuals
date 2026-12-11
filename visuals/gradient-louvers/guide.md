@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass closes the shutter gap on kicks.
-- **Mid** — Mids light the flat orange blade faces.
-- **High** — Treble catches the cyan grid behind them.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — A bass accent lifts the orange shutter pulse.
+- **Mid** — Mids open the blades, strengthen their masks and light the halos.
+- **High** — Treble flickers the blade edges and the cyan trace.

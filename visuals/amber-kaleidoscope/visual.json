@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-amber-kaleidoscope",
   "title": "Amber Kaleidoscope",
-  "description": "Amber glass petals turn through cobalt shadows. Honey-colored seams trace the rings as the flower folds and opens.",
+  "description": "Colored spokes intersect irregular concentric rings, with fine red and cyan fringes tracing the wheel.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:df0456a26fd936bbf9d8a5f2a42237106f5f6a97c2c9dc10d5e58cd56ff38fe6",
-  "version": "1.2.0",
+  "content_hash": "sha256:ab3a10972dd4e5a73ad006383bafe285a0ca9b7fc9995500c9691ea40ed4c729",
+  "version": "1.2.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

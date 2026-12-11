@@ -1,8 +1,10 @@
 # Crimson Thorn Slime
 
-Crimson branches split a field of cyan islands, with a glow that builds on beats.
+Crimson thorned stalks emerge through a translucent, wet membrane.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Spread the stalks until their silhouette is easy to see. Raise Barb reach, then drag the membrane through the gaps.
 
@@ -15,8 +17,8 @@ Spread the stalks until their silhouette is easy to see. Raise Barb reach, then 
 
 ## Sound
 
-- **Low** — Bass extends the paired barbs away from the stalks.
-- **Mid** — Midrange breaks the sap into smaller pockets.
-- **High** — Treble pulls the teal membrane into broader sideways folds.
+- **Low** — Bass strengthens the thorn highlights and makes hits pulse through the stalks.
+- **Mid** — Midrange lifts the translucent slime between the stems.
+- **High** — Treble catches the fine wet highlights on the membrane.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

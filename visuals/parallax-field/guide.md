@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass strengthens the bright center and shifts the outgoing ripple.
-- **Mid** — Mids tug the lattice in two directions and shift its palette.
-- **High** — Highs displace individual layers and light the blue grid and amber spokes.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass lifts the central glow and shifts the outgoing field.
+- **Mid** — Mids offset the planes and change the lattice palette.
+- **High** — Upper bands displace finer layers and light the grid and spokes.

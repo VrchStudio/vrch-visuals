@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.1]
+
+- Restore the original default picture and sound response while keeping four live controls.
+
 ## [1.1.0]
 
 - Perform with Hatch slant, Crosshatch fan, Chalk spacing, Paper shake; the guide describes each encoder and audio band.

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-chromatic-pulse",
   "title": "Chromatic Pulse",
-  "description": "Fine luminous contours fold into a moving, pulsating field.",
+  "description": "Fine luminous contours fold into a moving field of coloured ribbons.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:1b3d75cc283f4128b1d56e34406d74b1154aa7174291e77f29e8cdb9ea1b0c11",
-  "version": "1.1.0",
+  "content_hash": "sha256:11c56ae59b83fa65e1c1a2a5e6a6d20314ce95665f99d90d00c3cd9ea120de63",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

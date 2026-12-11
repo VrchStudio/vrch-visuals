@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass shifts the concentric fringes.
-- **Mid** — Mids bring the broad blue rim into view.
-- **High** — Treble introduces ripples at the bright petal edges.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass changes the field; strong bass or a beat can select a fresh color seed.
+- **Mid** — Middle frequencies alter the field's distortion and ripples.
+- **High** — Upper bands affect the fine field, and a strong upper-band hit can shift the palette seed.
