@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass makes the engraved totems tremble; the beat adds a smaller jolt.
-- **Mid** — The original totems do not separate middle frequencies. Move Quill offset away from its starting position to let this band pull quill offset back toward its original setting on each accent.
-- **High** — The original totems do not separate high frequencies. Move Etch width away from its starting position to let this band pull etch width back toward its original setting on each accent.
+- **Mid** — The original totems do not separate middle frequencies. Move Quill offset away from its starting position to let this band pull quill offset toward its starting shape as this frequency range gets louder.
+- **High** — The original totems do not separate high frequencies. Move Etch width away from its starting position to let this band pull etch width toward its starting shape as this frequency range gets louder.

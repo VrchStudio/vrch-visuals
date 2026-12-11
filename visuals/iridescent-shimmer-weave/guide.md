@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — The lowest band makes the weave breathe and brings up its colored highlights.
-- **Mid** — The original fabric has no independent midrange input. Move Weave pleats away from its starting position to let this band pull weave pleats back toward its original setting on each accent.
-- **High** — The original fabric has no independent treble input. Move Stitch width away from its starting position to let this band pull stitch width back toward its original setting on each accent.
+- **Mid** — The original fabric has no independent midrange input. Move Weave pleats away from its starting position to let this band pull weave pleats toward its starting shape as this frequency range gets louder.
+- **High** — The original fabric has no independent treble input. Move Stitch width away from its starting position to let this band pull stitch width toward its starting shape as this frequency range gets louder.

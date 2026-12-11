@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass thrusts spines out of the shell and deepens its ripples.
-- **Mid** — The original orb has no separate midrange input. Move Flute depth away from its starting position to let this band pull flute depth back toward its original setting on each accent.
-- **High** — The original orb has no separate treble input. Its highlights follow the beat and overall level. Move Orb body away from its starting position to let this band pull orb body back toward its original setting on each accent.
+- **Mid** — The original orb has no separate midrange input. Move Flute depth away from its starting position to let this band pull flute depth toward its starting shape as this frequency range gets louder.
+- **High** — The original orb has no separate treble input. Its highlights follow the beat and overall level. Move Orb body away from its starting position to let this band pull orb body toward its starting shape as this frequency range gets louder.

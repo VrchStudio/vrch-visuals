@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass squeezes the arms and opens the central eye.
-- **Mid** — The original line field has no independent midrange input. Move Burr spacing away from its starting position to let this band pull burr spacing back toward its original setting on each accent.
+- **Mid** — The original line field has no independent midrange input. Move Burr spacing away from its starting position to let this band pull burr spacing toward its starting shape as this frequency range gets louder.
 - **High** — Treble changes the bright burrs and the fine arm detail.

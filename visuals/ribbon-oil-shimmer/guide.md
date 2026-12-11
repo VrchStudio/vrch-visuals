@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — Bass raises the ribbon pulse.
 - **Mid** — Mids deepen the knots and brighten the moving ribbons.
-- **High** — Treble adds finer oil-film highlights to the ribbons. Move Ribbon width away from its starting position to let this band pull ribbon width back toward its original setting on each accent.
+- **High** — Treble adds finer oil-film highlights to the ribbons. Move Ribbon width away from its starting position to let this band pull ribbon width toward its starting shape as this frequency range gets louder.

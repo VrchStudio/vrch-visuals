@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass pushes the thorn forms open and changes the glow inside the tangle.
-- **Mid** — The original vine field has no independent midrange input. Move Vine sway away from its starting position to let this band pull vine sway back toward its original setting on each accent.
+- **Mid** — The original vine field has no independent midrange input. Move Vine sway away from its starting position to let this band pull vine sway toward its starting shape as this frequency range gets louder.
 - **High** — Treble brightens the vine field and its finer accents.

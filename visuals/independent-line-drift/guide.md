@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass displaces the fault lines and strengthens their kick.
-- **Mid** — The original drift has no independent midrange input. Move Branch angle away from its starting position to let this band pull branch angle back toward its original setting on each accent.
+- **Mid** — The original drift has no independent midrange input. Move Branch angle away from its starting position to let this band pull branch angle toward its starting shape as this frequency range gets louder.
 - **High** — Treble brightens the halo around gouged edges.

@@ -19,6 +19,6 @@ Zoom remains available in Adjust.
 
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
-- **Low** — Flame flashes follow beat and overall level at the original settings; bass has no independent input. Move Flame width away from its starting position to let this band pull flame width back toward its original setting on each accent.
+- **Low** — Flame flashes follow beat and overall level at the original settings; bass has no independent input. Move Flame width away from its starting position to let this band pull flame width toward its starting shape as this frequency range gets louder.
 - **Mid** — Mids speed the upward-moving flame.
 - **High** — Treble adds sharp side-to-side flicker and fine orange-violet ember filigree.

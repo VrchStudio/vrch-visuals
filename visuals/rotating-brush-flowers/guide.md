@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass makes the printed flowers breathe and warms the red ground.
-- **Mid** — The original print has no independent midrange input. Move Print offset away from its starting position to let this band pull print offset back toward its original setting on each accent.
-- **High** — The source calculates a treble level but never uses it to draw the flowers. Move Petal curl away from its starting position to let this band pull petal curl back toward its original setting on each accent.
+- **Mid** — The original print has no independent midrange input. Move Print offset away from its starting position to let this band pull print offset toward its starting shape as this frequency range gets louder.
+- **High** — The source calculates a treble level but never uses it to draw the flowers. Move Petal curl away from its starting position to let this band pull petal curl toward its starting shape as this frequency range gets louder.

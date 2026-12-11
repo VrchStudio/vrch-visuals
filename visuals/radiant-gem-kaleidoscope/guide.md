@@ -19,6 +19,6 @@ Zoom remains available in Adjust.
 
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
-- **Low** — At default, overall level and beat drive broad accents; bass alone has no separate effect. Move Gem cut away from its starting position to let this band pull gem cut back toward its original setting on each accent.
+- **Low** — At default, overall level and beat drive broad accents; bass alone has no separate effect. Move Gem cut away from its starting position to let this band pull gem cut toward its starting shape as this frequency range gets louder.
 - **Mid** — Middle bands brighten the gem surfaces.
 - **High** — The top bands increase the mint-colored sparkles on the facets.

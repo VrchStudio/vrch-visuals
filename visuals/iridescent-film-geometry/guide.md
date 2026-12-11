@@ -20,5 +20,5 @@ Zoom and the other saved controls remain available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass squashes the film. Crossing a low-band threshold builds energy and changes fold order.
-- **Mid** — The original film has no independent midrange input. Move Film folds away from its starting position to let this band pull film folds back toward its original setting on each accent.
+- **Mid** — The original film has no independent midrange input. Move Film folds away from its starting position to let this band pull film folds toward its starting shape as this frequency range gets louder.
 - **High** — Upper frequencies accent fine film detail.

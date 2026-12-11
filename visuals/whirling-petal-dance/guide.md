@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass expands the petals and advances their turn.
-- **Mid** — The original flower has no independent midrange input. Move Lace spiral away from its starting position to let this band pull lace spiral back toward its original setting on each accent.
+- **Mid** — The original flower has no independent midrange input. Move Lace spiral away from its starting position to let this band pull lace spiral toward its starting shape as this frequency range gets louder.
 - **High** — Treble brings out fine bright detail on the petals.

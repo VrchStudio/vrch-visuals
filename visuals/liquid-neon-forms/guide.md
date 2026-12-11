@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — Bass expands the pulsing chains of lobes.
 - **Mid** — Mids reshape the chains and their motion.
-- **High** — Treble adds small noise sparks between the forms. Move Plasma radius away from its starting position to let this band pull plasma radius back toward its original setting on each accent.
+- **High** — Treble adds small noise sparks between the forms. Move Plasma radius away from its starting position to let this band pull plasma radius toward its starting shape as this frequency range gets louder.

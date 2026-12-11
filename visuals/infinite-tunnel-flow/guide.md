@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass accelerates travel along the tunnel walls. Beats light the center star.
-- **Mid** — The original walls have no independent midrange input. Move Panel twist away from its starting position to let this band pull panel twist back toward its original setting on each accent.
-- **High** — The original walls have no independent treble input. Move Wall relief away from its starting position to let this band pull wall relief back toward its original setting on each accent.
+- **Mid** — The original walls have no independent midrange input. Move Panel twist away from its starting position to let this band pull panel twist toward its starting shape as this frequency range gets louder.
+- **High** — The original walls have no independent treble input. Move Wall relief away from its starting position to let this band pull wall relief toward its starting shape as this frequency range gets louder.

@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — Bass beats light the teal core and charge its pulse.
 - **Mid** — Midrange increases the spiral filament density.
-- **High** — The original filaments have no independent treble input. Move Coral flare away from its starting position to let this band pull coral flare back toward its original setting on each accent.
+- **High** — The original filaments have no independent treble input. Move Coral flare away from its starting position to let this band pull coral flare toward its starting shape as this frequency range gets louder.

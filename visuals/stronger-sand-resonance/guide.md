@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Play the four controls
 
 - **Low** — Bass displaces the broad sand ripples and strengthens broken grooves.
 - **Mid** — Mids warp the rake lines and brighten their narrow edges.
-- **High** — Treble brings up two scales of sand grain.
+- **High** — Treble picks out fine and coarse grains along the grooves.

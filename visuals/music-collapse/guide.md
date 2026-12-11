@@ -19,6 +19,6 @@ Zoom remains available in Adjust.
 
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
-- **Low** — At the original settings, only volume and beat drive the collapsing aperture; low frequencies have no separate input. Move Aperture floor away from its starting position to let this band pull aperture floor back toward its original setting on each accent.
-- **Mid** — Midrange has no separate role in the original aperture. Move Check bending away from its starting position to let this band pull check bending back toward its original setting on each accent.
-- **High** — Treble has no separate role in the original aperture. Move Aperture roll away from its starting position to let this band pull aperture roll back toward its original setting on each accent.
+- **Low** — At the original settings, only volume and beat drive the collapsing aperture; low frequencies have no separate input. Move Aperture floor away from its starting position to let this band pull aperture floor toward its starting shape as this frequency range gets louder.
+- **Mid** — Midrange has no separate role in the original aperture. Move Check bending away from its starting position to let this band pull check bending toward its starting shape as this frequency range gets louder.
+- **High** — Treble has no separate role in the original aperture. Move Aperture roll away from its starting position to let this band pull aperture roll toward its starting shape as this frequency range gets louder.

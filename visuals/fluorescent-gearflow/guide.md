@@ -19,6 +19,6 @@ Zoom remains available in Adjust.
 
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
-- **Low** — The original uses overall level and beat for bursts; bass alone does not trigger them. Move Arrow lanes away from its starting position to let this band pull arrow lanes back toward its original setting on each accent.
+- **Low** — The original uses overall level and beat for bursts; bass alone does not trigger them. Move Arrow lanes away from its starting position to let this band pull arrow lanes toward its starting shape as this frequency range gets louder.
 - **Mid** — Mids enlarge the arrows and brighten them at their crossings.
 - **High** — Treble accents the crossing flares.

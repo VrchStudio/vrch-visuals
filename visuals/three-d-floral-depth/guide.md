@@ -10,7 +10,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Raise Depth haze
 
 - **E1 · Corolla radius** — Change the radius of both overlapping flower outlines.
 - **E2 · Petal relief** — Thicken the raised petals or narrow them into fine edges.
-- **E3 · Petal count** — Add or subtract raised petals from the bloom.
+- **E3 · Petal count** — Add or subtract petal folds. Above and below center, the outline bends along raised radial creases.
 - **E4 · Depth haze** — Bring the floating pink, blue and amber lights forward from the backdrop.
 
 Zoom and the other saved controls remain available in Adjust.

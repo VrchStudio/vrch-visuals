@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass opens the tail fan and brightens its gold centers.
-- **Mid** — The middle bands enter a slow breathing modulation and brighten the teal interiors. Move Plume width away from its starting position to let this band pull plume width back toward its original setting on each accent.
+- **Mid** — The middle bands enter a slow breathing modulation and brighten the teal interiors. Move Plume width away from its starting position to let this band pull plume width toward its starting shape as this frequency range gets louder.
 - **High** — Treble adds fine grain across the spread tail.

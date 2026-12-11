@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass makes the tilework breathe; the beat adds a short lift.
-- **Mid** — The original mosaic has no separate midrange input. Move Star points away from its starting position to let this band pull star points back toward its original setting on each accent.
+- **Mid** — The original mosaic has no separate midrange input. Move Star points away from its starting position to let this band pull star points toward its starting shape as this frequency range gets louder.
 - **High** — Treble brightens the outer star, rings and rays.

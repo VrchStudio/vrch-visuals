@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass sweeps the interference bands across the film and changes their color.
-- **Mid** — The original film has no independent midrange input. Move Marbling away from its starting position to let this band pull marbling back toward its original setting on each accent.
+- **Mid** — The original film has no independent midrange input. Move Marbling away from its starting position to let this band pull marbling toward its starting shape as this frequency range gets louder.
 - **High** — Treble adds sparkles and pearlescent microstripes.

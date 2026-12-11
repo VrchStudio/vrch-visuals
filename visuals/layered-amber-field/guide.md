@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
 
 - **Low** — A low spectral center selects a different plate mode after a short hold.
-- **Mid** — The spectral center selects plate modes; the lower mids also affect the resonance pattern.
+- **Mid** — Lower mids subtly shift the resonance pattern. Holding a different spectral center can switch to a different standing-wave pattern.
 - **High** — A high spectral center can select another mode, while the upper bands light the amber rings.

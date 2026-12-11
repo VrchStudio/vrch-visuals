@@ -19,6 +19,6 @@ Zoom remains available in Adjust.
 
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
-- **Low** — The second band contributes a small weight to the thresholded trace-lobe count; the lowest band has no direct input. Move Trace lobes away from its starting position to let this band pull trace lobes back toward its original setting on each accent.
+- **Low** — The second band contributes a small weight to the thresholded trace-lobe count; the lowest band has no direct input. Move Trace lobes away from its starting position to let this band pull trace lobes toward its starting shape as this frequency range gets louder.
 - **Mid** — Midrange shifts trace phase and contributes to the lobe count.
 - **High** — High bands have the strongest weights in the lobe-count threshold and add phosphor grain.

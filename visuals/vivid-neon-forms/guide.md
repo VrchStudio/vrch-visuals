@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass splits the shapes and adds a flash.
-- **Mid** — The original neon tiles have no independent midrange input. Move Tile tilt away from its starting position to let this band pull tile tilt back toward its original setting on each accent.
+- **Mid** — The original neon tiles have no independent midrange input. Move Tile tilt away from its starting position to let this band pull tile tilt toward its starting shape as this frequency range gets louder.
 - **High** — High bands accent the fine neon edges and detail.
