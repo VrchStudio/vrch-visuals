@@ -17,7 +17,7 @@ Bring the outer halo toward the corolla. Change the petal count while keeping th
 
 ## Sound
 
-- **Low** — Bass pushes the original petals with the kick and the overall pulse.
+- **Low** — Bass and overall loudness make the petals swell.
 - **Mid** — Midrange intensifies the petals and shifts their hue.
 - **High** — Treble brightens the eye-shaped glows and adds fine coloured grain.
 
