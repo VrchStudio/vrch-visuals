@@ -5,6 +5,17 @@ function lint(source){
  const text=source.replace(/\/\*[\s\S]*?\*\//g,' ').replace(/\/\/[^\n]*/g,' '),issues=[];
  if(/\bpow\s*\(\s*(?:-\s*(?:\d|[a-zA-Z_])|(?:sin|cos)\s*\()/m.test(text))issues.push('pow-negative-base: use an explicitly nonnegative base');
  if(/\bmod\s*\(\s*floor\s*\([\s\S]{0,100}?\b(?:mask|bits|flags)\b[^;{}]*\/[^;{}]*\)\s*,\s*2(?:\.0)?\s*\)/i.test(text)||/\bfloor\s*\([^;{}]*\/\s*pow\s*\(\s*2(?:\.0)?\s*,/m.test(text))issues.push('float-bit-decode: use integer bit operations');
+ // Match the Pages catalog check for initialized locals that are never read.
+ const tokens=text.match(/[A-Za-z_]\w*|\+\+|--|==|!=|<=|>=|[+*/-]=|\S/g)||[];
+ const writes=new Set(['=','+=','-=','*=','/=','++','--']);
+ const locals=new Set(),reads=new Set();
+ for(let i=0;i<tokens.length;i++){
+  const name=tokens[i],next=tokens[i+1],prev=tokens[i-1];
+  if(!/^[A-Za-z_]/.test(name))continue;
+  if(next==='='&&/^(?:float|int|bool|vec[234]|mat[234])$/.test(prev))locals.add(name);
+  if(!writes.has(next)&&prev!=='++'&&prev!=='--')reads.add(name);
+ }
+ for(const name of locals)if(!reads.has(name))issues.push('unused-local: '+name);
  return issues;
 }
 if(require.main===module){
