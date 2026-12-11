@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+7.1;a*=.5;}return v;}float flame(vec2 p,float k){float w=.13+.27*(1.-smoothstep(.0,.82,abs(p.y)))*(0.72+.24*sin(p.y*4.8+k));w+=.09*sin(p.y*8.0+k*1.7)+.08*(fb(vec2(p.x*2.5,p.y*1.2)+k)-.5);float core=1.-smoothstep(w,w+.07,abs(p.x));float tip=smoothstep(.72,.98,p.y)*smoothstep(.3,-.1,abs(p.x)+.03*sin(p.y*11.+k));return max(core,tip);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))/3.;float t=(iTime)*(.42+.22*mid);vec2 q=uv;q.y-=t;q.y=mod(q.y+1.2,2.4)-1.2;float jag=(hi*hi)*.07*sin(q.y*72.+(iTime)*18.)+.018*sin(q.y*133.-(iTime)*25.);q.x+=jag;float f=flame(q,.0);float f2=flame(q*vec2(1.25,.9)+vec2(.16,-.08),3.);float f3=flame(q*vec2(.72,1.18)+vec2(-.2,.12),7.);float f4=flame(q*vec2(1.65,.68)+vec2(-.28,-.16),11.);float f5=flame(q*vec2(.52,1.42)+vec2(.25,.2),15.);float edge=abs(f-smoothstep(.02,.15,f));float lines=pow(abs(sin((q.x+fb(q*3.4))*(22.+hi*34.)+q.y*8.)),18.);float contour=pow(max(0.,1.-abs(f-.52)*5.),3.);float beat=1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.85+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.35;vec3 bg=vec3(.002,.001,.008)+vec3(.012,.002,.025)*smoothstep(.9,-.5,q.y);vec3 orange=vec3(1.,.16,.015),purple=vec3(.48,.015,1.);vec3 col=bg;col+=orange*(f*.75+f2*.25+f4*.2)*beat;col+=purple*(f3*.78+f5*.32+edge*.6)*beat;col+=mix(orange,purple,.5)*lines*(f*.72+contour*.32)*(.35+hi*1.8);col+=orange*edge*1.6+purple*pow(max(f3+f5*.35,.0),3.)*.7;col+=vec3(1.,.05,.01)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.18*exp(-length(uv)*2.);float vign=1.-smoothstep(.65,1.18,length(uv));col*=.45+.55*vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+7.1;a*=.5;}return v;}float flame(vec2 p,float k){float w=uParam_plume+.27*(1.-smoothstep(.0,.82,abs(p.y)))*(0.72+.24*sin(p.y*4.8+k));w+=.14*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(4))+.09*sin(p.y*8.0+k*1.7)+.08*(fb(vec2(p.x*2.5,p.y*1.2)+k)-.5);float core=1.-smoothstep(w,w+.07,abs(p.x));float tip=smoothstep(.72,.98,p.y)*smoothstep(.3,-.1,abs(p.x)+.03*sin(p.y*11.+k));return max(core,tip);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))/3.;float t=(iTime)*uParam_draft+.65*mid;vec2 q=uv;q.y-=t;q.y=mod(q.y+1.2,2.4)-1.2;float jag=(hi*hi)*.07*sin(q.y*72.+(iTime)*18.)+.018*sin(q.y*133.-(iTime)*25.);q.x+=jag+.003*(uParam_filigree-22.)*sin(q.y*39.+(iTime));float f=flame(q,.0);float f2=flame(q*vec2(1.25,.9)+vec2(.16,-.08),3.);float f3=flame(q*vec2(.72,1.18)+vec2(-.2,.12),7.);float f4=flame(q*vec2(1.65,.68)+vec2(-.28,-.16),11.);float f5=flame(q*vec2(.52,1.42)+vec2(.25,.2),15.);float edge=abs(f-smoothstep(.02,.15,f));float lines=pow(abs(sin((q.x+fb(q*3.4))*(uParam_filigree+hi*34.)+q.y*8.)),18.);float contour=pow(max(0.,1.-abs(f-.52)*5.),3.);float beat=1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.85+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.35;vec3 bg=vec3(.002,.001,.008)+vec3(.012,.002,.025)*smoothstep(.9,-.5,q.y);vec3 orange=vec3(1.,.16,.015),purple=vec3(.48,.015,1.);vec3 col=bg;col+=orange*(f*.75+f2*.25+f4*.2)*beat;col+=purple*uParam_violet*(f3*.78+f5*.32+edge*.6)*beat;col+=mix(orange,purple,.5)*(1.+.07*abs(uParam_filigree-22.))*lines*(f*.72+contour*.32)*(.35+hi*1.8);col+=vec3(1.,.45,.13)*hi*(.62*lines+.35*contour)*(.35+.6*f);col+=orange*edge*1.6+purple*pow(max(f3+f5*.35,.0),3.)*.7;col+=vec3(1.,.05,.01)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.18*exp(-length(uv)*2.);float vign=1.-smoothstep(.65,1.18,length(uv));col*=.45+.55*vign;fragColor=vec4(1.-exp(-1.18*max(col,vec3(0.))),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "plume",
+      "label": "Flame width",
+      "type": "float",
+      "default": 0.13,
+      "min": 0.025,
+      "max": 0.34,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Open the base of each flame tongue or pinch it to a narrow point."
+    },
+    {
+      "key": "draft",
+      "label": "Updraft",
+      "type": "float",
+      "default": 0.42,
+      "min": -0.65,
+      "max": 1.6,
+      "step": 0.1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Reverse or accelerate the rising curtain of flames."
+    },
+    {
+      "key": "filigree",
+      "label": "Ember filigree",
+      "type": "float",
+      "default": 22.0,
+      "min": 5.0,
+      "max": 62.0,
+      "step": 2,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Set the density of fine ember strands inside the orange tongues."
+    },
+    {
+      "key": "violet",
+      "label": "Violet fire",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.05,
+      "max": 2.5,
+      "step": 0.1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Raise the violet flame layer above the orange layer."
     }
   ],
   "signals": [
@@ -52,6 +100,12 @@
     },
     {
       "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
       "type": "scalar",
       "optional": true,
       "default": 0
@@ -95,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "plume",
+      "draft",
+      "filigree",
+      "violet"
     ]
   }
 }

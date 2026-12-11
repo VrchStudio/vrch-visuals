@@ -1,5 +1,9 @@
 # Black Hole Core
 
+## [1.1.0]
+
+- Perform with Accretion ridges, Gravity drag, Spiral arms, Halo radius; the guide describes each encoder and audio band.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

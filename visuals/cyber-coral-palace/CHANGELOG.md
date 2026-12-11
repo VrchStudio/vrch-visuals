@@ -1,5 +1,9 @@
 # Cyber Coral Palace
 
+## [1.1.0]
+
+- Perform with Coral lobes, Rib fan, Palace moat, Arch thickness; the guide describes each encoder and audio band.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-audio-depth",
   "title": "Audio Depth",
-  "description": "Colored spokes twist around the center and repeat into a bright rosette as the music builds.",
+  "description": "Turquoise and copper strata recede into an off-center underwater cavern. Moving contour lines reveal the depth of each terraced wall.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:2e26a7f3691bac2cb8134fb16d0015c7ef5f7f6228ddb3c52210bea6bf8b721e",
-  "version": "1.0.0",
+  "content_hash": "sha256:9524ff88ae58e83b96fa4b2b8772bb5012fb56d896554a5599710b7010f07694",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

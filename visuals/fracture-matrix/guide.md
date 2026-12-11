@@ -2,10 +2,21 @@
 
 A tiled field breaks into bright facets. Kicks, flashes and shifting color mark musical accents.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Hold Cell pitch low while increasing Fault spokes for a clear radial fracture.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance to keep the pattern advancing between beats. Raise Pulse energy to sustain the pulse glow between beats. Raise Kick to increase the kick accent. Raise Flash to hold a brighter flash between hits.
+- **E1 · Fracture rings** — Increase the number of concentric pressure rings crossing the matrix.
+- **E2 · Fault spokes** — Split the central fracture into additional radial spokes.
+- **E3 · Cell pitch** — Change the spacing of the blue crystalline cells.
+- **E4 · Fault opening** — Open the rectangular red fault through the surrounding lattice.
+
+Zoom and the other saved controls remain available in Adjust.
+
+## Sound
+
+- **Low** — Bass displaces the rings outward.
+- **Mid** — Mids rotate the spokes against the cells.
+- **High** — Treble lights the cell centers in blue.

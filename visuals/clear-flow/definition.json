@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}vec2 rot(vec2 p,float a){float s=sin(a),c=cos(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}float spiralField(vec2 p,float t){float r=length(p)+1e-4;float a=atan(p.y,p.x);float k=8.+2.5*sin(t*.13);float m=sin(a*k-log(r)*3.2+t*1.7);float n=sin(a*(k*1.7)+log(r)*4.4-t*1.1);return abs(m*.7+n*.5)/(1.4+r*1.3);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float am=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2)));float lo=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0)));float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1)));vec3 col=vec3(0.);vec2 p=uv;float s=1.;float acc=0.;for(int i=0;i<6;i++){p=rot(p,0.32+0.08*sin(t*.3+float(i)));p=abs(p)-.18-0.03*sin(t*.7+float(i))*am;p*=1.82+0.04*sin(t*.2+float(i));acc+=spiralField(p,t*1.2+float(i)*1.7)*s;s*=.68;}float r=length(uv);float ang=atan(uv.y,uv.x);float ring=sin(log(r+1e-3)*8.-t*2.2+sin(ang*12.+t));float sw=exp(-abs(ring)*4.);float core=exp(-r*1.7)*(1.2+2.5*lo);float glow=exp(-abs(acc)*1.8);vec3 v=0.5+0.5*sin(t*.35+vec3(0.,2.1,4.2)+acc*2.2+r*3.);vec3 pal=.55+.45*cos(6.28318*(v+vec3(0.,.08,.16)+vec3(0.,.15,.35)));vec3 alt=.55+.45*cos(6.28318*(v+vec3(.2,.45,.7)+vec3(.1,.35,.6)));col=mix(pal,alt,.5+.5*sin(t*.2+acc));col*=.12+.9*glow+.55*sw+.9*core;float spark=pow(max(0.,hi-.15),1.5)*hash21(floor((uv+1.0)*18.+t*2.));col+=vec3(1.2,1.1,1.4)*spark*1.8;col+=vec3(.2,.9,.8)*exp(-abs(r-.32-0.08*sin(t*.6))*40.)*(.4+1.2*lo);col+=vec3(.9,.2,1.0)*exp(-abs(r-.68-0.05*sin(t*.4))*35.)*(.3+1.1*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3))));col=pow(max(col,0.),vec3(.85));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}vec2 rot(vec2 p,float a){float s=sin(a),c=cos(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}float spiralField(vec2 p,float t){float r=length(p)+1e-4;float a=atan(p.y,p.x);float k=8.+2.5*sin(t*.13);float m=sin(a*k-log(r)*3.2+t*1.7);float n=sin(a*(k*1.7)+log(r)*4.4-t*1.1);return abs(m*.7+n*.5)/(1.4+r*1.3);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float am=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2)));float lo=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0)));float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1)));vec3 col=vec3(0.);vec2 p=uv;float s=1.;float acc=0.;for(int i=0;i<6;i++){p=rot(p,mix(uParam_fold, -0.72, 0.42 * clamp((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)), 0.0, 1.0))+0.08*sin(t*.3+float(i)));p=abs(p)-mix(uParam_channel, 0.56, 0.42 * clamp((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(4)), 0.0, 1.0))-0.03*sin(t*.7+float(i))*am;p*=mix(uParam_cascade, 2.9, 0.42 * clamp((starterLevel.w > 0.5 ? max(starterBands1.y,max(starterBands1.z,starterBands1.w)) : vrchReadSignal(1)), 0.0, 1.0))+0.04*sin(t*.2+float(i));acc+=spiralField(p,t*1.2+float(i)*1.7)*s;s*=.68;}float r=length(uv);float ang=atan(uv.y,uv.x);float ring=sin(log(r+1e-3)*uParam_rings-t*2.2+sin(ang*12.+t));float sw=exp(-abs(ring)*4.);float core=exp(-r*1.7)*(1.2+2.5*lo);float glow=exp(-abs(acc)*1.8);vec3 v=0.5+0.5*sin(t*.35+vec3(0.,2.1,4.2)+acc*2.2+r*3.);vec3 pal=.55+.45*cos(6.28318*(v+vec3(0.,.08,.16)+vec3(0.,.15,.35)));vec3 alt=.55+.45*cos(6.28318*(v+vec3(.2,.45,.7)+vec3(.1,.35,.6)));col=mix(pal,alt,.5+.5*sin(t*.2+acc));col*=.12+.9*glow+.55*sw+.9*core;float spark=pow(max(0.,hi-.15),1.5)*(.5+.5*cos(log(length(uv)+.08)*19.+sin(atan(uv.y,uv.x)*6.)+t*.45));col+=vec3(1.2,1.1,1.4)*spark*1.8;col+=vec3(.2,.9,.8)*exp(-abs(r-.32-0.08*sin(t*.6))*40.)*(.4+1.2*lo);col+=vec3(.9,.2,1.0)*exp(-abs(r-.68-0.05*sin(t*.4))*35.)*(.3+1.1*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3))));col=pow(max(col,0.),vec3(.85));\n   float liveLog=cos(log(length(uv)+.035)*uParam_rings-iTime*.55);\n   col=vec3(1.)-exp(-max(col,vec3(0.))*.88);\n   col=mix(col*.50,col*1.09+vec3(.10,.16,.2),smoothstep(-.8,.8,liveLog)); \n \n   fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "fold",
+      "label": "Fold angle",
+      "type": "float",
+      "default": 0.32,
+      "min": -0.72,
+      "max": 1.15,
+      "step": 0.039,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Rotate the fold between consecutive layers, changing where the streams meet."
+    },
+    {
+      "key": "channel",
+      "label": "Valley gap",
+      "type": "float",
+      "default": 0.18,
+      "min": 0.015,
+      "max": 0.56,
+      "step": 0.0114,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Open or close the gap made by each mirrored fold."
+    },
+    {
+      "key": "cascade",
+      "label": "Cascade ratio",
+      "type": "float",
+      "default": 1.82,
+      "min": 1.03,
+      "max": 2.9,
+      "step": 0.039,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Set how quickly successive layers shrink toward the core."
+    },
+    {
+      "key": "rings",
+      "label": "Log rings",
+      "type": "float",
+      "default": 8,
+      "min": 2,
+      "max": 24,
+      "step": 0.4583,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Change the number of inward-crowding logarithmic rings."
     }
   ],
   "signals": [
@@ -61,6 +109,12 @@
       "type": "texture",
       "optional": true,
       "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "default": 0,
+      "optional": true
     }
   ],
   "default_bindings": [],
@@ -95,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "fold",
+      "channel",
+      "cascade",
+      "rings"
     ]
   }
 }

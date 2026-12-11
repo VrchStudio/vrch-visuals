@@ -2,10 +2,21 @@
 
 Jagged golden strokes form a woven field. Beats add bright flecks between the marks.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Begin with parallel thick strokes. Increase Crosshatch fan for a woven surface; add Paper shake to break up the lines.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Hatch slant** — Turn the whole family of wax strokes across the page.
+- **E2 · Crosshatch fan** — Open or close the angle between successive layers of hatching.
+- **E3 · Chalk spacing** — Spread the strokes into broad bands or compress them into a close grain.
+- **E4 · Paper shake** — Break up the stroke paths with a larger displacement of the paper texture.
+
+## Sound
+
+- **Low** — Bass swings the hatch strokes toward the opposite slant.
+- **Mid** — Midrange spreads the angles between crossing strokes.
+- **High** — Treble packs the chalk texture into shorter intervals.
+
+Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

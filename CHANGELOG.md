@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
+- Play all 77 Other visuals with four controls shaped for each work, distinct bass, midrange and treble responses, fresh rendered covers and rewritten Guides.
+
+## [1.3.1]
+
 - Shape Amber Kaleidoscope live with Spokes, Twist and Palette alongside Zoom.
+
+## [1.3.0]
 
 - Play 77 audio-reactive GLSL works from Other, each with its own square cover and offline guide.
 

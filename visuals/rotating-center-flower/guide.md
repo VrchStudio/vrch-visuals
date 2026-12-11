@@ -2,10 +2,21 @@
 
 White nested flower outlines rotate against a black ground.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Set Wreath radius first and move Center bloom until the outlines nearly touch.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Rose petals** — Change the petal count in the innermost outline of every rose.
+- **E2 · Wreath radius** — Move the seven satellite roses from a tight bouquet into a wide wreath.
+- **E3 · Etching width** — Open the thin engraved rose lines into heavier graphite outlines.
+- **E4 · Center bloom** — Shrink the center flower to a bud or enlarge it until it fills the wreath.
+
+Zoom remains available in Adjust.
+
+## Sound
+
+- **Low** — Bass changes rose size and brightens the etched strokes.
+- **Mid** — Mids advance the vine growth and the orbit of the satellite flowers.
+- **High** — Treble lights the fine ink lines against the darker paper.

@@ -2,10 +2,21 @@
 
 Pink petal rings turn around a dark center and expand with the music.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Bring the flower nearly to a stop with Flower turn while adjusting the Petal opening; then reverse the turn.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Petal opening** — Change the taper and opening of every nested pink petal.
+- **E2 · Ring spacing** — Spread the six glowing hoops apart or gather them into one collar.
+- **E3 · Lace spiral** — Wind the lace into tighter spirals and twist the petals beneath it.
+- **E4 · Flower turn** — Reverse or speed the whirling petal layers within the luminous hoops.
+
+Zoom remains available in Adjust.
+
+## Sound
+
+- **Low** — Bass opens the petals and lights the central heart.
+- **Mid** — Mids turn the lace spiral against the petals.
+- **High** — Treble raises the pink hoop glow and adds tiny sparkling flecks.

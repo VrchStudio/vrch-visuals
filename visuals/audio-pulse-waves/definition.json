@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-audio-pulse-waves",
   "title": "Audio Pulse Waves",
-  "description": "Blue wave lines bend across a dark field. Beat accents travel from line to line.",
+  "description": "A staff of electric-blue traces bends across the screen while a cyan chase moves between the rows.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(float n){return fract(sin(n*91.7)*43758.5);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float x=p.x,y=p.y;float field=0.,glow=0.,lit=0.;float n=48.;for(int j=0;j<48;j++){float fi=float(j);float yy=(fi-(n-1.)*.5)/n*1.22;float curve=.055*sin(x*(3.0+hash(fi)*3.5)+fi*.37+(iTime)*(.18+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0)))*.85))+(.022+.018*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0))))*sin(x*11.0-fi*.61-(iTime)*(.12+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(1)))*.7));curve+=.028*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0)))*sin(x*22.0+fi*.8-(iTime)*1.8);float bend=.045*x*x*(hash(fi+4.)-.5);float d=abs(y-(yy+curve+bend));float w=.0038+.0025*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+.002*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)));float core=smoothstep(w,0.,d);float halo=exp(-d/(.018+.012*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(1)))+.01*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0)))));float wave=mod(fi-(mod(floor(vrchPhase_advance() * 8.0), 48.0))+n,n);float act=smoothstep(8.5,0.,wave);float pulse=1.0+.8*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*act+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0)))*.45;float energy=(.12+act*1.55)*pulse;field+=core*energy;glow+=halo*energy*.22;lit+=core*act;}float dust=0.;for(int k=0;k<18;k++){float fk=float(k);vec2 z=p*vec2(1.3,2.2)+vec2(fk*1.73,-fk*.91)+(iTime)*(.018+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0)))*.12);dust+=pow(max(0.,sin(z.x*8.0+sin(z.y*5.0))),18.)*(.002+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0)))*.006);}vec3 bg=vec3(.0015,.003,.009)+vec3(.004,.002,.012)*exp(-length(p)*2.0);vec3 neon=vec3(.03,.3,.9)*field+vec3(.1,.25,.8)*glow;neon+=vec3(.02,.07,.18)*dust;float vign=1.0-smoothstep(.65,1.05,length(p));vec3 outc=bg+neon*vign;fragColor=vec4(outc,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(4), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(3), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  // Analytic traces retain their thickness across the wide stage.\n  float spacing = 0.035 + 0.103 * uParam_spread;\n  float h = 0.016 + 0.079*uParam_bend + 0.075*low;\n  float sweep = t*0.6 + uParam_advance*1.4 + beat*0.38;\n  float y = p.y - h * sin(p.x*7.0 - sweep + 0.5*sin(p.y*3.0)) - h*0.49*cos(p.x*12.0+sweep);\n  float staff = y/spacing + 0.3*sin(4.0*p.x+mid*2.0+sweep*0.6) + 0.55*mid*sin(13.0*p.x - sweep);\n  float row = floor(staff+0.5);\n  float d = abs(fract(staff+0.5)-0.5);\n  float shimmer = sqrt(high);\n  float lineWidth = 0.045 + uParam_ink*16.0 + 0.18*shimmer;\n  float trace = 1.0-smoothstep(lineWidth*0.4,lineWidth+0.06,d);\n  float chasePos = 0.5+0.5*cos(row*0.72 - t*1.37 + p.x*2.1 + uParam_advance);\n  float trail = smoothstep(0.88 - uParam_trail*0.047,1.0,chasePos);\n  vec3 lamp = mix(vec3(0.15,0.36,0.79),vec3(0.44,0.96,0.97),trail);\n  vec3 color = mix(vec3(0.035,0.065,0.16),lamp,trace*(0.35+0.65*trail));\n  float echo = 1.0 - smoothstep(0.025,0.10,abs(d-0.32));\n  color = mix(color, vec3(0.51,0.76,0.97), shimmer * echo * 0.90);\n  color += vec3(0.045,0.08,0.11)*exp(-4.5*d)*(0.35+0.65*chasePos);\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
   },
   "parameters": [
     {
@@ -41,6 +41,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Set the base level of the pattern advance effect."
+    },
+    {
+      "key": "bend",
+      "label": "Wave height",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "step": 0.08,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Increase the height of each wave, from level traces to interlocking arcs."
+    },
+    {
+      "key": "spread",
+      "label": "Line spread",
+      "type": "float",
+      "default": 1.22,
+      "min": 0.25,
+      "max": 2.6,
+      "step": 0.045,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Compress the rows into one narrow staff or spread them over the surface."
+    },
+    {
+      "key": "ink",
+      "label": "Core width",
+      "type": "float",
+      "default": 0.0038,
+      "min": 0.0005,
+      "max": 0.022,
+      "step": 0.0007,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Turn fine blue traces into broad bright strokes."
+    },
+    {
+      "key": "trail",
+      "label": "Chase length",
+      "type": "float",
+      "default": 8.5,
+      "min": 1,
+      "max": 32,
+      "step": 1,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Light just the leading row or extend the luminous tail across many rows."
     }
   ],
   "signals": [
@@ -73,6 +121,12 @@
       "type": "texture",
       "optional": true,
       "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "default": 0,
+      "optional": true
     }
   ],
   "default_bindings": [
@@ -83,7 +137,7 @@
       "signal_id": "audio.v2.beat",
       "signal_type": "trigger",
       "operator": "add",
-      "depth": 1.0,
+      "depth": 1,
       "input_min": 0,
       "input_max": 1,
       "curve": "linear",
@@ -106,7 +160,7 @@
       },
       "high": {
         "variant": "high",
-        "preferred_scale": 1.0
+        "preferred_scale": 1
       }
     }
   },
@@ -124,8 +178,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom",
-      "advance"
+      "bend",
+      "spread",
+      "ink",
+      "trail"
     ]
   }
 }

@@ -1,5 +1,9 @@
 # Reactive Line Pulse
 
+## [1.1.0]
+
+- Shape Reactive Line Pulse live with Filament swell, Wire folds, Clay grain, and Ember seam.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

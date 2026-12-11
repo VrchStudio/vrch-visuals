@@ -1,5 +1,9 @@
 # Brighter Gem Shimmer
 
+## [1.1.0]
+
+- Shape the size, cut and moving cross reflections of ruby, emerald and sapphire stones.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-bounce-collision",
   "title": "Bounce Collision",
-  "description": "Bright shapes drift across diagonal streaks. Bass swells their halos and beat accents push the shapes apart.",
+  "description": "Five coral, mint and violet orbs drift across a diagonally striped floor. Colored light pools around each body and blends where their paths meet.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:9d0e39f5a569241680a8c2a05225469341e032360c475ff84fb3691f95a88d8e",
-  "version": "1.0.0",
+  "content_hash": "sha256:67ec23debecc61daefd9e1e8a1cb83c17a95cee3d92131d0ac96ea07ea0aa4b6",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

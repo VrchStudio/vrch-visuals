@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(4.7,2.1);a*=.5;}return v;}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.23,.48)+x*vec3(.9,1.15,1.32)));}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))*.333;float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(2)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(2)));vec3 bg=vec3(.002,.004,.009);float haze=exp(-length(uv)*2.0)*(.018+.025*mid);bg+=vec3(.02,.01,.035)*haze;\nfloat form=smoothstep(-.06,.42,t*.08);vec2 p=uv*1.22;p.x*=1.03+.06*sin(t*.35);float rr=length(p);float ang=atan(p.y,p.x);float warp=fb(p*3.1+vec2(t*.12,-t*.09));float edge=.10+.045*warp+.035*mid;float rad=.53+form*.08+.025*sin(t*.8);float d=rr-rad-edge*(warp-.5);float mask=1.-smoothstep(-.025,.035,d);float z=sqrt(max(0.,1.-min(rr/rad,1.)*min(rr/rad,1.)));vec2 light=normalize(vec2(-.55,.7));float shade=.32+.68*max(0.,dot(normalize(vec2(p.x,p.y)+vec2(0.,.001)),light))*z+.25*z;\nfloat fibers=fb(p*30.+vec2(t*.55,-t*.38));float strands=smoothstep(.36,.66,fb(p*21.+vec2(ang*2.,-t*.16)));strands+=smoothstep(.48,.72,n(vec2(ang*18.+t*.4,rr*44.-t*.3)));float soap=pow(max(0.,1.-abs(ang*.55+t*.13+warp*.7)),7.)*z;float ir=sin(ang*5.+rr*24.+t*.7+warp*4.)*.5+.5;vec3 col=pal(.12+warp*.35+ir*.14+t*.025);col*=shade*(.58+.62*strands);col+=vec3(.15,.3,.48)*soap*(.35+hi*.8);col+=col*(fibers-.45)*.3;float halo=exp(-max(d,0.)*34.)*.12;\nfloat pulse=1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.16+smoothstep(.48,.85,low)*.10;col*=pulse;float fiberGlow=pow(max(0.,strands-.72),3.)*(.25+hi*1.7);col+=pal(.42+warp)*fiberGlow;col+=vec3(.03,.09,.16)*halo;col*=mask;float foam=exp(-abs(d+.025)*70.)*(.18+.35*hi)*smoothstep(.2,.8,n(p*52.+t));col+=vec3(.3,.55,.8)*foam*mask;float vig=1.-smoothstep(.55,1.05,rr);col*=vig;fragColor=vec4(bg+col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(4.7,2.1);a*=.5;}return v;}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.23,.48)+x*vec3(.9,1.15,1.32)));}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float hi=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(1)))*.333;float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(2)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(2)));vec3 bg=vec3(.002,.004,.009);float haze=exp(-length(uv)*2.0)*(.018+.025*mid);bg+=vec3(.02,.01,.035)*haze;\nfloat form=smoothstep(-.06,.42,t*.08);vec2 p=uv*1.22;p.x*=1.03+.06*sin(t*.35);float rr=length(p);float ang=atan(p.y,p.x);float warp=fb(p*3.1+vec2(t*.12,-t*.09));float edge=.10+.045*warp+.035*mid;float rad=uParam_sphere+form*.08+.025*sin(t*.8);float d=rr-rad-.135*low-edge*(warp-.5);float mask=1.-smoothstep(-.025,.035,d);float z=sqrt(max(0.,1.-min(rr/rad,1.)*min(rr/rad,1.)));vec2 light=normalize(vec2(uParam_light,.7));float shade=.21+.97*max(0.,dot(normalize(vec2(p.x,p.y)+vec2(0.,.001)),light))*z+.25*z;\nfloat fibers=fb(p*30.+vec2(t*.55,-t*.38));p+=.075*mid*vec2(sin(ang*3.),cos(ang*2.));float strands=smoothstep(.41,.58,fb(p*uParam_fleece+vec2(ang*2.,-t*.16)));strands+=smoothstep(.48,.72,n(vec2(ang*18.+t*.4,rr*44.-t*.3)));ang+=.36*(uParam_light+.55);float soap=pow(max(0.,1.-abs(ang*.55+t*.13+warp*.7)),7.)*z;float ir=sin(ang*5.+rr*24.+t*.7+warp*4.)*.5+.5;vec3 col=pal(uParam_iridescence+.12+warp*.35+ir*.14+t*.025);col*=shade*(.32+1.0*strands);col+=vec3(.15,.3,.48)*soap*(.35+hi*.8);col+=col*(fibers-.45)*.3;float halo=exp(-max(d,0.)*34.)*.12;\nfloat pulse=1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.45+smoothstep(.48,.85,low)*.10;col*=pulse;float fiberGlow=pow(max(0.,strands-.72),3.)*(.25+hi*1.7);col+=pal(.42+warp)*fiberGlow;col+=vec3(.36,.57,.82)*hi*(.17+.82*smoothstep(.22,.86,strands));col+=vec3(.03,.09,.16)*halo;col*=mask;float foam=exp(-abs(d+.025)*70.)*(.18+.35*hi)*smoothstep(.2,.8,n(p*52.+t));col+=vec3(.3,.55,.8)*foam*mask;float vig=1.-smoothstep(.55,1.05,rr);col*=vig;fragColor=vec4(bg+col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "fleece",
+      "label": "Fleece texture",
+      "type": "float",
+      "default": 21.0,
+      "min": 4.0,
+      "max": 62.0,
+      "step": 2,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Change the scale of the wool strands across the sphere."
+    },
+    {
+      "key": "sphere",
+      "label": "Soap radius",
+      "type": "float",
+      "default": 0.53,
+      "min": 0.25,
+      "max": 0.82,
+      "step": 0.02,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Grow the soap-covered ball until it fills the field."
+    },
+    {
+      "key": "light",
+      "label": "Light direction",
+      "type": "float",
+      "default": -0.55,
+      "min": -2.2,
+      "max": 2.2,
+      "step": 0.2,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Move the light from one side of the wool surface to the other."
+    },
+    {
+      "key": "iridescence",
+      "label": "Film hue",
+      "type": "float",
+      "default": 0.0,
+      "min": -0.35,
+      "max": 0.45,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Shift the thin film across a continuous interference palette."
     }
   ],
   "signals": [
@@ -95,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "fleece",
+      "sphere",
+      "light",
+      "iridescence"
     ]
   }
 }

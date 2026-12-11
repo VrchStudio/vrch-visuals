@@ -1,5 +1,9 @@
 # Mirage
 
+## [1.1.0]
+
+- Shape Mirage live with Mirage fringes, Petal divisions, Heat refraction, and Apparition radius.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

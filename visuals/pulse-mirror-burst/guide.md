@@ -2,10 +2,21 @@
 
 A ring of mirrored light bursts outward, with spark highlights and beat-driven color changes.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Hold Burst radius near the middle and sweep Mirror wander to distort the image inside the ring.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance to keep the pattern advancing between beats. Raise Beat boost to strengthen the beat accent. Raise Pulse energy to sustain the pulse glow between beats. Raise Pulse to increase the underlying pulse. Raise Spark to keep the spark highlights visible.
+- **E1 · Mirror sectors** — Split the burst into fewer large mirrored wedges or many fine slices.
+- **E2 · Burst radius** — Move the white-gold ring outward as the mirrored cloud inside it contracts.
+- **E3 · Mirror wander** — Push the mirror center along a wider wandering path.
+- **E4 · Swirl ridges** — Pack the soft concentric swirl into more closely spaced light ridges.
+
+Zoom and the other saved controls remain available in Adjust.
+
+## Sound
+
+- **Low** — Bass divides the picture into extra mirror sectors.
+- **Mid** — Mids change the colored noise within each wedge.
+- **High** — Highs intensify the white ridges and shift the tiny sparks around them.

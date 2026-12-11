@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}vec2 curve(float q,float n){float a=q*n+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)));float b=q*(n+1.0)+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))*.73;return vec2(sin(a)+.18*sin(q*(n*2.0+1.0)+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))),sin(b)+.18*cos(q*(n*2.0+2.0)-((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))))*.31;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float d=length(uv),ang=atan(uv.y,uv.x);float n=floor(((3.0 + floor(7.0 * min(1.0, 0.06 * vrchReadSignal(1) + 0.38 * vrchReadSignal(0) + 0.56 * vrchReadSignal(2)))))+.5);float md=1e3;float md2=1e3;for (int part=0; part<2; part++) { for (int sub=0; sub<90; sub++) { int i=part*90+sub;float q=6.2831853*(float(i)+.5)/180.0;vec2 z=curve(q,n);float dd=length(uv-z);md=min(md,dd);if(i%3==0)md2=min(md2,dd); } }float line=exp(-md*105.0);float halo=exp(-md*20.0);float scope=exp(-pow(abs((d-.34)/.012),2.0))*.09;float vign=smoothstep(.88,.18,d);float scan=.86+.14*sin(fragCoord.y*2.1+(iTime)*3.0);float grain=(hash(fragCoord+(iTime))-.5)*.035*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)));float pulse=1.0+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.65+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(4)))*.45;vec3 phosphor=vec3(.08,1.0,.32);vec3 col=phosphor*(line*1.5+halo*.25+scope)*vign*scan*pulse;col+=phosphor*(.018+grain)*vign;col+=vec3(.01,.12,.035)*smoothstep(.62,.05,d);fragColor=vec4(col,1.0);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}vec2 curve(float q,float n){float a=q*n+uParam_offset+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)));float b=.6*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(1))+q*(n+1.0)+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))*.73;return vec2(sin(a)+.18*sin(q*(n*2.0+1.0)+((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))),sin(b)+.18*cos(q*(n*2.0+2.0)-((sin(iTime * 0.17) * 0.16 + 0.22 * vrchReadSignal(0)))))*.31;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float d=length(uv),ang=atan(uv.y,uv.x);float n=floor(((3.0 + floor(7.0 * min(1.0, 0.06 * vrchReadSignal(1) + 0.38 * vrchReadSignal(0) + 0.56 * vrchReadSignal(2)))))+.5);n+=floor(2.5*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(0)));n=max(1.,n+uParam_lobes);float md=1e3;float md2=1e3;for (int part=0; part<2; part++) { for (int sub=0; sub<90; sub++) { int i=part*90+sub;float q=6.2831853*(float(i)+.5)/180.0;vec2 z=curve(q,n);float dd=length(uv-z*1.3);md=min(md,dd);if(i%3==0)md2=min(md2,length(uv-z*(1.3+.46*uParam_phosphor)-vec2(.075,-.04)*uParam_phosphor)); } }float line=exp(-md*uParam_beam*.6);float halo=exp(-md*(15.-3.*uParam_phosphor)-md2*(1.+2.*uParam_phosphor));float scope=exp(-pow(abs((d-.34)/.012),2.0))*.09;float vign=smoothstep(.88,.18,d);float scan=.86+.14*sin(fragCoord.y*2.1+(iTime)*3.0);float grain=(hash(fragCoord+(iTime))-.5)*.035*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)));float pulse=1.0+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3)))*.65+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(4)))*.45;vec3 phosphor=mix(vec3(.08,1.0,.32),vec3(1.,.39,.035),uParam_phosphor);vec3 col=phosphor*(1.+.45*uParam_phosphor)*(line*2.4+1.7*exp(-md2*(85.-42.*uParam_phosphor))*uParam_phosphor+halo*(.25+.8*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))+scope)*vign*scan*pulse;col+=phosphor*(.018+grain)*vign;col+=vec3(.01,.12,.035)*smoothstep(.62,.05,d);fragColor=vec4(col,1.0);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "lobes",
+      "label": "Trace lobes",
+      "type": "float",
+      "default": 0,
+      "min": -2,
+      "max": 10,
+      "step": 1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Change the frequency ratio and number of crossings in the oscilloscope trace."
+    },
+    {
+      "key": "offset",
+      "label": "Phase offset",
+      "type": "float",
+      "default": 0,
+      "min": -1.3,
+      "max": 1.8,
+      "step": 0.1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Shift the horizontal oscillator against the vertical to open or close the loops."
+    },
+    {
+      "key": "beam",
+      "label": "Beam focus",
+      "type": "float",
+      "default": 105,
+      "min": 25,
+      "max": 250,
+      "step": 8,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Move from a broad pool of phosphor to a sharp, narrow trace."
+    },
+    {
+      "key": "phosphor",
+      "label": "Afterglow",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 0.04,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Expose the phosphor afterglow behind each sampled trace point, fading it from green toward amber."
     }
   ],
   "signals": [
@@ -101,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "lobes",
+      "offset",
+      "beam",
+      "phosphor"
     ]
   }
 }

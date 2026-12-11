@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nvec3 vaGrade(vec3 c, vec2 fc){\n      c=max(c,0.0);\n      float m=max(max(c.r,c.g),c.b);\n      float k=m<0.8?m:0.8+0.2*(1.0-exp(-(m-0.8)*5.0));\n      c*=k/max(m,1e-5);\n      return c+(fract(sin(dot(fc*0.00317,vec2(12.9898,78.233)))*43758.5453)-0.5)*(1.6/255.0);\n    }\n    mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\n    float sdCapsule(vec2 p,vec2 a,vec2 b,float r){\n      vec2 pa=p-a,ba=b-a;\n      float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.0,1.0);\n      return length(pa-ba*h)-r;\n    }\n    float tendril(vec2 p,float phase,float bend,float width){\n      p.x+=0.32*sin(p.y*2.2+phase)+0.11*sin(p.y*7.0-phase*1.7);\n      p.y+=0.08*sin(p.x*5.0+phase);\n      float d=sdCapsule(p,vec2(-1.55,-1.22),vec2(0.15,0.2),width);\n      d=min(d,sdCapsule(p,vec2(0.15,0.2),vec2(1.55,1.22),width*0.72));\n      return d;\n    }\n    float field(vec2 p,float t,float e){\n      float d=9.0;\n      for(int i=0;i<5;i++){\n        float fi=float(i);\n        vec2 q=p-vec2(-0.55+fi*0.34,0.26*sin(fi*2.1));\n        q*=rot(-0.45+fi*0.31+0.12*sin(t*0.4+fi));\n        float di=tendril(q,t*0.33+fi*1.7+e*1.8,0.2,0.025+0.008*sin(fi));\n        d=min(d,di);\n      }\n      return d;\n    }\n    vec3 spectral(float x){\n      vec3 a=vec3(0.12,0.03,0.22),b=vec3(0.9,0.48,0.55),c=vec3(1.0,0.72,0.42),d=vec3(0.03,0.19,0.32);\n      return a+b*cos(6.28318*(c*x+d));\n    }\n    void starterImage(out vec4 fragColor, in vec2 fragCoord) {\n      vec2 uv=(fragCoord-0.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);\n      float t=(iTime),meso=t*0.4,macro=t*0.035;\n      float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))/3.0;\n      float high=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));\n      vec2 p=uv;\n      p+=0.035*vec2(sin(p.y*8.0+meso),cos(p.x*7.0-meso))*mid;\n      p*=rot(0.08*sin(meso)+0.025*((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(2)))));\n      float d=field(p,meso,((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(2)))));\n      float edge=exp(-abs(d)*26.0),core=exp(-abs(d)*75.0),aura=exp(-abs(d)*5.0);\n      float angular=atan(p.y+0.12*sin(p.x*3.0),p.x);\n      float depth=sin(length(p)*8.0-angular*2.0+sin(p.x*4.0)*0.7);\n      vec3 col=vec3(0.002,0.004,0.012);\n      col+=vec3(0.018,0.008,0.035)*(0.5+0.5*sin(p.x*2.0+p.y*1.7+macro));\n      col+=spectral(0.18*angular+0.11*depth+0.09*sin(length(p)*5.0))*aura*0.24;\n      col+=spectral(0.22*angular+0.18*depth+0.08)*edge*(1.0+mid*1.8);\n      col+=spectral(0.31*angular-0.12*depth+0.34)*core*(1.8+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*2.0+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*2.8);\n      float grain=fract(sin(dot(fragCoord+vec2(t*19.0),vec2(12.9898,78.233)))*43758.5453);\n      col+=spectral(grain+angular*0.08)*high*0.035;\n      float flash=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*exp(-length(p-vec2(-0.42,0.18))*7.0);\n      col+=vec3(1.0,0.18,0.5)*flash*1.2;\n      float vign=0.72+0.28*smoothstep(1.45,0.15,length(uv-vec2(0.18,-0.05)));\n      col*=vign;\n      fragColor=vec4(vaGrade(col,fragCoord),1.0);\n    }\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nvec3 vaGrade(vec3 c, vec2 fc){\n      c=max(c,0.0);\n      float m=max(max(c.r,c.g),c.b);\n      float k=m<0.8?m:0.8+0.2*(1.0-exp(-(m-0.8)*5.0));\n      c*=k/max(m,1e-5);\n      return c+(fract(sin(dot(fc*0.00317,vec2(12.9898,78.233)))*43758.5453)-0.5)*(1.6/255.0);\n    }\n    mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\n    float sdCapsule(vec2 p,vec2 a,vec2 b,float r){\n      vec2 pa=p-a,ba=b-a;\n      float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.0,1.0);\n      return length(pa-ba*h)-r;\n    }\n    float tendril(vec2 p,float phase,float bend,float width){\n      p.x+=uParam_coil*sin(p.y*2.2+phase)+0.11*sin(p.y*7.0-phase*1.7);\n      p.y+=0.08*sin(p.x*5.0+phase);\n      float d=sdCapsule(p,vec2(-1.55,-1.22),vec2(0.15,0.2),width);\n      d=min(d,sdCapsule(p,vec2(0.15,0.2),vec2(1.55,1.22),width*0.72));\n      return d;\n    }\n    float field(vec2 p,float t,float e){\n      float d=9.0;\n      for(int i=0;i<5;i++){\n        float fi=float(i);\n        vec2 q=p-vec2(-0.55+fi*uParam_offset,0.26*sin(fi*2.1));\n        q*=rot(-0.45+fi*uParam_fan+0.12*sin(t*0.4+fi));\n        float di=tendril(q,t*0.33+fi*1.7+e*1.8,0.2,uParam_casing+0.008*sin(fi));\n        d=min(d,di);\n      }\n      return d;\n    }\n    vec3 spectral(float x){\n      vec3 a=vec3(0.12,0.03,0.22),b=vec3(0.9,0.48,0.55),c=vec3(1.0,0.72,0.42),d=vec3(0.03,0.19,0.32);\n      return a+b*cos(6.28318*(c*x+d));\n    }\n    void starterImage(out vec4 fragColor, in vec2 fragCoord) {\n      vec2 uv=(fragCoord-0.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);\n      float t=(iTime),meso=t*0.4,macro=t*0.035;\n      float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))/3.0;\n      float high=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));\n      vec2 p=uv;p.x+=.17*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(5))*sin(p.y*6.+meso);\n      p+=0.035*vec2(sin(p.y*8.0+meso),cos(p.x*7.0-meso))*mid;\n      p*=rot(0.08*sin(meso)+0.025*((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(2)))));\n      float d=field(p,meso,((uParam_pulse + (starterLevel.w > 0.5 ? starterLevel.z : 10.0 * vrchReadSignal(2)))));\n      float edge=exp(-abs(d)*26.0),core=exp(-abs(d)*75.0),aura=exp(-abs(d)*5.0);\n      float angular=atan(p.y+0.12*sin(p.x*3.0),p.x);\n      float depth=sin(length(p)*8.0-angular*2.0+sin(p.x*4.0)*0.7);\n      vec3 col=vec3(0.002,0.004,0.012);\n      col+=vec3(0.018,0.008,0.035)*(0.5+0.5*sin(p.x*2.0+p.y*1.7+macro));\n      col+=spectral(0.18*angular+0.11*depth+0.09*sin(length(p)*5.0))*aura*(.24+.38*high);\n      col+=spectral(0.22*angular+0.18*depth+0.08)*edge*(1.0+mid*1.8);\n      col+=spectral(0.31*angular-0.12*depth+0.34)*core*(1.8+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*2.0+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*2.8);\n      float grain=fract(sin(dot(fragCoord+vec2(t*19.0),vec2(12.9898,78.233)))*43758.5453);\n      col+=spectral(grain+angular*0.08)*high*0.035;\n      float flash=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*exp(-length(p-vec2(-0.42,0.18))*7.0);\n      col+=vec3(1.0,0.18,0.5)*flash*1.2;\n      float vign=0.72+0.28*smoothstep(1.45,0.15,length(uv-vec2(0.18,-0.05)));\n      col*=vign;\n      fragColor=vec4(vaGrade(col,fragCoord),1.0);\n    }\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -41,6 +41,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Add a steady glow to the decaying pulse."
+    },
+    {
+      "key": "coil",
+      "label": "Tendril bend",
+      "type": "float",
+      "default": 0.32,
+      "min": 0.0,
+      "max": 0.82,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Bend the luminous tendrils into longer lateral loops."
+    },
+    {
+      "key": "offset",
+      "label": "Stem spacing",
+      "type": "float",
+      "default": 0.34,
+      "min": 0.09,
+      "max": 0.65,
+      "step": 0.02,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Separate the five stems or stack them into a single bright knot."
+    },
+    {
+      "key": "casing",
+      "label": "Tube width",
+      "type": "float",
+      "default": 0.025,
+      "min": 0.008,
+      "max": 0.16,
+      "step": 0.005,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Grow the luminous tube casing around the central strands."
+    },
+    {
+      "key": "fan",
+      "label": "Tendril fan",
+      "type": "float",
+      "default": 0.31,
+      "min": 0.04,
+      "max": 0.85,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Fan the five stems out in different directions."
     }
   ],
   "signals": [
@@ -71,6 +119,12 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -113,8 +167,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom",
-      "pulse"
+      "coil",
+      "offset",
+      "casing",
+      "fan"
     ]
   }
 }

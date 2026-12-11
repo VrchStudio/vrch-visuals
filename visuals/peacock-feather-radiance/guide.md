@@ -2,10 +2,21 @@
 
 Gold and cyan loops intersect in a bright, feather-like repeating pattern.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Set a narrow Plume width, then open Tier spacing to expose the nested rows.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Tail spread** — Fan the six feather tiers through different angles.
+- **E2 · Plume width** — Open wide teal vanes behind each feather eye or narrow them to slivers.
+- **E3 · Tier spacing** — Pull concentric rows of eyes apart or stack them toward the center.
+- **E4 · Cobalt eyes** — Resize the cobalt outline within each peacock eye.
+
+Zoom remains available in Adjust.
+
+## Sound
+
+- **Low** — Bass opens the fan outward and lights the gold eye centers.
+- **Mid** — Midrange turns each plume across its radial spoke and lifts the teal eye rings.
+- **High** — Treble brings a fine scintillating texture across the feathers.

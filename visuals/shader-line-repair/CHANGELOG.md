@@ -1,5 +1,9 @@
 # Shader Line Repair
 
+## [1.1.0]
+
+- Shape Shader Line Repair live with Arm sweep, Burr spacing, Eye radius, and Twisted tips.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

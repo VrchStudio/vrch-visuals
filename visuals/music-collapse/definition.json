@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float music=clamp(max(((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0))),((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*.9),0.,1.);float collapse=mix(1.15,.018,smoothstep(.08,.82,music));float ang=.42*sin((iTime)*.32)+.22*sin((iTime)*.71)+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*.08;mat2 m=mat2(cos(ang),-sin(ang),sin(ang),cos(ang));vec2 p=m*uv;float z=1.0+.42*sin(p.y*2.3+(iTime)*.28)+.26*cos(p.x*3.1-(iTime)*.22);p.x*=z;p.y*=.92+.16*cos(p.x*1.7);vec2 tex=p/(collapse*.62);float aperture=smoothstep(collapse*1.42,collapse*.82,length(uv));vec2 skew=tex+vec2(.12*tex.y*tex.y,.08*tex.x*tex.x);float k=mod(floor(skew.x*6.0)+floor(skew.y*6.0),2.0);float edge=1.-smoothstep(.46,.5,max(abs(fract(skew.x*6.)-.5),abs(fract(skew.y*6.)-.5)));float white=mix(.08,1.,k)*(.78+.22*edge);float gl=exp(-length(uv)/(collapse*.8+.025))*(.18+.35*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0))));float flash=exp(-collapse*55.)*(.5+.8*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1))));float vig=1.-smoothstep(.7,1.18,length(uv));float val=(white*aperture+gl+flash)*vig;fragColor=vec4(vec3(val),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float music=clamp(max(((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0))),((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*.9),0.,1.);music=clamp(.72*music+.48*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(2)),0.,1.);float collapse=mix(1.15,uParam_pinch,smoothstep(.08,.82,music));float ang=uParam_spin+.42*sin((iTime)*.32)+.22*sin((iTime)*.71)+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*.08;ang+=.65*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3));mat2 m=mat2(cos(ang),-sin(ang),sin(ang),cos(ang));vec2 p=m*uv;float z=1.0+.42*sin(p.y*2.3+(iTime)*.28)+.26*cos(p.x*3.1-(iTime)*.22);p.x*=z;p.y*=.92+.16*cos(p.x*1.7);vec2 tex=p/(collapse*.62);float aperture=smoothstep(collapse*1.42,collapse*.82,length(uv));vec2 skew=tex+vec2(uParam_sag*tex.y*tex.y,.08*tex.x*tex.x);float k=mod(floor(skew.x*uParam_squares)+floor(skew.y*uParam_squares),2.0);float edge=1.-smoothstep(.35,.49,max(abs(fract(skew.x*uParam_squares)-.5),abs(fract(skew.y*uParam_squares)-.5)));float white=mix(.08,1.,k)*(.78+.22*edge);float gl=exp(-length(uv)/(collapse*.8+.025))*(.18+.35*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(0))));float flash=exp(-collapse*55.)*(.5+.8*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1))));float vig=1.-smoothstep(.7,1.18,length(uv));white+=.85*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(4))*(1.-edge);float val=(white*aperture+gl+flash)*vig;fragColor=vec4(vec3(val),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "squares",
+      "label": "Checker pitch",
+      "type": "float",
+      "default": 6.0,
+      "min": 2.0,
+      "max": 19.0,
+      "step": 0.7,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Pack the collapsing aperture with smaller checks."
+    },
+    {
+      "key": "pinch",
+      "label": "Aperture floor",
+      "type": "float",
+      "default": 0.38,
+      "min": 0.19,
+      "max": 0.95,
+      "step": 0.03,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Decide how much of the checkerboard survives a loud collapse."
+    },
+    {
+      "key": "sag",
+      "label": "Check bending",
+      "type": "float",
+      "default": 0.12,
+      "min": -0.84,
+      "max": 0.95,
+      "step": 0.07,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Bow the horizontal checker rows inward or outward."
+    },
+    {
+      "key": "spin",
+      "label": "Aperture roll",
+      "type": "float",
+      "default": 0.0,
+      "min": -1.5,
+      "max": 1.5,
+      "step": 0.12,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Rotate the distorted grid inside the round aperture."
     }
   ],
   "signals": [
@@ -41,6 +89,24 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -83,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "squares",
+      "pinch",
+      "sag",
+      "spin"
     ]
   }
 }
