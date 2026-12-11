@@ -1,5 +1,10 @@
 # Chromatic Octopus
 
+## [1.1.1]
+
+- Restore the original default picture and sound response while keeping four live controls.
+- Refine the live controls for Mantle span, Arm fan, Arm coil, Jet width.
+
 ## [1.1.0]
 
 - Perform with Mantle span, Arm fan, Arm coil, Jet width; the guide describes each encoder and audio band.

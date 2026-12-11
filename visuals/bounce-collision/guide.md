@@ -1,22 +1,22 @@
 # Bounce Collision
 
-Five coral, mint and violet orbs drift across a diagonally striped floor. Colored light pools around each body and blends where their paths meet.
+Ten colored bodies with round glows and square-edged centers cross a dark field of diagonal scan lines.
 
 ## Play
 
-Set the orbs drifting slowly. Spread their light across the floor, then tighten the halos to pick out each encounter.
+Separate the bodies with Halo falloff, change their pacing and raise Diagonal pitch to let midrange bend the lanes.
 
 ## Performance controls
 
-- **E1 · Orb radius** — Grow the enamel orbs and their pale rims, changing how much of each passing ball is covered.
-- **E2 · Halo falloff** — Tighten the colored light around each body or let the circular halos overlap across the floor.
-- **E3 · Diagonal pitch** — Change the spacing of the diagonal floor markings underneath the orbs.
-- **E4 · Travel rate** — Change how fast the five orbs travel along intersecting paths.
+- **E1 · Body radius** — Grow the solid centers of the moving bodies.
+- **E2 · Halo falloff** — Concentrate the light near each body or let it spill outward.
+- **E3 · Diagonal pitch** — Change the fine striped floor and the diagonal streaks through the bodies.
+- **E4 · Travel rate** — Change travel speed and the color cycle smoothly. Turn while the bodies cross to change their pace without resetting their positions.
 
 ## Sound
 
-- **Low** — Bass swells the solid orbs and their pale rims. Beats add a quick extra swell.
-- **Mid** — Midrange slides the diagonal markings beneath the orbs.
-- **High** — Treble spreads and brightens the soft circular pools of light around each orb. Where two halos meet their colors blend.
+- **Low** — Bass lengthens the jumps, while overall level lifts the glow and accentuates close encounters.
+- **Mid** — At the source pitch mids act through overall level. Moving Diagonal pitch lets mids warp the lanes.
+- **High** — Treble changes the palette of the moving bodies through the sixth source band.
 
-Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

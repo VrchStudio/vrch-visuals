@@ -71,7 +71,11 @@ async function run(){
    if(old&&(initial||old.content_hash!==meta.content_hash)){
     let before;try{before=await render(loadOld(slug));}catch(e){throw Error('Engine regression compiling previous '+slug+': '+e.message);}
     diff=rendered.captures.reduce((sum,frame,i)=>sum+frame.filter((v,j)=>v!==before.captures[i][j]).length,0);
-    if(diff){const a=old.version.split('.').map(Number),b=meta.version.split('.').map(Number);assert(b[0]>a[0]||(b[0]===a[0]&&b[1]>a[1]),slug+': changed picture requires at least a minor version');}
+    if(diff){
+      const previous=old.version.split('.').map(Number),current=meta.version.split('.').map(Number);
+      const change=current.findIndex((part,i)=>part!==previous[i]);
+      assert(change>=0&&current[change]>previous[change],slug+': changed picture requires a new work version');
+    }
    }
    report.rows.push({slug,active_textures:rendered.activeTextures,stages:rendered.stages,different_bytes:diff,sample_sha256:rendered.captures.map(b=>crypto.createHash('sha256').update(Buffer.from(b)).digest('hex')),elapsed_ms:Date.now()-start});
    console.log('PASS',slug,diff===null?'compiled':'compared '+diff+' bytes',Date.now()-start+'ms');

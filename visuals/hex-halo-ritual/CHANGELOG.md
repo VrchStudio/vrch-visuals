@@ -1,5 +1,9 @@
 # Hex Halo Ritual
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Hex Halo Ritual live with Seal radius, Halo radius, Sigil angle, and Sigil engraving.

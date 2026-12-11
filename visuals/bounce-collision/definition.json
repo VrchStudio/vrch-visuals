@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-bounce-collision",
   "title": "Bounce Collision",
-  "description": "Five coral, mint and violet orbs drift across a diagonally striped floor. Colored light pools around each body and blends where their paths meet.",
+  "description": "Ten colored bodies with round glows and square-edged centers cross a dark field of diagonal scan lines.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(0), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(4), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(3), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  vec2 floorUV = p*vec2(1.0,0.91);\n  float floorPhase = (floorUV.x+floorUV.y)*uParam_skid + 0.43*t + 2.2*mid;\n  float lanes = 0.5+0.5*cos(floorPhase);\n  vec3 ground = mix(vec3(0.085,0.10,0.22),vec3(0.29,0.39,0.52),smoothstep(0.13,0.84,lanes));\n  vec3 light = vec3(0.0), bodies=vec3(0.0);\n  float coverage = 0.0;\n  vec2 stage = iResolution.xy/min(iResolution.x,iResolution.y);\n  float radius = 0.042+1.05*uParam_mass+0.069*low+0.021*beat;\n  float falloff = (10.5+0.16*uParam_field)/(1.0+2.3*sqrt(high));\n  for(int i=0;i<5;i++){\n    float n=float(i);\n    float phase = t*(0.26+1.65*uParam_bounce);\n    vec2 center = 0.40*stage*vec2(sin(phase*(0.58+0.058*n)+2.39*n),cos(phase*(0.83+0.047*n)+1.72*n));\n    vec2 q = p-center;\n    float d = length(q), gap = max(0.0,d-radius);\n    vec3 hue = n<1.5 ? vec3(1.0,0.38,0.16) : (n<3.5 ? vec3(0.14,0.91,0.83) : vec3(0.77,0.40,0.99));\n    float halo = exp(-gap*falloff);\n    light += hue*halo*(0.64+1.45*sqrt(high));\n    float body = 1.0-smoothstep(radius-0.004,radius+0.004,d);\n    float rim = smoothstep(0.60,0.97,d/radius);\n    vec3 enamel=mix(hue*(0.66+0.26*smoothstep(-radius,radius,q.y-q.x)),vec3(1.0,0.94,0.81),rim*0.88);\n    bodies=mix(bodies,enamel,body);\n    coverage=body+(1.0-body)*coverage;\n  }\n  vec3 color = 1.0 - (1.0-ground)*exp(-light);\n  color=color*(1.0-coverage)+bodies;\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nfloat h(vec2 p){\n  p=fract(p*vec2(123.34,456.21));\n  p+=dot(p,p+34.345);\n  return fract(p.x*p.y);\n}\nfloat n(vec2 p){\n  vec2 i=floor(p),f=fract(p);\n  f=f*f*(3.-2.*f);\n  float a=h(i),b=h(i+vec2(1,0)),c=h(i+vec2(0,1)),d=h(i+vec2(1,1));\n  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);\n}\nvec3 pal(float t){\n  return .18+.42*cos(6.28318*(vec3(.05,.18,.32)*t+vec3(.0,.15,.35)));\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  vec2 p=uv;\n  float aa=.5+levels.x*.8,lo=max(band0.x,band0.y);\n  float t=vrchPhase_bounce();\n  float falloff=180.*exp2(clamp((uParam_field-180.)*.014,-2.75,2.75));\n  vec3 bg=vec3(.03,.04,.06);\n  p.x+=(uParam_skid-10.)*.013*band0.w*sin(p.y*8.+t);\n  float grid=step(.98,fract((p.x+p.y*.75)*uParam_skid));\n  bg+=grid*.02;\n  bg+=.03*n(p*8.+t);\n  vec3 col=bg;\n  float beat=levels.y;\n  for(int i=0;i<10;i++){\n    float fi=float(i);\n    vec2 c=vec2(sin(fi*2.1+t*.7+fi)*.58,cos(fi*1.7-t*.53+fi*.3)*.42);\n    vec2 v=vec2(cos(fi*1.31+t*1.2),sin(fi*1.73-t*.9))*(.08+.03*fi);\n    v*=.45+.55*smoothstep(0.,.9,lo+aa*.4);\n    vec2 s=c+v*mod(iTime*.25+fi*.13,1.);\n    vec2 q=p-s;\n    float r=uParam_mass+.012*sin(fi*12.3+t*2.);\n    float d=length(q);\n    float box=max(abs(q.x),abs(q.y));\n    float glow=exp(-d*d*falloff);\n    float core=smoothstep(r,r*.2,d);\n    float edge=smoothstep(.09*(uParam_mass/.045),.025*(uParam_mass/.045),box);\n    float spark=smoothstep(.18,.0,abs(fract((q.x+q.y)*(12.+(uParam_skid-10.)*.9))-.5));\n    vec3 k=pal(fi*.17+t*.25+band1.y*.2);\n    float hit=smoothstep(.35,.0,d)*beat*(fi<3.?1.:.2);\n    float push=smoothstep(.16,.0,d)*(beat*.9+aa*.25);\n    vec2 dir=normalize(q+vec2(.001));\n    vec2 sh=q+dir*(push*.06);\n    float d2=length(sh);\n    float box2=max(abs(sh.x),abs(sh.y));\n    float glow2=exp(-d2*d2*falloff);\n    float edge2=smoothstep(.09*(uParam_mass/.045),.025*(uParam_mass/.045),box2);\n    float spark2=smoothstep(.18,.0,abs(fract((sh.x+sh.y)*(12.+(uParam_skid-10.)*.9))-.5));\n    col+=k*((glow*1.2+edge*.8+spark*.14)*(1.1+aa*1.6)+(glow2*1.5+edge2*1.1+spark2*.22)*push*2.2)+k*hit*1.8;\n    float spin=sin(iTime*1.2+fi)*.5+.5;\n    col+=k*(1.-core)*.02*spin;\n  }\n  float scan=sin((fragCoord.y+iTime*80.)*1.6)*.03;\n  col+=scan;\n  float vign=1.-dot(p,p)*.23;\n  col*=vign;\n  col=pow(max(col,0.),vec3(.9));\n  fragColor=vec4(col,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(4),vrchReadSignal(4));\n    band1=vec4(vrchReadSignal(4),vrchReadSignal(1),vrchReadSignal(1),vrchReadSignal(1));\n    levels=vec4(vrchReadSignal(2),vrchReadSignal(3),0.,0.);\n  }\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -32,15 +32,15 @@
     },
     {
       "key": "mass",
-      "label": "Orb radius",
+      "label": "Body radius",
       "type": "float",
       "default": 0.045,
       "min": 0.012,
       "max": 0.145,
-      "step": 0.0045,
+      "step": 0.007,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Expand each moving orb core while its orbital path stays fixed."
+      "description": "Grow the solid centers of the moving bodies."
     },
     {
       "key": "field",
@@ -49,10 +49,10 @@
       "default": 180,
       "min": 22,
       "max": 390,
-      "step": 11,
+      "step": 23,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Let light spread between neighboring orbs or tighten it at each impact."
+      "description": "Concentrate the light near each body or let it spill outward."
     },
     {
       "key": "skid",
@@ -64,7 +64,7 @@
       "step": 0.8,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Change the repeat spacing of the diagonal lanes behind the moving bodies."
+      "description": "Change the fine striped floor and the diagonal streaks through the bodies."
     },
     {
       "key": "bounce",
@@ -73,10 +73,10 @@
       "default": 0.22,
       "min": 0.02,
       "max": 1,
-      "step": 0.024,
+      "step": 0.03,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Move bodies slowly around their tracks or hurry them into the next collision."
+      "description": "Change travel speed and the color cycle smoothly. Turn while the bodies cross to change their pace without resetting their positions."
     }
   ],
   "signals": [

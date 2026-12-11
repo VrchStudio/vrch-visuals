@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),x=fract(p);x=x*x*(3.-2.*x);return mix(mix(hash(i),hash(i+vec2(1,0)),x.x),mix(hash(i+vec2(0,1)),hash(i+1.),x.x),x.y);}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(0.01,.29,.61)+x*vec3(.93,1.07,1.22)));}\nfloat mand(vec2 p,float t,float pulse){float an=atan(p.y,p.x),rad=length(p),k=uParam_spokes;float a=mod(an+starterPI/k,k*0.0+2.*starterPI/k)-starterPI/k;float z=abs(cos(a)*rad);float rays=abs(sin(a*k+sin(rad*(15.+8.*uParam_ripple)-t*2.)*uParam_curvature));float d=abs(z-rad*.78-.045*sin(rad*18.-t*2.));float edge=exp(-d*130.);float spoke=exp(-abs(rays-.10)*22.)*smoothstep(1.35,.08,rad);float orbit=exp(-abs(sin(rad*22.-t*4.+pulse*1.5))*.0-abs(rad-(uParam_orbit+.09*sin(a*6.+t)))*115.);return edge*.75+spoke*.32+orbit*.48;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float pulse=(uParam_accent);float breathe=1.+pulse*.28+.34*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(4))+((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1)))*.08;vec2 p=uv/breathe;float rot=t*.22+((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1)))*.42+sin(t*.31)*.12;mat2 M=mat2(cos(rot),-sin(rot),sin(rot),cos(rot));p=M*p;float rr=length(p);vec3 col=vec3(0.);for(int j=0;j<5;j++){float lag=float(j)*.018;float tt=t-lag;float z=mand(p*(.8+.2*uParam_orbit/.32),tt,pulse);float bands=sin(rr*30.-tt*2.)*.04+sin(rr*72.+tt*3.)*.018;float hue=(.21*uParam_ripple)+rr*.42+tt*.045+float(j)*.013+bands;vec3 pc=pal(hue);float w=1.-float(j)*.16;col+=pc*z*w;}float core=exp(-rr*18.)*(.35+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2)))*.7+pulse*.7);col+=pal(.58+t*.03)*core;float aura=exp(-rr*2.9)*(.025+.04*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1))));col+=vec3(.05,.015,.09)*aura;float grain=(n(uv*420.+t*2.)-.5)*(.012+.035*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3))));col+=grain;float vign=smoothstep(1.25,.18,rr);col*=vign;col=sqrt(max(col,vec3(0.)))*.78;col*=1.25+.55*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterRaw0, starterRaw1, starterLevel;\nfloat starterInputLevel, starterInputBeat;\nvec4 starterState0, starterState3;\nfloat starterAmp;\nfloat starterMid;\nfloat starterHigh;\nfloat starterPulse;\nconst float starterPI = 3.14159265359;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),x=fract(p);x=x*x*(3.-2.*x);return mix(mix(hash(i),hash(i+vec2(1,0)),x.x),mix(hash(i+vec2(0,1)),hash(i+1.),x.x),x.y);}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(0.01,.29,.61)+x*vec3(.93,1.07,1.22)));}\nfloat mand(vec2 p,float t,float pulse){float an=atan(p.y,p.x),rad=length(p),k=uParam_spokes;float a=mod(an+starterPI/k,k*0.0+2.*starterPI/k)-starterPI/k;float z=abs(cos(a)*rad);float rays=abs(sin(a*k+sin(rad*(15.+12.*uParam_ripple)-t*2.)*uParam_curvature));float d=abs(z-rad*.78-.045*sin(rad*18.-t*2.));float edge=exp(-d*130.);float spoke=exp(-abs(rays-.10)*22.)*smoothstep(1.35,.08,rad);float orbit=exp(-abs(sin(rad*22.-t*4.+pulse*1.5))*.0-abs(rad-(uParam_orbit+.09*sin(a*6.+t)))*115.);return edge*.75+spoke*.32+orbit*.48;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float pulse=starterPulse;float breathe=1.+pulse*.28+starterMid*.08;vec2 p=uv/breathe;float rot=t*.22+starterMid*.42+sin(t*.31)*.12;mat2 M=mat2(cos(rot),-sin(rot),sin(rot),cos(rot));p=M*p;float rr=length(p);vec3 col=vec3(0.);for(int j=0;j<5;j++){float lag=float(j)*.018;float tt=t-lag;float z=mand(p,tt,pulse);float bands=sin(rr*30.-tt*2.)*.04+sin(rr*72.+tt*3.)*.018;float hue=rr*.42+tt*.045+float(j)*.013+bands;vec3 pc=pal(hue);float w=1.-float(j)*.16;col+=pc*z*w;}float core=exp(-rr*18.)*(.35+starterAmp*.7+pulse*.7);col+=pal(.58+t*.03)*core;float aura=exp(-rr*2.9)*(.025+.04*starterMid);col+=vec3(.05,.015,.09)*aura;float grain=(n(uv*420.+t*2.)-.5)*(.012+.035*starterHigh);col+=grain;float vign=smoothstep(1.25,.18,rr);col*=vign;col*=1.25;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterRaw0 = vrchSampleSignalTexture(0,vec2(1.0/6.0,.5));\n  starterRaw1 = vrchSampleSignalTexture(0,vec2(.5,.5));\n  starterLevel = vrchSampleSignalTexture(0,vec2(5.0/6.0,.5));\n  if (starterLevel.w < 0.5) {\n    starterRaw0 = vec4(vrchReadSignal(4),vrchReadSignal(4),vrchReadSignal(1),vrchReadSignal(1));\n    starterRaw1 = vec4(vrchReadSignal(1),vrchReadSignal(3),vrchReadSignal(3),vrchReadSignal(3));\n  }\n  starterInputLevel = starterLevel.w > .5 ? starterLevel.x : vrchReadSignal(2);\n  starterInputBeat = starterLevel.w > .5 ? starterLevel.y : vrchReadSignal(0);\n  starterState0 = vrchSampleSignalTexture(1, vec2(0.125, .5));\n  starterState3 = vrchSampleSignalTexture(1, vec2(0.875, .5));\n  starterAmp = starterInputLevel;\n  starterMid = (starterRaw0.z*0.35+starterRaw0.w*0.35+starterRaw1.x*0.3);\n  starterHigh = max(starterRaw1.y,max(starterRaw1.z,starterRaw1.w));\n  starterPulse = starterState3.w > .5 ? starterState0.x : (uParam_accent);\n  vec2 center = .5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -61,7 +61,7 @@
       "default": 0.32,
       "min": 0.08,
       "max": 0.62,
-      "step": 0.02,
+      "step": 0.028,
       "widget": "slider",
       "group": "Performance",
       "description": "Move the bright orbit outward while the surrounding outlines contract around it."
@@ -73,7 +73,7 @@
       "default": 0.45,
       "min": 0,
       "max": 2.8,
-      "step": 0.1,
+      "step": 0.18,
       "widget": "slider",
       "group": "Performance",
       "description": "Bend straight spokes into winding rays as they leave the hub."
@@ -85,10 +85,10 @@
       "default": 0,
       "min": -1,
       "max": 2,
-      "step": 0.12,
+      "step": 0.21,
       "widget": "slider",
       "group": "Performance",
-      "description": "Add radial ripples along each ray and shift the spectrum along their bends."
+      "description": "Compress or spread the repeated bends along the original luminous rays."
     }
   ],
   "signals": [
@@ -124,6 +124,12 @@
     },
     {
       "id": "audio.vibingart.v1.features",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.state.neon-pulse-mandala",
       "type": "texture",
       "optional": true,
       "default": 0

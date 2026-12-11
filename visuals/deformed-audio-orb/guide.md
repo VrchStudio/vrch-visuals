@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass extrudes the primary spines.
-- **Mid** — Mids twist the spines around the surface.
-- **High** — Treble brings fine serrations and silver highlights to the outer shell.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass thrusts spines out of the shell and deepens its ripples.
+- **Mid** — The original orb has no separate midrange input. Move Flute depth away from its starting position to let this band pull flute depth toward its starting shape as this frequency range gets louder.
+- **High** — The original orb has no separate treble input. Only a small specular glint responds to transients and overall level. Move Orb body away from its starting position to let this band pull orb body toward its starting shape as this frequency range gets louder.

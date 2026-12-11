@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass squashes the membranes along their shared axis.
-- **Mid** — Mids pull the second sheet sideways.
-- **High** — Treble reveals amber tears across the film.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass squashes the film. Crossing a low-band threshold builds energy and changes fold order.
+- **Mid** — The original film has no independent midrange input. Move Film folds away from its starting position to let this band pull film folds toward its starting shape as this frequency range gets louder.
+- **High** — Upper frequencies accent fine film detail.

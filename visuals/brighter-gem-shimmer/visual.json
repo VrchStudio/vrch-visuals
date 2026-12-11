@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-brighter-gem-shimmer",
   "title": "Brighter Gem Shimmer",
-  "description": "Ruby, emerald and sapphire cuts sit in staggered gold settings on dark blue enamel. Light travels over the broad faces and flashes along the edges.",
+  "description": "Three layers of blue, violet and gold diamond facets drift across a dark ground with narrow diagonal reflections.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:58295be841382a64fc67be2aaa83d31bbfb2d3c6f96c6bb4d22445125d8e9f5b",
-  "version": "1.1.0",
+  "content_hash": "sha256:fdd29c3a5bebcb176b5bedf825c6cb6fd4b88650496538f6cb359d0653f02929",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

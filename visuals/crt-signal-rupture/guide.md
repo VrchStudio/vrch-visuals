@@ -1,22 +1,24 @@
 # CRT Signal Rupture
 
-Faint scan lines bend across a grainy dark screen. Bass divides the noisy signal into finer rows.
+A bowed CRT raster tears sideways amid fine snow and occasional green flashes.
 
 ## Play
 
-Use low Tear rows and a wide sync displacement for tracking damage. Raise Snow grain for a dense, grainy raster.
+The four default control positions reproduce the starting arrangement of the original artwork.
+
+Turn Glass curvature clockwise to curve the edges of the tube, then push Sync displacement to break up the picture. Raise Snow grain for a dense, grainy raster.
 
 ## Performance controls
 
-- **E1 · Tear rows** — Split the signal into broad torn rows or thin bands of damage.
-- **E2 · Sync displacement** — Pull groups of raster lines away from their neighbors.
+- **E1 · Glass curvature** — Bow the scan lines and pull the corners inward. Turn back to flare the edges out.
+- **E2 · Sync displacement** — Slip the raster rows sideways. Turn either side of the starting position to reverse the slip.
 - **E3 · Snow grain** — Increase the horizontal frequency of the rolling phosphor snow.
 - **E4 · Raster pitch** — Adjust the spacing of the visible scan lines.
 
 ## Sound
 
-- **Low** — Bass splits the damaged signal into finer rows.
-- **Mid** — Midrange pulls neighboring lines farther out of alignment.
-- **High** — Treble packs the phosphor snow more densely across the raster.
+- **Low** — Bass bows the raster outward and can trigger a fading flash.
+- **Mid** — The original has no independent midrange mapping. Move Sync displacement away from its default to let mids pull the damaged rows sideways.
+- **High** — Treble brightens the fine snow between the scan lines.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

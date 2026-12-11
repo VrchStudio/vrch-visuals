@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass bends the foil left and right.
-- **Mid** — Mids tilt the entire ribbed surface.
-- **High** — Treble flashes along the reflective ridges.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — The original foil has no independent bass-band input; loudness raises the glow. Move Foil crumple away from its starting position to let this band pull foil crumple toward its starting shape as this frequency range gets louder.
+- **Mid** — Mids tilt the foil and shift its interference bands.
+- **High** — Treble lights fine ridges inside the interference pattern.

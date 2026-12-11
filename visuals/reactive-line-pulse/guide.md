@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass strengthens the ember filament and energizes the central seam.
-- **Mid** — Mids bring up the secondary blue filament.
-- **High** — Treble broadens and brightens the cyan wire, and adds grain to the clay.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass energizes the electric seam and thickens the filament response.
+- **Mid** — Middle bands bring up the cyan line and its surround.
+- **High** — Treble brightens the fine secondary filaments and the electric edges.

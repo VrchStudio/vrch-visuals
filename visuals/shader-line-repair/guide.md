@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass opens and brightens the rim around the eye.
-- **Mid** — Mids curve the radial lines around the opening.
-- **High** — Highs brighten the tips, widen their cores and add flicker.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass squeezes the arms and opens the central eye.
+- **Mid** — The original line field has no independent midrange input. Move Burr spacing away from its starting position to let this band pull burr spacing toward its starting shape as this frequency range gets louder.
+- **High** — Treble changes the bright burrs and the fine arm detail.

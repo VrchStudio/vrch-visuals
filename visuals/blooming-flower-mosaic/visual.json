@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-blooming-flower-mosaic",
   "title": "Blooming Flower Mosaic",
-  "description": "Apricot and raspberry flowers turn on enamel tiles, each with a striped golden seed disc.",
+  "description": "Colored corollas overlap on a pale paper ground, with dark seed discs and fine engraved lines.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:c978a9742e5af66371d96d5b93c3c61d89515e227b2850cb65d5871133b9735a",
-  "version": "1.1.0",
+  "content_hash": "sha256:37cd83d13f563be09574c31c580d1a5b2e26e065b820a50d95d0f21338f6d929",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

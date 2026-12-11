@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Restore the original pictures and sound responses at the four default control positions.
+- Refine live control ranges, remove distracting overlays and keep speed changes continuous.
+
+## [1.4.0]
+
 - Play all 77 Other visuals with four controls shaped for each work, distinct bass, midrange and treble responses, fresh rendered covers and rewritten Guides.
 
 ## [1.3.1]

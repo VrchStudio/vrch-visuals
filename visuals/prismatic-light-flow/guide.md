@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass sweeps the color bands and strengthens the diagonal gleam.
-- **Mid** — Midrange curls the film surface under the traveling bands.
-- **High** — Treble brings out the fine striations and adds sparks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass sweeps the interference bands across the film and changes their color.
+- **Mid** — The original film has no independent midrange input. Move Marbling away from its starting position to let this band pull marbling toward its starting shape as this frequency range gets louder.
+- **High** — Treble adds sparkles and pearlescent microstripes.

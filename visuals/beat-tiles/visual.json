@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-beat-tiles",
   "title": "Beat Tiles",
-  "description": "Large blocks of dusk sky and stepped rooftops slide across a bank of city panels. Amber windows sit beneath mint cornices.",
+  "description": "Neon cyan streets and pink tower outlines repeat in dark panels. A stepped shutter moves from panel to panel.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:91a55bbb9afd15fab59cf591f578f6054461237aae3dbf654f8ce57c25884dd0",
-  "version": "1.1.0",
+  "content_hash": "sha256:43d55a1d646d6aae551a995216ed2ec1446394b212a0aeed19915f96b3c4dafa",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

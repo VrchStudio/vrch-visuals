@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass bends the veins and brings up the pulse at their roots.
-- **Mid** — Mids increase the green body color and change the crawling sap texture.
-- **High** — Treble strengthens the wet moving highlights.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass changes the radial ripples and lifts the pulse through the veins.
+- **Mid** — Mids change the curvature, count and movement of the crossing strands.
+- **High** — Treble strengthens the wet highlights along the strands.

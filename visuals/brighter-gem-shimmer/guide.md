@@ -1,22 +1,22 @@
 # Brighter Gem Shimmer
 
-Ruby, emerald and sapphire cuts sit in staggered gold settings on dark blue enamel. Light travels over the broad faces and flashes along the edges.
+Three layers of blue, violet and gold diamond facets drift across a dark ground with narrow diagonal reflections.
 
 ## Play
 
-Start with widely spaced stones. Turn their facets slowly, open the inlays, then adjust the cross reflections until the flat tables and sloping cut faces are easy to distinguish.
+Start with a sparse setting. Turn the facets, enlarge their inlays and open up the reflections to perform with treble.
 
 ## Performance controls
 
-- **E1 · Pave spacing** — Space a few large jewels across the stage or pave it with many smaller ones.
-- **E2 · Facet angle** — Turn each elongated cut and its angled crown faces within the staggered bed.
-- **E3 · Stone fill** — Expand the gold-set stones across the dark enamel ground.
-- **E4 · Flare width** — Spread the traveling reflections into broad crosses that spill past the gold rim, or tighten them into thin strokes on the facets.
+- **E1 · Pave spacing** — Change the grid spacing in all three layers of gemstones.
+- **E2 · Facet angle** — Turn the sloping faces by different amounts from stone to stone.
+- **E3 · Stone fill** — Grow the colored stone faces across their settings.
+- **E4 · Flare width** — Spread or tighten the two diagonal reflections and raise their treble response off the starting width.
 
 ## Sound
 
-- **Low** — Bass packs the rows closer, bringing more stones into the frame.
-- **Mid** — Midrange turns the elongated cuts and their light and dark facets within their settings.
-- **High** — Treble sweeps pale light across the colored tables and brings out the moving cross reflections.
+- **Low** — Bass draws the diamond centers inward and changes how much of each cut fills its setting.
+- **Mid** — Midrange adds a subtle drift to all three overlapping gem layers.
+- **High** — The source adds tiny blue sparkles. Changing Flare width also lets treble brighten the diagonal reflections.
 
-Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.

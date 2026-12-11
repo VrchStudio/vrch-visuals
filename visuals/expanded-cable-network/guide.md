@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass shifts the phase of the cable bundle.
-- **Mid** — Mids change its sag and undulation.
-- **High** — Treble changes cable color and brightens the halo next to each wire.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass shifts the braid phase. A strong bass hit on a beat changes its seed and lights the cables.
+- **Mid** — The middle bands affect cable height, bend and the color of the cross-hatched mesh.
+- **High** — The top band shifts cable color and grain.

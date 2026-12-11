@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass pushes horizontal lines out of alignment.
-- **Mid** — Mids shift the red channel sideways, fringing the colored contours.
-- **High** — Treble triggers stepped horizontal tears and intermittent orange stripes.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — The original tape warp follows overall level and beat, with no isolated bass response. Move Tracking roll away from its starting position to let this band pull tracking roll toward its starting shape as this frequency range gets louder.
+- **Mid** — The original tape has no separate midrange input. Move Chroma lag away from its starting position to let this band pull chroma lag toward its starting shape as this frequency range gets louder.
+- **High** — Treble gates the scan-line glitches and colored channel separation.

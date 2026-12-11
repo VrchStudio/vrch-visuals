@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass advances the visible tile course down the tunnel.
-- **Mid** — Mids twist the panel joints around the bore.
-- **High** — Treble picks out the lit edges of the panels.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass accelerates travel along the tunnel walls. Beats light the center star.
+- **Mid** — The original walls have no independent midrange input. Move Panel twist away from its starting position to let this band pull panel twist toward its starting shape as this frequency range gets louder.
+- **High** — The original walls have no independent treble input. Move Wall relief away from its starting position to let this band pull wall relief toward its starting shape as this frequency range gets louder.

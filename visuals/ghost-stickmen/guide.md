@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass nudges each ghost along its swaying orbit.
-- **Mid** — Mids lift some figures while lowering others.
-- **High** — Treble brightens the ghosts' outlines and eyes.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass animates the procession and can trigger a retained beat pulse.
+- **Mid** — The middle bands alter the walking figures and their poses.
+- **High** — Upper bands shape the lighter details around the figures. Each band attacks faster than it releases.

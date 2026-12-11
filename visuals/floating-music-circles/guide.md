@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass bends the entire vine bed.
-- **Mid** — Mids rotate the waves along the individual rows.
-- **High** — Treble ripples the stem edges and lights the buds.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — The vines brighten with overall level and beat, without a separate bass input. Move Vine spacing away from its starting position to let this band pull vine spacing toward its starting shape as this frequency range gets louder.
+- **Mid** — The original vine canopy has no separate midrange input. Move Vine reach away from its starting position to let this band pull vine reach toward its starting shape as this frequency range gets louder.
+- **High** — Treble wrinkles the fine edges of the vines.

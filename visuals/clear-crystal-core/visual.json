@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-clear-crystal-core",
   "title": "Clear Crystal Core",
-  "description": "A bright circular core breaks into fine facets and rings as the sound grows.",
+  "description": "An icy tower and orbiting shards stand against a horizontal aurora.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:4eaae6a1622c4d5700f5f1508ee70f6a09c3d5ceeebf3a2618883479d635d03e",
-  "version": "1.1.0",
+  "content_hash": "sha256:66b707996962ae2e1571a70922e85f6f4418f047e0157aa9f2e0e37e5e4f8586",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

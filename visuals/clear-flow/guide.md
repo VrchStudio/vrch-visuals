@@ -1,8 +1,10 @@
 # Clear Flow
 
-Pale green and blue filaments curl into repeated star-like vortices.
+A turquoise current winds among folded layers. Treble brings out a field of square sparkles.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Adjust Fold angle until two streams meet. Set the Cascade ratio, then bring the log rings into phase with those folds.
 
@@ -15,8 +17,8 @@ Adjust Fold angle until two streams meet. Set the Cascade ratio, then bring the 
 
 ## Sound
 
-- **Low** — Bass turns successive folds toward a reverse angle.
-- **Mid** — Midrange opens the valleys between mirrored currents.
-- **High** — Treble increases the scale difference between one cascade layer and the next.
+- **Low** — Bass brightens the central current and its turquoise ring.
+- **Mid** — At the original defaults the middle bands have no independent mapping. Turn Valley gap to introduce a midrange opening between folds.
+- **High** — Treble reveals the original square sparkle cells around the current.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

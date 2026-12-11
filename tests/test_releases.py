@@ -50,6 +50,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(r.required_bump(before,changed_type),0)
         self.assertEqual(r.required_bump(before,before),2)
 
+    def test_shader_correction_preserves_resource_patch_level(self):
+        definition={'parameters':[{'key':'pitch','type':'float','default':1}]}
+        shader={'path':'definition.json','role':'definition','sha256':'before'}
+        cover={'path':'cover.webp','role':'thumbnail','sha256':'before'}
+        media={'path':'grid.png','role':'media','sha256':'before'}
+        corrected=[dict(shader,sha256='corrected'),dict(cover,sha256='new'),media]
+        self.assertEqual(r.required_bump(definition,definition,[shader,cover,media],corrected),2)
+        self.assertEqual(r.required_bump(definition,definition,[shader,cover],corrected),1)
+
     def test_engine_sync_uses_committed_whitelist(self):
         import shutil
         pages=self.output/'engine-source';scripts=pages/'static/scripts';scripts.mkdir(parents=True)

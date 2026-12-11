@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-audio-glitch-field",
   "title": "Audio Glitch Field",
-  "description": "Colored bars break into drifting strips, split into three print plates and drop into dark tape scars.",
+  "description": "Red, green and blue broadcast blocks tear into horizontal strips over dark scan lines.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(0), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(3), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(4), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  // Tape strips move continuously. Each RGB plate is sampled at its own position.\n  float lane = (p.y + 0.5) * uParam_strips;\n  float row = floor(lane);\n  float slip = sin(row*2.17 + t*0.76) * (0.12 + 1.65*uParam_slip + 0.22*low);\n  float split = 0.007 + uParam_split + 0.081 * high;\n  vec2 q = vec2(p.x + slip + 0.12*sin(3.0*p.y + 0.54*t), p.y);\n  float slope = 7.5*q.y + t*0.62 + mid*2.4;\n  vec3 x = (q.x + vec3(-split,0.0,split)) * 23.0;\n  vec3 bar = smoothstep(vec3(-0.72),vec3(0.55),sin(x + slope + 2.0*sin(x*0.31 - 0.51*t)));\n  vec3 plate = mix(vec3(0.10,0.075,0.16),vec3(0.92,0.77,0.84),bar);\n  float stripe = 0.5 + 0.5*sin(row*1.7 + q.x*2.3 - t*0.36);\n  float dark = smoothstep(0.04,0.62,uParam_drop - stripe + 0.14*beat);\n  float rip = smoothstep(0.32,0.85,fract(lane));\n  vec3 color = plate * (1.0 - dark*(0.50 + 0.38*rip));\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nfloat hash(vec2 p){\n  return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);\n}\nfloat noise(vec2 p){\n  vec2 i=floor(p),f=fract(p);\n  f=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);\n}\nfloat blocks(vec2 p,float z){\n  vec2 q=floor(p*z);\n  float h=hash(q);\n  float w=step(.34,fract(h*17.13));\n  float v=step(.24,fract(h*31.7));\n  return w*v;\n}\nvec3 field(vec2 p){\n  float n=noise(p*2.7+vec2(iTime*.08,-iTime*.05));\n  float b=blocks(p+vec2(n*.09,0.),5.5);\n  float b2=blocks(p*1.35+vec2(-n*.15,n*.11),11.);\n  float scan=.78+.22*sin(p.y*310.+iTime*2.);\n  float edge=smoothstep(1.15,.08,length(p));\n  vec3 col=vec3(.005,.008,.012);\n  vec3 a=vec3(1.,.015,.015)*b;\n  vec3 g=vec3(.01,1.,.035)*(1.-b)*b2;\n  vec3 bl=vec3(.02,.18,1.)*(1.-b)*(.35+.65*noise(p*7.));\n  col+=(a+g+bl)*(.72+.28*n)*scan;\n  col+=vec3(.03,.04,.07)*noise(p*18.)*.18;\n  return col*edge;\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  float j=((.7*band0.x+.3*band0.y)*.18+levels.x*.045)*(sin(iTime*29.)*.55+sin(iTime*47.)*.45);\n  float sh=sin(iTime*13.)*.012*(.6*band0.z+.4*band0.w);\n  vec2 p=uv;\n  float cut=step(.63,fract(sin(floor(uv.y*uParam_strips)*8.2+floor(iTime*5.))*51.));\n  p.x+=(j+uParam_slip)*(cut-.38);\n  p.y+=sin(iTime*37.+uv.x*18.)*.004*max(band1.y,band1.z);\n  float sep=uParam_split+.05*(.7*band0.x+.3*band0.y);\n  float rr=field(p+vec2(sep+sh,0.)).r;\n  float gg=field(p+vec2(-sep*.35,-sh*.4)).g;\n  float bb=field(p-vec2(sep*.8,0.)).b;\n  vec3 col=vec3(rr,gg,bb);\n  float tear=step(.78-.66*(uParam_drop-.65),fract(sin(floor(uv.y*(43.+(uParam_strips-18.)*.9))+floor(iTime*8.))*91.));\n  col*=1.-tear*uParam_drop;\n  col+=vec3(tear*.12,tear*.02,tear*.16);\n  float rad=exp(-length(uv)*4.2);\n  col+=vec3(.9,.12,.03)*rad*((.7*band0.x+.3*band0.y)*.32+levels.y*.8);\n  col+=vec3(.02,.15,.9)*rad*rad*(max(band1.y,band1.z)*.28+(.6*band0.z+.4*band0.w)*.12);\n  float vign=1.-smoothstep(.72,1.22,length(uv));\n  col*=.55+.45*vign;\n  col*=1.+levels.y*.38;\n  fragColor=vec4(col,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(2),vrchReadSignal(2));\n    band1=vec4(vrchReadSignal(2),vrchReadSignal(3),vrchReadSignal(3),vrchReadSignal(3));\n    levels=vec4(vrchReadSignal(1),vrchReadSignal(4),0.,0.);\n  }\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -40,7 +40,7 @@
       "step": 1,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Divide the image into fewer broad cuts or many narrow horizontal strips."
+      "description": "Change the density of horizontal cuts in the broadcast."
     },
     {
       "key": "slip",
@@ -52,7 +52,7 @@
       "step": 0.018,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Shift selected strips sideways even between beats."
+      "description": "Slide cut strips horizontally through the block pattern."
     },
     {
       "key": "split",
@@ -64,7 +64,7 @@
       "step": 0.006,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Separate the red, green and blue blocks into visible offset copies."
+      "description": "Pull the three color plates apart into fringes."
     },
     {
       "key": "drop",
@@ -76,7 +76,7 @@
       "step": 0.035,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Darken the torn scan rows or let the grid shine through them."
+      "description": "Darken the broken scan strips relative to the intact signal."
     }
   ],
   "signals": [

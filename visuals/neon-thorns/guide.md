@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the central tangle and brightens the violet branches.
-- **Mid** — Mids bow the vine paths between their thorn tips.
-- **High** — High frequencies flicker along the rims and increase the cyan sparks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass pushes the thorn forms open and changes the glow inside the tangle.
+- **Mid** — The original vine field has no independent midrange input. Move Vine sway away from its starting position to let this band pull vine sway toward its starting shape as this frequency range gets louder.
+- **High** — Treble brightens the vine field and its finer accents.

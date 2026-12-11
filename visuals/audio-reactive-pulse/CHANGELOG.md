@@ -1,5 +1,9 @@
 # Audio Reactive Pulse
 
+## [1.1.1]
+
+- Restore the original artwork and its audio response at the default controls.
+
 ## [1.1.0]
 
 - Perform with Disc radius, Ray spread, Ripple count, Field wobble; the guide describes each encoder and audio band.

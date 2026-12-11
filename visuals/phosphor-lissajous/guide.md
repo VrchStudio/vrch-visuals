@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass shifts the trace phase and widens the loops.
-- **Mid** — Mids change the oscillator ratio and the number of crossings.
-- **High** — Treble lifts the phosphor grain and the fine glow around the trace.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — The second band contributes a small weight to the thresholded trace-lobe count; the lowest band has no direct input. Move Trace lobes away from its starting position to let this band pull trace lobes toward its starting shape as this frequency range gets louder.
+- **Mid** — Midrange shifts trace phase and contributes to the lobe count.
+- **High** — High bands have the strongest weights in the lobe-count threshold and add phosphor grain.

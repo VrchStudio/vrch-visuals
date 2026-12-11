@@ -64,13 +64,18 @@ def bundle_files(root):
     return files
 
 
-def required_bump(before, after):
+def required_bump(before, after, before_files=(), after_files=()):
     old={p['key']:p for p in before['parameters']};new={p['key']:p for p in after['parameters']}
     if any(key not in new or param['type'] != new[key]['type'] for key, param in old.items()):
         return 0
     if new.keys() - old.keys() or any(param['default'] != new[key]['default'] for key, param in old.items()):
         return 1
-    return 2
+    # The definition's parameter contract was checked above. Patch releases
+    # may correct its shader and update its cover or Guide; new media is minor.
+    patch_roles = {'definition', 'metadata', 'thumbnail', 'changelog', 'license', 'guide'}
+    def assets(files):
+        return {f['path']: f['sha256'] for f in files if f['role'] not in patch_roles}
+    return 2 if assets(before_files) == assets(after_files) else 1
 
 
 def descriptors(root, index, commit):
@@ -98,12 +103,7 @@ def descriptors(root, index, commit):
             previous=history[previous_version]
             previous_path=next(f['path'] for f in previous['files'] if f['role']=='definition')
             before=json.loads(command('git','show',previous['provenance']['commit']+':'+previous_path,cwd=root))
-            level=required_bump(before,d)
-            if m['schema_version'] == 1 and level == 2:
-                passive = {'metadata', 'thumbnail', 'changelog', 'license', 'guide'}
-                before_files = {f['path']:f['sha256'] for f in previous['files'] if f['role'] not in passive}
-                after_files = {f['path']:f['sha256'] for f in files if f['role'] not in passive}
-                if before_files != after_files: level = 1
+            level=required_bump(before,d,previous['files'],files) if m['schema_version'] == 1 else required_bump(before,d)
             v.require(version_key(m['version'])[:level+1]>version_key(previous_version)[:level+1], slug+': parameter compatibility requires '+('major' if level==0 else 'minor' if level==1 else 'patch'))
         v.require(f"## [{m['version']}]" in (root/f'visuals/{slug}/CHANGELOG.md').read_text(), slug+': missing per-visual changelog entry')
         base=d['provenance'].get('base_scene_ref')

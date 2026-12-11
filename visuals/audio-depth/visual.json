@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-audio-depth",
   "title": "Audio Depth",
-  "description": "Turquoise and copper strata recede into an off-center underwater cavern. Moving contour lines reveal the depth of each terraced wall.",
+  "description": "The source uses the same multicolored radial pattern as Amber Kaleidoscope. Here the encoders emphasize layers of rings, lateral sway and color bands.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:9524ff88ae58e83b96fa4b2b8772bb5012fb56d896554a5599710b7010f07694",
-  "version": "1.1.0",
+  "content_hash": "sha256:fe5cb1a8f475cf70cbe9a6f9a47de626c5799bf9557cdbaf3b5f62fafc2be2ea",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

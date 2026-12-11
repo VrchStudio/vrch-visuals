@@ -9,7 +9,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Set Crown offset
 ## Performance controls
 
 - **E1 · Core radius** — Expand the red nucleus inside the blue wave system.
-- **E2 · Shock spacing** — Separate the outward-traveling shock fronts.
+- **E2 · Shock spacing** — Move the red shell away from the core and spread the outgoing shock fronts on each hit.
 - **E3 · Crown offset** — Detach the blue corona from the core or draw both shells together.
 - **E4 · Wave width** — Broaden the watery blue shockwave outlines into bands.
 
@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the red core.
-- **Mid** — Mids change the phase of the shock fronts.
-- **High** — Treble lights the blue corona and fine sparks.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — A bass threshold crossing launches a shock wave. Sustained bass swells the red core.
+- **Mid** — The original sphere has no independent midrange input. Move Crown offset away from its starting position to let this band pull crown offset toward its starting shape as this frequency range gets louder.
+- **High** — Treble lights a fine scattering of stars and grain around the nucleus.

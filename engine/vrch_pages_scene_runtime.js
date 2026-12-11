@@ -48,6 +48,15 @@
     };
   }
 
+  // The work image a logical slot shows, or null when the slot shows its
+  // bound channel (no work image, or the user chose the channel).
+  function activeWorkSource(runtime, index) {
+    const image = runtime.workSources && runtime.workSources.images[index];
+    if (!image) return null;
+    const modes = runtime.sourceBindingState && runtime.sourceBindingState.source_modes;
+    return modes && modes[index] === 'channel' ? null : image;
+  }
+
   function fitCode(value) {
     return value === 'contain' ? 0 : value === 'stretch' ? 2 : 1;
   }
@@ -875,9 +884,12 @@
       const signalUniform = this.uniforms.uVrchSignals.value;
       signalUniform.fill(0);
       signals.slice(0, 16).forEach((value, index) => { signalUniform[index] = value; });
-      const effectiveParams = this.signalBus.applyBindings(this.definition, this.instance, delta * 1000);
+      const retained = this.starterAudio?.retainedBindings(this.instance);
+      const effectiveParams = this.signalBus.applyBindings(this.definition, this.instance, delta * 1000, retained);
       this._applyInstanceUniforms(effectiveParams);
-      const phases = this.parameterPhaseClock.update(effectiveParams, delta);
+      const manualPhase = this.starterAudio?.manualPhase;
+      const phaseParams = manualPhase ? {...effectiveParams, [manualPhase]: retained.values[manualPhase]} : effectiveParams;
+      const phases = this.parameterPhaseClock.update(phaseParams, delta);
       Object.keys(phases).forEach((key) => { this.uniforms['uVrchPhase_' + key].value = phases[key]; });
       this._renderFrameStage();
       this._renderCoarseStage();
@@ -1120,6 +1132,11 @@
       this.signalBus = new SignalBusCtor();
       this.sourceSlots = [defaultSlot('A'), defaultSlot('B')];
       this.physicalSources = { A: null, B: null };
+      // Work default images (media/ source-image) are held per activation and
+      // logical slot, apart from the A/B channel frames.
+      this.workSources = { activation_id: null, images: [null, null] };
+      this.stagedWorkSources = new Map();
+      this.retiredWorkActivations = [];
       this.sourceBindingState = SourceBinding ? SourceBinding.createState(options.sourceBindingState) : { source_bindings: { 0: 'A', 1: 'B' }, source_a_channel: '1', source_b_channel: '2', revision: 0 };
       this.signalTextureSources = new Map();
       this.previewTimer = null;
@@ -1200,13 +1217,21 @@
     }
 
     _applyRenderScale(scale) {
-      const next = Math.max(0.5, Math.min(1, Number(scale) || 1));
+      const next = Math.max(this.config?.devicePlayback ? 1 / 8 : 0.5, Math.min(1, Number(scale) || 1));
       this.performanceState.render_scale = next;
       if (!this.renderer.setPixelRatio || !this.renderer.setSize) return;
       const canvas = this.renderer.domElement;
       const width = Math.max(1, Number(canvas && canvas.clientWidth) || root.innerWidth || 1);
       const height = Math.max(1, Number(canvas && canvas.clientHeight) || root.innerHeight || 1);
-      this.renderer.setPixelRatio(this.basePixelRatio * next);
+      const ratio = this.basePixelRatio * next;
+      if (this.config?.devicePlayback && this.renderer.setDrawingBufferSize) {
+        if (canvas.width !== Math.floor(width * ratio) || canvas.height !== Math.floor(height * ratio)
+            || this.renderer.getPixelRatio() !== ratio) {
+          this.renderer.setDrawingBufferSize(width, height, ratio);
+        }
+        return;
+      }
+      this.renderer.setPixelRatio(ratio);
       this.renderer.setSize(width, height, false);
     }
 
@@ -1305,7 +1330,7 @@
 
     setRenderBudget(budget) {
       const next = budget && typeof budget === 'object'
-        ? { maxScale: Math.max(0.5, Math.min(1, Number(budget.maxScale) || 1)), maxFps: Math.max(0, Number(budget.maxFps) || 0) }
+        ? { maxScale: Math.max(this.config?.devicePlayback ? 1 / 8 : 0.5, Math.min(1, Number(budget.maxScale) || 1)), maxFps: Math.max(0, Number(budget.maxFps) || 0) }
         : null;
       const previous = this.renderBudget;
       if ((!previous && !next) || (previous && next && previous.maxScale === next.maxScale && previous.maxFps === next.maxFps)) return false;
@@ -1512,18 +1537,155 @@
     }
 
     _resolvedSources() {
-      if (SourceBinding) return SourceBinding.resolve(this.sourceBindingState, this.physicalSources);
       const bindings = this.sourceBindingState.source_bindings;
-      return [this.physicalSources[bindings[0]] || null, this.physicalSources[bindings[1]] || null];
+      const sources = SourceBinding
+        ? SourceBinding.resolve(this.sourceBindingState, this.physicalSources)
+        : [this.physicalSources[bindings[0]] || null, this.physicalSources[bindings[1]] || null];
+      return sources.map((source, index) => this._workSourceAt(index) || source);
+    }
+
+    _resolvedSourceStates() {
+      const bindings = this.sourceBindingState.source_bindings;
+      return [0, 1].map((index) => {
+        const image = this._workSourceAt(index);
+        if (!image) return this.sourceSlots[bindings[index] === 'B' ? 1 : 0];
+        const state = defaultSlot(bindings[index] === 'B' ? 'B' : 'A');
+        state.desired.route = 'work-image';
+        state.actual = { connection: 'connected', valid: true, stale: false, frame_id: 1, age_ms: 0 };
+        return state;
+      });
+    }
+
+    _workSourceAt(index) {
+      return activeWorkSource(this, index);
+    }
+
+    _releaseImage(image) {
+      if (image && typeof image.close === 'function') {
+        try { image.close(); } catch (_) { /* already released */ }
+      }
+    }
+
+    _retireWorkActivation(activationId) {
+      if (!activationId) return;
+      this.retiredWorkActivations = this.retiredWorkActivations.filter((item) => item !== activationId).concat(activationId).slice(-16);
+      const staged = this.stagedWorkSources.get(activationId);
+      if (staged) this._dropStagedWork(activationId, staged, 'media_stale');
+    }
+
+    _dropStagedWork(activationId, staged, code) {
+      this.stagedWorkSources.delete(activationId);
+      staged.images.forEach((image) => this._releaseImage(image));
+      staged.waiters.forEach((waiter) => waiter.reject(runtimeError(code || 'media_cancelled', 'media', 'The work image was released.')));
+      staged.waiters.clear();
+    }
+
+    _replaceWorkSources(next) {
+      const previous = this.workSources;
+      this.workSources = next;
+      this._syncEffectSources();
+      previous.images.forEach((image) => {
+        if (image && !next.images.includes(image)) this._releaseImage(image);
+      });
+      if (previous.activation_id && previous.activation_id !== next.activation_id) this._retireWorkActivation(previous.activation_id);
+    }
+
+    // Called when a work image declaration arrives. Returns false for an
+    // activation that is no longer current.
+    expectWorkSource(activationId, slot) {
+      if (this.retiredWorkActivations.includes(activationId)) return false;
+      if (activationId === this.workSources.activation_id) return true;
+      const now = Date.now();
+      this.stagedWorkSources.forEach((staged, key) => {
+        if (now - staged.created_at > 60000) this._dropStagedWork(key, staged, 'media_timeout');
+      });
+      let staged = this.stagedWorkSources.get(activationId);
+      if (!staged) {
+        staged = { created_at: now, images: [null, null], waiters: new Map(), failure: null };
+        this.stagedWorkSources.set(activationId, staged);
+      }
+      if (!staged.waiters.has(slot) && !staged.images[slot]) {
+        let waiter = null;
+        const promise = new Promise((resolve, reject) => { waiter = { resolve: resolve, reject: reject }; });
+        promise.catch(() => {});
+        waiter.promise = promise;
+        staged.waiters.set(slot, waiter);
+      }
+      return true;
+    }
+
+    // Installs a decoded work image. Returns false when it arrived too late.
+    stageWorkSource(activationId, slot, image) {
+      if (this.retiredWorkActivations.includes(activationId)) return false;
+      if (activationId === this.workSources.activation_id) {
+        const images = this.workSources.images.slice();
+        images[slot] = image;
+        this._replaceWorkSources({ activation_id: activationId, images: images });
+        return true;
+      }
+      const staged = this.stagedWorkSources.get(activationId);
+      if (!staged) return false;
+      this._releaseImage(staged.images[slot]);
+      staged.images[slot] = image;
+      const waiter = staged.waiters.get(slot);
+      if (waiter) {
+        staged.waiters.delete(slot);
+        waiter.resolve(true);
+      }
+      return true;
+    }
+
+    failWorkSource(activationId, slot, error) {
+      const staged = this.stagedWorkSources.get(activationId);
+      if (!staged) return;
+      staged.failure = staged.failure || error;
+      const waiter = staged.waiters.get(slot);
+      if (waiter) {
+        staged.waiters.delete(slot);
+        waiter.reject(runtimeError((error && error.code) || 'media_unavailable', 'media', (error && error.message) || 'The work image is unavailable.'));
+      }
+    }
+
+    async _awaitStagedWork(activationId) {
+      const staged = this.stagedWorkSources.get(activationId);
+      if (!staged) return null;
+      const failure = staged.failure;
+      if (failure) throw runtimeError(failure.code || 'media_unavailable', 'media', failure.message || 'The work image is unavailable.');
+      const waits = Array.from(staged.waiters.values()).map((waiter) => waiter.promise);
+      if (waits.length) {
+        let timer = null;
+        const timeout = new Promise((_, reject) => {
+          timer = setTimeout(() => reject(runtimeError('media_incomplete', 'media', 'The work image did not finish loading.')), Number(this.config.workMediaWaitMs) || 15000);
+        });
+        try {
+          await Promise.race([Promise.all(waits), timeout]);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      return staged;
+    }
+
+    getWorkSourceState() {
+      return {
+        activation_id: this.workSources.activation_id,
+        staged: Array.from(this.stagedWorkSources.keys()),
+        slots: [0, 1].map((index) => {
+          const image = this.workSources.images[index];
+          return {
+            loaded: !!image,
+            width: image ? Number(image.width) || 0 : 0,
+            height: image ? Number(image.height) || 0 : 0,
+            mode: (this.sourceBindingState.source_modes && this.sourceBindingState.source_modes[index]) || 'work',
+            showing: this._workSourceAt(index) ? 'work-image' : 'channel'
+          };
+        })
+      };
     }
 
     _syncEffectSources() {
       const sources = this._resolvedSources();
-      const bindings = this.sourceBindingState.source_bindings;
-      const states = [
-        this.sourceSlots[bindings[0] === 'B' ? 1 : 0],
-        this.sourceSlots[bindings[1] === 'B' ? 1 : 0]
-      ];
+      const states = this._resolvedSourceStates();
       this._sceneEffects().forEach((effect) => {
         effect.setSources(sources, states);
       });
@@ -1533,12 +1695,7 @@
 
     _syncSingleEffectSources(effect) {
       if (!effect || !effect.isVrchSceneEffect) return;
-      const sources = this._resolvedSources();
-      const bindings = this.sourceBindingState.source_bindings;
-      effect.setSources(sources, [
-        this.sourceSlots[bindings[0] === 'B' ? 1 : 0],
-        this.sourceSlots[bindings[1] === 'B' ? 1 : 0]
-      ]);
+      effect.setSources(this._resolvedSources(), this._resolvedSourceStates());
     }
 
     _syncPhysicalSource(slotName) {
@@ -1551,7 +1708,9 @@
       this._liveSceneEffects().forEach((effect) => {
         const count = Math.max(0, Math.min(2, Number(effect.definition && effect.definition.runtime && effect.definition.runtime.max_sources) || 0));
         for (let logicalIndex = 0; logicalIndex < count; logicalIndex += 1) {
-          if (bindings[logicalIndex] !== slot) continue;
+          // Live frames keep updating the channel cache but never displace a
+          // work image the slot is showing.
+          if (bindings[logicalIndex] !== slot || activeWorkSource(this, logicalIndex)) continue;
           effect.setSource(logicalIndex, this.physicalSources[slot], this.sourceSlots[physicalIndex]);
         }
       });
@@ -1692,12 +1851,7 @@
         onFrameSample: (frameTimeMs) => this._observeFrame(frameTimeMs)
       });
       effect.framePacing = this.framePacing;
-      const sources = this._resolvedSources();
-      const bindings = this.sourceBindingState.source_bindings;
-      effect.setSources(sources, [
-        this.sourceSlots[bindings[0] === 'B' ? 1 : 0],
-        this.sourceSlots[bindings[1] === 'B' ? 1 : 0]
-      ]);
+      effect.setSources(this._resolvedSources(), this._resolvedSourceStates());
       this.signalTextureSources.forEach((source, signalId) => effect.setSignalTexture(signalId, source));
       return effect;
     }
@@ -1905,6 +2059,7 @@
         if (swapRequired) this.visualSlot.commit();
         if (this.active && this.visualSlot.visualEffect) this.active.effect = this.visualSlot.visualEffect;
         this._setRuntimeOwner('legacy', 'visual-cleared');
+        if (this.workSources) this._replaceWorkSources({ activation_id: null, images: [null, null] });
         this._applyRenderScale(1);
         this.activationArm = null;
         this._record('visual_cleared', {});
@@ -2046,6 +2201,10 @@
           throw runtimeError('runtime_conflict', 'commit', 'Scene activation must be armed before committing from legacy runtime.');
         }
       }
+      // A work's declared default images must be ready before it replaces the
+      // current work; a failed or missing image keeps the old work.
+      const stagedWork = await this._awaitStagedWork(draft.transaction_id);
+      const workBeforeCommit = this.workSources;
       draft.state = 'Committing';
       const ownerBeforeCommit = this.runtimeOwner;
       const activeBeforeCommit = this.active;
@@ -2056,6 +2215,8 @@
       let durability = { durable: false };
       try {
         this._activatePerformanceProfile(draft.definition);
+        this.workSources = { activation_id: draft.transaction_id, images: stagedWork ? stagedWork.images.slice() : [null, null] };
+        this._syncSingleEffectSources(draft.effect);
         if (sceneWasVisible) this.visualSlot.stageVisibleVisual(draft.effect);
         if (this.store) {
           durability = await this.store.beginRuntimeCommit(draft.definition, draft.instance, revision);
@@ -2077,6 +2238,10 @@
         this.activationArm = null;
         this._clearDraftTimers();
         this.draft = null;
+        if (stagedWork) this.stagedWorkSources.delete(draft.transaction_id);
+        const nextWork = this.workSources;
+        this.workSources = workBeforeCommit;
+        this._replaceWorkSources(nextWork);
         this.persistence.mode = this.store ? this.store.mode : 'none';
         this._record('scene_committed', { revision_id: revision.revision_id, scene_ref: revision.scene_ref, durable: durability.durable === true });
         return { revision: clone(revision), runtime_owner: this.runtimeOwner, instance: clone(this.active.instance), durable: durability.durable === true };
@@ -2087,6 +2252,7 @@
           }
         }
         this.active = activeBeforeCommit;
+        this.workSources = workBeforeCommit;
         this._setRuntimeOwner(ownerBeforeCommit, 'commit-rollback');
         this.performanceState = performanceBeforeCommit;
         this._applyRenderScale(performanceBeforeCommit.render_scale);
@@ -2317,7 +2483,9 @@
         signals: clone(this.signalBus.values),
         history: clone(this.history.slice(0, 20)),
         persistence: clone(this.persistence),
-        performance: this.getPerformanceState()
+        performance: this.getPerformanceState(),
+        // Work images live only in memory: a reloaded Viewer has the work again but no work activation.
+        work_sources: this.workSources ? { activation_id: this.workSources.activation_id, loaded: this.workSources.images.map(Boolean) } : null
       };
     }
 
@@ -2333,6 +2501,9 @@
       if (this.active && this.active.effect && this.active.effect !== this.transitionManager.effect) this.active.effect.dispose();
       this.draft = null;
       this.active = null;
+      this.workSources.images.forEach((image) => this._releaseImage(image));
+      this.workSources = { activation_id: null, images: [null, null] };
+      Array.from(this.stagedWorkSources.entries()).forEach(([key, staged]) => this._dropStagedWork(key, staged, 'media_cancelled'));
       if (this.store && typeof this.store.close === 'function') this.store.close();
     }
   }
@@ -2362,7 +2533,95 @@
       this.onRecord = typeof options.onRecord === 'function' ? options.onRecord : null;
     }
 
-    activate(definition) { this.definition = definition || null; this._activatePerformanceProfile(definition); this.lastPacedFrameAt = 0; }
+    activate(definition) {
+      this.definition = definition || null;
+      this._activatePerformanceProfile(definition);
+      this.lastPacedFrameAt = 0;
+      this.outputDeadline = 0;
+      this.outputCadenceSamples = [];
+      this.playingOutputScale = null;
+      this.outputQualityCeiling = this.performanceState.profile_scale;
+      this.outputProbeFrom = null;
+      if (this.config.devicePlayback === 'output') {
+        this.performanceState.target_frame_ms = 1000 / 30;
+        this.performanceState.frame_pacing = 'output_30';
+      }
+    }
+
+    // Freeze at authored detail, including after the HDMI window is closed and reopened.
+    // Resume at the scale learned while playing, so pausing never restarts calibration.
+    setOutputPaused(paused) {
+      if (this.config.devicePlayback !== 'output' || paused === (this.playingOutputScale !== null)) return;
+      const next = paused ? this.performanceState.profile_scale : this.playingOutputScale;
+      this.playingOutputScale = paused ? this.performanceState.render_scale : null;
+      this._applyRenderScale(next);
+      this.outputDeadline = 0;
+      this.frameSamples = [];
+      this.outputCadenceSamples = [];
+    }
+
+    // Use local draw cadence to choose a fragment budget on the physical audience screen.
+    // Keeping CSS size fixed lets the compositor upscale the drawing buffer. Short windows allow
+    // a heavy shader to converge without waiting several seconds at its initial resolution.
+    _observeDeviceOutput(ms) {
+      const state = this.performanceState, target = state.target_frame_ms;
+      if (this.playingOutputScale !== null || !(ms > 0) || !Number.isFinite(ms)) return;
+      state.sample_count++;
+      this.frameSamples.push(ms);
+      const severe = this.frameSamples.length >= 4 && this.frameSamples.every(value => value > 2 * target);
+      if (!severe && this.frameSamples.length < 12) return;
+      const samples = this.frameSamples.splice(0);
+      const mean = samples.reduce((sum, value) => sum + value, 0) / samples.length;
+      const p95 = percentile(samples, 0.95);
+      state.frame_time_p50_ms = percentile(samples, 0.50);
+      state.frame_time_mean_ms = mean;
+      state.frame_time_p95_ms = p95;
+      // Over a longer window, a single missed refresh in each short window
+      // is a sustained loss of throughput. Balanced late/early frames still cancel.
+      this.outputCadenceSamples.push(...samples);
+      let cadenceMs = 0;
+      if (this.outputCadenceSamples.length >= 48) {
+        const window = this.outputCadenceSamples.splice(0);
+        const total = window.reduce((sum, value) => sum + value, 0);
+        cadenceMs = (total - Math.max(...window)) / (window.length - 1);
+      }
+      const sustainedLag = cadenceMs > target * 1.025;
+      const scale = state.render_scale;
+      // A 50 ms frame followed by 16.7 ms meets two 30 Hz deadlines. Count the
+      // throughput loss across the window, with one exceptional pause winsorized.
+      const sorted = samples.slice().sort((a, b) => a - b);
+      const sustainedMean = mean - (sorted.at(-1) - sorted.at(-2)) / sorted.length;
+      if (sustainedLag || sustainedMean > target * 1.08) {
+        state.healthy_windows = 0;
+        state.overrun_windows++;
+        // Avoid lowering detail for an isolated compilation or host scheduling stall.
+        if (!sustainedLag && !severe && state.overrun_windows < 2) return;
+        let next = Math.max(1 / 8, scale * Math.min(0.85, Math.sqrt(target * 0.83 / Math.max(cadenceMs, sustainedMean))));
+        if (this.outputProbeFrom !== null) {
+          // A trial above a proven working scale failed. Stay at the known budget.
+          this.outputQualityCeiling = this.outputProbeFrom;
+          if (!severe) next = this.outputProbeFrom;
+        }
+        this.outputProbeFrom = null;
+        this._applyRenderScale(next);
+        this.outputCadenceSamples.length = 0;
+        state.overrun_windows = 0;
+        state.status = next === scale ? 'over_budget' : 'degraded';
+        state.degraded_reason = 'output_frame_time';
+        return;
+      }
+      state.overrun_windows = 0;
+      state.healthy_windows++;
+      state.status = scale < state.profile_scale ? 'degraded' : 'healthy';
+      if (state.healthy_windows >= 15) {
+        this.outputProbeFrom = null;
+        if (scale < this.outputQualityCeiling) {
+          this.outputProbeFrom = scale;
+          this._applyRenderScale(Math.min(this.outputQualityCeiling, scale * 1.08));
+        }
+        state.healthy_windows = 0;
+      }
+    }
 
     // The canvas changed size (or was laid out after the Visual started): the edge pixel budget is measured again.
     resized() {
@@ -2371,17 +2630,33 @@
       if (Math.abs(next - (this.performanceState.profile_scale || 0)) < 0.001) return false;
       this.performanceState.profile_scale = next;
       if (this.renderBudget) this._applyRenderBudget();
-      else this._applyRenderScale(next);
+      else if (this.config.devicePlayback === 'output') {
+        this.outputQualityCeiling = next;
+        this.outputProbeFrom = null;
+        this._applyRenderScale(Math.min(next, this.performanceState.render_scale));
+      } else this._applyRenderScale(next);
       return true;
     }
 
-    observe(frameTimeMs) { this._observeFrame(frameTimeMs); }
+    observe(frameTimeMs) {
+      if (this.config.devicePlayback === 'output') this._observeDeviceOutput(frameTimeMs);
+      else this._observeFrame(frameTimeMs);
+    }
 
     // The Viewer render loop rule: every refresh measures the display interval;
     // refreshes before the paced minimum interval are skipped.
     shouldRender(time, frameStamp) {
       const pacing = this.framePacing;
       if (Number.isFinite(frameStamp)) pacing.observeTick(frameStamp);
+      if (this.config.devicePlayback === 'output') {
+        // Schedule against a 30 Hz timeline; callback jitter must not turn 30 Hz into 20 Hz.
+        const now = Number.isFinite(frameStamp) ? frameStamp : time;
+        const interval = 1000 / 30;
+        if (this.outputDeadline && now < this.outputDeadline - 2) return false;
+        if (!this.outputDeadline || now - this.outputDeadline > interval) this.outputDeadline = now;
+        this.outputDeadline += interval;
+        return true;
+      }
       const minIntervalMs = Number(pacing.minIntervalMs) || 0;
       if (minIntervalMs > 0 && this.lastPacedFrameAt && time - this.lastPacedFrameAt < minIntervalMs) return false;
       this.lastPacedFrameAt = time;

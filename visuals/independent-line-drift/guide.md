@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass increases the displacement of the zigzags.
-- **Mid** — Mids turn the thin branches away from the main fracture.
-- **High** — Treble adds a violet halo along their edges.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass displaces the fault lines and strengthens their kick.
+- **Mid** — The original drift has no independent midrange input. Move Branch angle away from its starting position to let this band pull branch angle toward its starting shape as this frequency range gets louder.
+- **High** — Treble brightens the halo around gouged edges.

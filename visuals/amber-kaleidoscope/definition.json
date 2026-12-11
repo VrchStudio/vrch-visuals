@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-amber-kaleidoscope",
   "title": "Amber Kaleidoscope",
-  "description": "Amber glass petals turn through cobalt shadows. Honey-colored seams trace the rings as the flower folds and opens.",
+  "description": "Colored spokes intersect irregular concentric rings, with fine red and cyan fringes tracing the wheel.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "// Concentric stained-glass petals. Every angular field repeats at the polar seam.\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 bands0 = vrchSampleSignalTexture(0, vec2(1.0 / 6.0, 0.5));\n  vec4 bands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 level = vrchSampleSignalTexture(0, vec2(5.0 / 6.0, 0.5));\n  float low = clamp(level.w > 0.5 ? 0.5 * (bands0.x + bands0.y) : vrchReadSignal(0), 0.0, 1.0);\n  float mid = clamp(level.w > 0.5 ? (bands0.z + bands0.w + bands1.x) / 3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float high = clamp(level.w > 0.5 ? (bands1.y + bands1.z + bands1.w) / 3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float beat = clamp(level.w > 0.5 ? level.y : vrchReadSignal(3), 0.0, 1.0);\n  float energy = clamp(level.w > 0.5 ? level.x : vrchReadSignal(4), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5 * iResolution.xy) / (min(iResolution.x, iResolution.y) * uParam_zoom);\n  float r = length(p);\n  float a = atan(p.y, p.x + 0.000001);\n  float t = iTime;\n  float body = smoothstep(0.012, 0.15, r);\n  float angle = a + uParam_twist * r + 0.075 * sin(t * 0.35) + mid * 0.23;\n  float spokePhase = floor(uParam_spokes + 0.5) * angle;\n  float marbling = sin(3.0 * angle + r * 8.0 - t * 0.43)\n    + 0.5 * sin(5.0 * angle - r * 13.0 + t * 0.29);\n  float lens = r + body * (uParam_marble * 0.13 * marbling + 0.045 * low * sin(2.0 * angle + r * 5.0));\n  float petal = cos(spokePhase + uParam_petal_lobe * sin(r * 7.0 - t * 0.44));\n  float ringPhase = lens * uParam_band_pitch - t * 0.72 - 2.0 * low - beat * 0.75;\n  float ring = 0.5 + 0.5 * cos(ringPhase + 2.1 * petal * body);\n  float bevel = 0.5 + 0.5 * cos(spokePhase + 1.8 * petal * body + uParam_facet * sin(ringPhase));\n  float panes = ring * (0.45 + 0.55 * bevel);\n  float facets = pow(max(0.005, panes), uParam_facet);\n  float tint = 0.5 + 0.5 * cos(5.0 * r + 2.3 * petal * body + uParam_palette * 6.283185 + mid * 1.0 + t * 0.12);\n  vec3 glass = mix(vec3(0.18, 0.28, 0.70), vec3(1.0, 0.54, 0.15), smoothstep(0.12, 0.82, tint));\n  vec3 col = mix(vec3(0.035, 0.025, 0.09), glass, 0.12 + 0.78 * facets);\n  float lead = 1.0 - smoothstep(0.0, 0.16, abs(sin(ringPhase + petal * 2.1 * body)));\n  float glint = smoothstep(0.2, 0.9, ring) * (0.5 + 0.5 * cos(3.0 * ringPhase + spokePhase));\n  col = mix(col, vec3(0.97, 0.78, 0.46), lead * 0.47 * body);\n  col = mix(col, vec3(0.92, 0.88, 0.70), glint * (0.08 + 0.59 * high) * body);\n  col = mix(col, vec3(0.98, 0.68, 0.30), (1.0 - body) * (0.72 + 0.12 * low));\n  col *= 0.92 + energy * 0.06;\n  fragColor = vec4(vrchSrgbToLinear(col), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nfloat hash(vec2 p){\n  return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);\n}\nfloat n2(vec2 p){\n  vec2 i=floor(p),f=fract(p);\n  float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));\n  vec2 u=f*f*(3.-2.*f);\n  return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);\n}\nfloat fbm(vec2 p){\n  float v=0.,a=.5;\n  mat2 m=mat2(1.6,1.2,-1.2,1.6);\n  for(int i=0;i<5;i++){\n    v+=a*n2(p);\n    p=m*p;\n    a*=.5;\n  }\n  return v;\n}\nvec3 pal(float t){\n  vec3 a=vec3(.4,.3,.55),b=vec3(.55,.5,.45),c=vec3(1.,1.,1.),d=vec3(.0,.15,.25);\n  return a+b*cos(6.28318*(c*t+d));\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  float r=length(uv),a=atan(uv.y,uv.x)+r*uParam_twist;\n  float low=(band0.x+band0.y)*.5;\n  float mid=(band0.z+band0.w+band1.x)*.33;\n  float hi=(band1.y+band1.z+band1.w)*.33;\n  float beat=levels.y;\n  vec2 p=uv;\n  float sway=sin(iTime*(.4+low*1.2))*(.08+.12*mid);\n  p+=normalize(vec2(cos(a*3.+iTime*.2),sin(a*2.-iTime*.15)))*sway;\n  float k=16.+8.*mid+4.*beat;\n  float m=sin((r+fbm(p*2.+iTime*.12)*uParam_marble)*k-iTime*(1.2+mid*2.)+fbm(p*3.+iTime*.2)*2.4);\n  float ring=sin(r*uParam_band_pitch-iTime*(1.8+hi*2.5)+fbm(vec2(a*2.,r*2.)+iTime*.15)*3.);\n  float mand=cos(uParam_spokes*a+iTime*.8+sin(r*8.-iTime*.7)*uParam_petal_lobe);\n  float v=pow(abs(m*ring*mand),uParam_facet);\n  float chrom=smoothstep(.15,.95,v);\n  vec3 base=pal(uParam_palette+r*1.8+a*.12+mid*.4);\n  vec3 drift=pal(uParam_palette+r*1.8+a*.12+iTime*.03+mid*.4+fbm(p*1.2+iTime*.08)*.12);\n  vec3 col=mix(base,drift,.5+.5*sin(iTime*.22+fbm(p*2.+iTime*.06)*3.));\n  col=col*(.18+.82*chrom);\n  col+=.18*pal(r*6.-iTime*.8+mand*.3);\n  col*=1.0+low*1.2;\n  col+=.25*exp(-abs(sin(r*40.-iTime*4.+m*2.))*12.);\n  col*=1.15+levels.x*.25;\n  float d=abs(fract((a+3.14159)/6.28318*12.)-.5);\n  col+=vec3(.5,.25,.9)*.12*exp(-d*24.)*(.5+.5*hi);\n  float fringe=sin(r*130.-iTime*8.);\n  col+=vec3(.9,.2,.15)*.08*exp(-abs(fringe-1.)*12.)+vec3(.15,.8,.9)*.08*exp(-abs(fringe+1.)*12.);\n  col+=.12*vec3(1.,.95,.8)*pow(1.-clamp(r,0.,1.),3.);\n  col*=1.+.08*cos(vec3(0.,2.,4.)+iTime*.5+r*6.+beat*1.5);\n  col=pow(max(col,0.),vec3(.9));\n  fragColor=vec4(col,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(1),vrchReadSignal(1));\n    band1=vec4(vrchReadSignal(1),vrchReadSignal(2),vrchReadSignal(2),vrchReadSignal(2));\n    levels=vec4(vrchReadSignal(4),vrchReadSignal(3),0.,0.);\n  }\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -76,7 +76,7 @@
       "step": 1,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Move the concentric bands from broad amber pools to tightly packed rings."
+      "description": "Pack more concentric crests into the wheel."
     },
     {
       "key": "marble",
@@ -88,7 +88,7 @@
       "step": 0.01,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Pull the glowing radial bands into deeper marbled eddies."
+      "description": "Bend the broad rings into interlocking ripples."
     },
     {
       "key": "petal_lobe",
@@ -100,7 +100,7 @@
       "step": 0.05,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Open and scallop the edges of the petals while keeping the wheel count."
+      "description": "Curl the twelve petals alternately around the wheel."
     },
     {
       "key": "facet",
@@ -112,7 +112,7 @@
       "step": 0.05,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Lift the dark facets into a soft wash or cut deep shadows between the highlights."
+      "description": "Narrow the lit ridges and deepen the spaces between them."
     }
   ],
   "signals": [

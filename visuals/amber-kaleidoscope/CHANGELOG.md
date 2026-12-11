@@ -1,5 +1,9 @@
 # Amber Kaleidoscope
 
+## [1.2.1]
+
+- Restore the original artwork and its audio response at the default controls.
+
 ## [1.2.0]
 
 - Shape glass panes with Ring pitch, Marble depth, Petal flare and Facet relief. Music moves the panes smoothly throughout a set.

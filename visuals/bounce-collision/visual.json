@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-bounce-collision",
   "title": "Bounce Collision",
-  "description": "Five coral, mint and violet orbs drift across a diagonally striped floor. Colored light pools around each body and blends where their paths meet.",
+  "description": "Ten colored bodies with round glows and square-edged centers cross a dark field of diagonal scan lines.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:67ec23debecc61daefd9e1e8a1cb83c17a95cee3d92131d0ac96ea07ea0aa4b6",
-  "version": "1.1.0",
+  "content_hash": "sha256:8c7714bccc34ca96cd6aacc4b6b8cbb0cdec659d86ab4ccca436cb029221140b",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

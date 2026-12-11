@@ -1,5 +1,10 @@
 # Datamosh Street
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+- Refine the live controls for Tear height, Block drag, Street spacing, Channel bleed.
+
 ## [1.1.0]
 
 - Shape Datamosh Street live with Tear height, Block drag, Street spacing, and Channel bleed.

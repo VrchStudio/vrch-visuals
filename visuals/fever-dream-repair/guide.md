@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass bends the main bundle from side to side.
-- **Mid** — Mids illuminate the tube edges and gently warp the viewing field.
-- **High** — Highs scatter fine colored light and strengthen the outer aura.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — The original follows beat and overall level here, with no independent bass-band input. Move Tendril bend away from its starting position to let this band pull tendril bend toward its starting shape as this frequency range gets louder.
+- **Mid** — Mids alter the tendril field.
+- **High** — Treble accents the fine detail around the field.

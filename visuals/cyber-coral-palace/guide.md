@@ -1,8 +1,10 @@
 # Cyber Coral Palace
 
-Neon coral outlines curl and overlap in a circular cluster.
+Glowing coral arches, radial ribs and a circular moat surround the central chambers.
 
 ## Play
+
+The four default control positions reproduce the starting arrangement of the original artwork.
 
 Place the moat outside the arches. Open Coral lobes for broad silhouettes, then increase Rib fan to carve detail inside them.
 
@@ -15,8 +17,8 @@ Place the moat outside the arches. Open Coral lobes for broad silhouettes, then 
 
 ## Sound
 
-- **Low** — Bass adds coral lobes around each arch.
-- **Mid** — Midrange fans more ribs across each chamber.
-- **High** — Treble pushes the undulating moat away from the facade.
+- **Low** — Bass expands the coral palace and pushes its surrounding moat outward.
+- **Mid** — The original has no independent midrange mapping. Raise Rib fan to let mids open the ribs across the chambers.
+- **High** — Treble lights the fine glints along the coral.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

@@ -1,5 +1,9 @@
 # Vivid Neon Forms
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Vivid Neon Forms live with Tile scatter, Tile tilt, Rim inset, and Enamel fill.

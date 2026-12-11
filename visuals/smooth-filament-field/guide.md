@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass lights the teal core and turns the soft spiral arms.
-- **Mid** — Mids thicken the visible cloud of filaments and brighten the breathing shell.
-- **High** — Treble lights the cloud behind the spiral in fine concentric bands.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass beats light the teal core and charge its pulse.
+- **Mid** — Midrange increases the spiral filament density.
+- **High** — The original filaments have no independent treble input. Move Coral flare away from its starting position to let this band pull coral flare toward its starting shape as this frequency range gets louder.

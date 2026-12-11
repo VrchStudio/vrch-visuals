@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass sweeps the colored ground underneath the dots.
-- **Mid** — Mids push each opening sideways according to its local phase.
-- **High** — Treble lights individual cells with a granular flash.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass shifts the background gradient and the ink hue.
+- **Mid** — Dots use overall amplitude for their openings. There is no independent midrange input. Move Ink openings away from its starting position to let this band pull ink openings toward its starting shape as this frequency range gets louder.
+- **High** — Treble adds grain and a soft glow to the ink dots.

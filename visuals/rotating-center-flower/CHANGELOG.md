@@ -1,5 +1,10 @@
 # Rotating Center Flower
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+- Skip empty areas around stems and flowers to reduce GPU work.
+
 ## [1.1.0]
 
 - Shape Rotating Center Flower live with Rose petals, Wreath radius, Etching width, and Center bloom.

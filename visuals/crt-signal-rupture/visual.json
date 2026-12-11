@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-crt-signal-rupture",
   "title": "CRT Signal Rupture",
-  "description": "Faint scan lines bend across a grainy dark screen. Low notes and hits bring out the signal.",
+  "description": "A bowed CRT raster tears sideways amid fine snow and occasional green flashes.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:7ba643e6e16c9202d6cb8ac62c3ea8c679b3ba222c821e27a81df61d3c438766",
-  "version": "1.1.0",
+  "content_hash": "sha256:27713dc29353a69f54d05bf8b77aabaeacd799a4a6365d0b9724c94f7bb5a214",
+  "version": "1.2.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

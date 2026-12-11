@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-chromatic-bloom",
   "title": "Chromatic Bloom",
-  "description": "A glowing red rosette opens and contracts against a dark background.",
+  "description": "A red corolla opens around a dark center, surrounded by a halo and eye-shaped ornaments.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:9b44ecd29f789132783c2cc4efe09ba9d842cb58549c125e9d8ec63f006ca957",
-  "version": "1.1.0",
+  "content_hash": "sha256:8fcbc4eed9e0cc0ea48c9bcae6bf350043b434e5093ca70b609b760be3c3f170",
+  "version": "1.1.1",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

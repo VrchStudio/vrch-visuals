@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass brightens the ribbon crossings.
-- **Mid** — Mids tighten the ribbon knots and lift the sheen.
-- **High** — Treble strengthens the bright edge reflections and the surface grain.
+The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+
+- **Low** — Bass raises the ribbon pulse.
+- **Mid** — Mids deepen the knots and brighten the moving ribbons.
+- **High** — Treble adds finer oil-film highlights to the ribbons. Move Ribbon width away from its starting position to let this band pull ribbon width toward its starting shape as this frequency range gets louder.

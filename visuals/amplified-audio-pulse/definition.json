@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-amplified-audio-pulse",
   "title": "Amplified Audio Pulse",
-  "description": "Copper rings, gold diamonds and jade loops slide past each other across a folded brocade.",
+  "description": "Red, gold and jade outlines interlock over a dark embroidered ground.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(0), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(3), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(1), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  // The three registers of brocade are printed in different metals.\n  vec2 fold = vec2(sin(6.0*p.y + 0.62*t), cos(5.0*p.x - 0.51*t));\n  vec2 cloth = p + uParam_weave * 0.10 * fold;\n  float light = 0.5 + 0.5 * sin(11.0 * cloth.y + t * 0.64 + 2.4 * cos(7.0 * cloth.x));\n  float breath = 3.8 - low * 1.0 + 0.12 * sin(t * 0.41);\n  vec2 grid = cloth * breath;\n  vec2 cell = abs(fract(grid + vec2(0.07 * t, -0.05 * t)) - 0.5);\n  float copper = abs(length(cell) - 0.30);\n  vec2 goldCell = abs(fract(grid + vec2(uParam_register + mid * 0.29 - 0.05 * t, 0.04 * t)) - 0.5);\n  float gold = abs(goldCell.x + goldCell.y - 0.43);\n  vec2 jadeCell = fract((cloth + vec2(0.03 * t, 0.065 * t)) * (1.3 + 2.6 * uParam_cloud)) - 0.5;\n  float cloud = abs(length(jadeCell * vec2(0.78, 1.12)) - (0.28 + 0.08 * cos(6.0 * jadeCell.x)));\n  float width = 0.014 + 0.059 * uParam_stroke;\n  vec3 color = mix(vec3(0.08,0.06,0.12), vec3(0.38,0.17,0.18), light * (0.15 + 0.33*uParam_weave));\n  color = mix(color,vec3(0.96,0.48,0.26),1.0 - smoothstep(width*0.45,width,copper));\n  color = mix(color,vec3(0.16,0.78,0.59),0.91*(1.0-smoothstep(0.025+high*0.03,0.069+high*0.10,cloud)));\n  color = mix(color,vec3(0.97,0.79,0.38),0.95*(1.0-smoothstep(width*0.40,width+beat*0.014,gold)));\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nvec4 memory;\nfloat originalLow;\nfloat originalMid;\nfloat originalAir;\nfloat originalBeat;\nfloat box(vec2 p,vec2 b){\n  vec2 d=abs(p)-b;\n  return length(max(d,0.))+min(max(d.x,d.y),0.);\n}\nfloat dia(vec2 p,float a){\n  p=abs(p);\n  return (p.x+p.y-a)*.7071;\n}\nfloat cloud(vec2 p){\n  p=mod(p+.5,1.)-.5;\n  float d=9.;\n  d=min(d,abs(length(p-vec2(-.25,.02))-.20));\n  d=min(d,abs(length(p-vec2(.25,.02))-.20));\n  d=min(d,abs(length(p-vec2(0.,.16))-.22));\n  d=min(d,abs(length(p-vec2(0.,-.15))-.15));\n  d=min(d,abs(length(p-vec2(-.12,-.08))-.12));\n  d=min(d,abs(length(p-vec2(.12,-.08))-.12));\n  return d;\n}\nfloat motif(vec2 p){\n  vec2 a=mod(p,2.)-1.;\n  float d=9.;\n  d=min(d,abs(box(a,vec2(.46,.025))));\n  d=min(d,abs(box(a,vec2(.025,.46))));\n  d=min(d,abs(dia(a,.62)));\n  d=min(d,abs(dia(a,.30)));\n  d=min(d,cloud(p*(.92*uParam_cloud)));\n  return d;\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  float low=smoothstep(0.,.72,originalLow);\n  float beat=originalBeat*(.8+.8*originalMid);\n  float breath=.68+.58*low+.12*sin(iTime*.72)*low;\n  float pulse=.42*originalMid+.38*originalAir+beat;\n  float scale=3.1+pulse;\n  vec2 p=uv*scale;\n  p+=(uParam_weave-1.)*.32*vec2(sin(p.y*2.+iTime*.45),cos(p.x*2.2-iTime*.39));\n  float d1=motif(p)/pow(uParam_stroke,1.48);\n  float d2=motif(p*(.5+.05*beat)+vec2(.5+uParam_register,.5))/pow(uParam_stroke,1.48);\n  float cl=cloud((p*uParam_cloud)*(1.16+.24*originalAir+beat*.16)+vec2(.5));\n  float g1=exp(-d1*(62.+90.*originalMid+55.*beat));\n  float g2=exp(-d2*(72.+110.*originalAir+65.*beat));\n  float gc=exp(-cl*(88.+95.*originalMid+55.*beat));\n  float edge=exp(-abs(d1)*(190.+230.*originalAir+100.*beat))*(.42+.52*originalMid+.35*beat)+exp(-abs(d2)*(150.+170.*originalAir))*(.22+.36*originalAir+.2*beat);\n  vec3 ink=vec3(.055,.012,.018),red=vec3(.42,.035,.018),gold=vec3(.72,.31,.045),jade=vec3(.035,.27,.24);\n  vec3 col=ink+red*g1+gold*g2+jade*gc+vec3(.18,.055,.015)*edge;\n  float depth=.62+.38*sin(p.x*3.1415)*sin(p.y*3.1415);\n  col*=breath*depth*(1.+.62*beat);\n  float vign=1.-.14*smoothstep(.45,1.05,length(uv));\n  col*=vign;\n  fragColor=vec4(col,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(2),vrchReadSignal(2));\n    band1=vec4(vrchReadSignal(2),vrchReadSignal(3),vrchReadSignal(3),vrchReadSignal(3));\n    levels=vec4(vrchReadSignal(4),vrchReadSignal(1),0.,0.);\n  }\n  memory=vrchSampleSignalTexture(1,vec2(.125,.5));\n  originalLow=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.x : max(band0.x,band0.y);\n  originalMid=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.y : ((band0.z+band0.w+band1.x)*.333);\n  originalAir=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.z : max(band1.x,band1.y);\n  originalBeat=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.w : levels.y;\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -40,7 +40,7 @@
       "step": 0.025,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Slide the gold diamonds horizontally past the copper grid."
+      "description": "Slide the secondary gold motif horizontally across the red layer."
     },
     {
       "key": "cloud",
@@ -52,7 +52,7 @@
       "step": 0.05,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Change the repeat spacing of the jade contours without moving the copper pattern."
+      "description": "Change the spacing of the intertwined cloud-loop outlines."
     },
     {
       "key": "stroke",
@@ -61,10 +61,10 @@
       "default": 1,
       "min": 0.23,
       "max": 3,
-      "step": 0.08,
+      "step": 0.18,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Broaden the engraved copper and gold lines into ribbons or narrow them to fine edges."
+      "description": "Broaden the luminous outlines of the two motif layers."
     },
     {
       "key": "weave",
@@ -76,7 +76,7 @@
       "step": 0.06,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Deepen the alternating dark folds or flatten the motif into one lit surface."
+      "description": "Turn left or right from the flat setting to roll the woven grid in opposite directions."
     }
   ],
   "signals": [
@@ -107,6 +107,18 @@
     {
       "id": "audio.vibingart.v1.features",
       "type": "texture",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.vibingart.v1.state.amplified-audio-pulse",
+      "type": "texture",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.energy",
+      "type": "scalar",
       "optional": true,
       "default": 0
     }

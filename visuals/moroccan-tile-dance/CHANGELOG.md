@@ -1,5 +1,9 @@
 # Moroccan Tile Dance
 
+## [1.1.1]
+
+- Restore the original picture and sound response at the default control settings.
+
 ## [1.1.0]
 
 - Shape Moroccan Tile Dance live with Mosaic pitch, Star points, Inlay radius, and Scallop depth.

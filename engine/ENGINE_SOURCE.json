@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "vrch-web-viewer-pages",
-  "commit": "2d20c582f3c6561399199933c3ee2b51134f7179",
+  "commit": "9ba2f85eb0fdf205bd0c1c0e6745e633cdd345a3",
   "public_reference": {
     "repository": "VrchStudio/vrch-apps",
     "commit": "9794704c2dce1a7b81535bcf2bb9eba90d7839b1",
@@ -14,23 +14,23 @@
     },
     "vrch_pages_scene_contract.js": {
       "source": "static/scripts/vrch_pages_scene_contract.js",
-      "sha256": "1b69d11b02cd584ee5fefc4fbc68bb38cbdf1480f4d75e2ad1b3d0f142cec9b0"
+      "sha256": "36ba67129330bd7cd0b5512ec5f9be818d728121fef44c37d8c1e2e9d58084c7"
     },
     "vrch_pages_scene_runtime.js": {
       "source": "static/scripts/vrch_pages_scene_runtime.js",
-      "sha256": "857dae07a37bd9a05e0195267cd3f5a9bd8d297d5b9eed5e11f26104a9a16b1b"
+      "sha256": "2f61036e24cca0bb269c1f66d85f3fdd2b73e7b331f7418258805e722b764731"
     },
     "vrch_pages_scene_signal_bus.js": {
       "source": "static/scripts/vrch_pages_scene_signal_bus.js",
-      "sha256": "1268fd27cd576771cc6c863381368d290f9859526260e50ea335eaf7dfa1b758"
+      "sha256": "2c7833a4c50e2f609f949859d24c8164499b9de612703a07f497459aba3f6d31"
     },
     "vrch_pages_scene_source_binding.js": {
       "source": "static/scripts/vrch_pages_scene_source_binding.js",
-      "sha256": "d82ec64fbd79a397b1aae914ef511e886192ad7d8aab79c4acb4267bd3592eb8"
+      "sha256": "e80e0daf404ae7bba6dc28f56ab4bb52303187164e28cc4dc3a8f22857df2ee0"
     },
     "vrch_pages_scene_spec.js": {
       "source": "static/scripts/vrch_pages_scene_spec.js",
-      "sha256": "880e99f4c58e6e0bb5fdda907c01e27019ee8c05c75c256a3bdff680165184c4"
+      "sha256": "1b3d60721fe1b83ecb612092696657501b56b79642eecdcf265b83b7f4f0d6fd"
     }
   }
 }

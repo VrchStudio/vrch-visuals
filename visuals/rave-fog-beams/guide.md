@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass thickens and brightens the beams.
-- **Mid** — Mids change the beam colors along the fan.
-- **High** — Treble lifts the beam highlights and the haze.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass changes the beam geometry and strengthens the pulse.
+- **Mid** — Midrange sweeps the beam color across the fan.
+- **High** — Treble lights the narrow beams and fog accents.

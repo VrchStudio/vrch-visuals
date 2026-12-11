@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-audio-pulse-waves",
   "title": "Audio Pulse Waves",
-  "description": "A staff of electric-blue traces bends across the screen while a cyan chase moves between the rows.",
+  "description": "Forty-eight fine blue traces form a waving staff. On beats, a luminous chase advances along the rows.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(4), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(3), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  // Analytic traces retain their thickness across the wide stage.\n  float spacing = 0.035 + 0.103 * uParam_spread;\n  float h = 0.016 + 0.079*uParam_bend + 0.075*low;\n  float sweep = t*0.6 + uParam_advance*1.4 + beat*0.38;\n  float y = p.y - h * sin(p.x*7.0 - sweep + 0.5*sin(p.y*3.0)) - h*0.49*cos(p.x*12.0+sweep);\n  float staff = y/spacing + 0.3*sin(4.0*p.x+mid*2.0+sweep*0.6) + 0.55*mid*sin(13.0*p.x - sweep);\n  float row = floor(staff+0.5);\n  float d = abs(fract(staff+0.5)-0.5);\n  float shimmer = sqrt(high);\n  float lineWidth = 0.045 + uParam_ink*16.0 + 0.18*shimmer;\n  float trace = 1.0-smoothstep(lineWidth*0.4,lineWidth+0.06,d);\n  float chasePos = 0.5+0.5*cos(row*0.72 - t*1.37 + p.x*2.1 + uParam_advance);\n  float trail = smoothstep(0.88 - uParam_trail*0.047,1.0,chasePos);\n  vec3 lamp = mix(vec3(0.15,0.36,0.79),vec3(0.44,0.96,0.97),trail);\n  vec3 color = mix(vec3(0.035,0.065,0.16),lamp,trace*(0.35+0.65*trail));\n  float echo = 1.0 - smoothstep(0.025,0.10,abs(d-0.32));\n  color = mix(color, vec3(0.51,0.76,0.97), shimmer * echo * 0.90);\n  color += vec3(0.045,0.08,0.11)*exp(-4.5*d)*(0.35+0.65*chasePos);\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "vec4 band0, band1, levels;\nvec4 memory;\nfloat originalSeq;\nfloat originalBeat;\nfloat hash(float n){\n  return fract(sin(n*91.7)*43758.5);\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 p=(fragCoord-.5*iResolution.xy)/min(iResolution.xy.x,iResolution.xy.y);\n  float x=p.x,y=p.y;\n  float field=0.,glow=0.,lit=0.;\n  float n=48.;\n  for(int j=0;j<48;j++){\n    float fi=float(j);\n    float yy=(fi-(n-1.)*.5)/n*(1.22+.41*tanh((uParam_spread-1.22)*1.92));\n    float curve=.055*sin(x*(3.0+hash(fi)*3.5)+fi*.37+iTime*(.18+levels.x*.85))+(.022+.018*levels.x)*sin(x*11.0-fi*.61-iTime*(.12+max(max(band1.y,band1.z),band1.w)*.7));\n    curve+=.028*levels.x*sin(x*22.0+fi*.8-iTime*1.8);\n    float bend=.045*x*x*(hash(fi+4.)-.5);\n    float d=abs(y-(yy+curve*(.22+.78*uParam_bend)+bend));\n    float w=uParam_ink+.0025*((band0.z+band0.w+band1.x)*.333)+.002*originalBeat;\n    float core=smoothstep(w,0.,d);\n    float halo=exp(-d/(.018+.012*max(max(band1.y,band1.z),band1.w)+.01*levels.x));\n    float wave=mod(fi-(originalSeq+8.*vrchPhase_advance())+n,n);\n    float returnHead=clamp((8.5-uParam_trail)/7.5,0.,1.);\n    wave=mix(wave,abs(mod(wave+n*.5,n)-n*.5),returnHead);\n    float act=smoothstep(uParam_trail,0.,wave);\n    float pulse=1.0+.8*originalBeat*act+levels.x*.45;\n    float energy=(.12+act*(1.55+.64*clamp((uParam_trail-8.5)/7.5,-1.,1.)+.9*returnHead))*pulse;\n    field+=core*energy;\n    glow+=halo*energy*.22*(1.+.56*clamp((uParam_ink-.0038)/.0038,-.6,1.8));\n    lit+=core*act;\n  }\n  float dust=0.;\n  for(int k=0;k<18;k++){\n    float fk=float(k);\n    vec2 z=p*vec2(1.3,2.2)+vec2(fk*1.73,-fk*.91)+iTime*(.018+levels.x*.12);\n    dust+=pow(max(0.,sin(z.x*8.0+sin(z.y*5.0))),18.)*(.002+levels.x*.006);\n  }\n  vec3 bg=vec3(.0015,.003,.009)+vec3(.004,.002,.012)*exp(-length(p)*2.0);\n  vec3 neon=vec3(.03,.3,.9)*field+vec3(.1,.25,.8)*glow;\n  neon+=vec3(.02,.07,.18)*dust;\n  float vign=1.0-smoothstep(.65,1.05,length(p));\n  vec3 outc=bg+neon*vign;\n  fragColor=vec4(outc,1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  band0=vrchSampleSignalTexture(0,vec2(1./6.,.5));\n  band1=vrchSampleSignalTexture(0,vec2(.5,.5));\n  levels=vrchSampleSignalTexture(0,vec2(5./6.,.5));\n  if(levels.w < .5) {\n    band0=vec4(vrchReadSignal(4),vrchReadSignal(4),vrchReadSignal(2),vrchReadSignal(2));\n    band1=vec4(vrchReadSignal(2),vrchReadSignal(1),vrchReadSignal(1),vrchReadSignal(1));\n    levels=vec4(vrchReadSignal(0),vrchReadSignal(3),0.,0.);\n  }\n  memory=vrchSampleSignalTexture(1,vec2(.125,.5));\n  originalSeq=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.x : (-1.);\n  originalBeat=vrchSampleSignalTexture(1,vec2(.875,.5)).w > .5 ? memory.y : levels.y;\n  vec2 center = iResolution.xy * .5;\n  starterImage(fragColor,center+(fragCoord-center)/uParam_zoom);\n  fragColor.rgb=vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -49,10 +49,10 @@
       "default": 1,
       "min": 0,
       "max": 4,
-      "step": 0.08,
+      "step": 0.12,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Increase the height of each wave, from level traces to interlocking arcs."
+      "description": "Change the height of the rippling traces."
     },
     {
       "key": "spread",
@@ -64,7 +64,7 @@
       "step": 0.045,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Compress the rows into one narrow staff or spread them over the surface."
+      "description": "Spread the forty-eight rows apart or compress them."
     },
     {
       "key": "ink",
@@ -73,10 +73,10 @@
       "default": 0.0038,
       "min": 0.0005,
       "max": 0.022,
-      "step": 0.0007,
+      "step": 0.0011,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Turn fine blue traces into broad bright strokes."
+      "description": "Broaden each luminous blue core while the surrounding halo stays soft."
     },
     {
       "key": "trail",
@@ -85,10 +85,10 @@
       "default": 8.5,
       "min": 1,
       "max": 32,
-      "step": 1,
+      "step": 1.75,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Light just the leading row or extend the luminous tail across many rows."
+      "description": "Extend the moving band of illuminated rows behind the leading beat."
     }
   ],
   "signals": [
@@ -127,6 +127,12 @@
       "type": "scalar",
       "default": 0,
       "optional": true
+    },
+    {
+      "id": "audio.vibingart.v1.state.audio-pulse-waves",
+      "type": "texture",
+      "optional": true,
+      "default": 0
     }
   ],
   "default_bindings": [

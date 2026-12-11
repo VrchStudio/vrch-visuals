@@ -17,6 +17,8 @@ Zoom and the other saved controls remain available in Adjust.
 
 ## Sound
 
-- **Low** — Bass expands the seal and lights the violet ring.
-- **Mid** — Mids swing the sigil lines out from their inner anchors.
-- **High** — Treble drives a fine cyan ripple across the halo.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass changes the seal scale and can retrigger the halo envelope.
+- **Mid** — Midrange changes the seal's internal lines and the vortex speed.
+- **High** — Upper bands stir the shimmer, sparks and grain around the halo.

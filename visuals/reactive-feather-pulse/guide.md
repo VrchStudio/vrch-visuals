@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass opens the fan and pushes stripes along its shafts.
-- **Mid** — Mids add quills around the rim.
-- **High** — Treble brings out vibrating fine hairs along the vane edges.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Bass opens the feather fan and lifts its pulse.
+- **Mid** — Mids reshape the fan and its feather pattern.
+- **High** — Treble sharpens the bright fine detail in the barbs.

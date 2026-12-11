@@ -17,6 +17,8 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass swells and lights the sphere.
-- **Mid** — Mids increase the rippling deformation of its surface.
-- **High** — Highs pick out the wool fibers and foam at the rim.
+The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
+
+- **Low** — Strong bass expands the soap and fleece pulse.
+- **Mid** — Mids widen the blending edge and add a soft background haze.
+- **High** — Treble adds fiber shimmer, blue soap highlights and foam flecks.
