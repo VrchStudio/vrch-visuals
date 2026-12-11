@@ -804,8 +804,8 @@ uniform vec4 uVrchSource0Tile;
 uniform vec4 uVrchSource1Tile;
 uniform int uVrchTileAnchor;
 uniform float uVrchSignals[16];
-uniform sampler2D uVrchSignalTexture0;
-uniform sampler2D uVrchSignalTexture1;
+uniform highp sampler2D uVrchSignalTexture0;
+uniform highp sampler2D uVrchSignalTexture1;
 uniform bool uVrchSignalTexture0Valid;
 uniform bool uVrchSignalTexture1Valid;
 ${parameterUniforms}
