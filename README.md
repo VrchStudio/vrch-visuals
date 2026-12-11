@@ -113,7 +113,7 @@ bundle-relative paths preserved. It requires neither the global catalog nor anot
 visual. Source definitions retain their original logical Pages thumbnail references;
 resource consumers resolve actual files through resource.json.
 
-Adding a control with a default value requires a minor work version. Saved values for
+A shader correction that preserves the saved controls and their defaults can use a patch work version. Adding a control with a default value requires a minor work version. Saved values for
 existing keys carry forward. Removing or renaming an existing key, or changing its
 type, requires a major work version.
 
