@@ -19,4 +19,4 @@ Zoom and the other saved controls remain available in Adjust.
 
 - **Low** — Bass expands the folds and lifts the wine-colored glow.
 - **Mid** — Mids move the narrow lines and turn their gold toward cyan.
-- **High** — Treble lights the fine filigree and shifts silver flecks toward violet.
+- **High** — Treble picks out a second hairline just beside each fold, with pale silver glints and violet tips.
