@@ -1,6 +1,6 @@
 # Amber Kaleidoscope
 
-## [1.1.0]
+## [2.0.0]
 
 - Adjust Zoom, Spokes, Twist and Palette with the four encoders.
 
