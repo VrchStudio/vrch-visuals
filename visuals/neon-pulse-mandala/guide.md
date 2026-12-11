@@ -1,6 +1,6 @@
 # Neon Pulse Mandala
 
-A bright green center radiates through a spiked violet halo. Bass and hits brighten the pulse.
+A bright green center radiates through a spiked violet halo. A rising bass note opens the glowing center. Let the bass fall before the next pulse.
 
 ## Play
 

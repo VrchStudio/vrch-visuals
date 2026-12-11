@@ -1,6 +1,6 @@
 # Stable Filaments
 
-Mirrored filaments meet at the center. Beat accents switch their arrangement and add a flash.
+Mirrored filaments meet at the center. Every third detected onset switches the fold arrangement and flashes the threads. The counter accepts onsets more than 0.42 seconds apart.
 
 ## Play
 
