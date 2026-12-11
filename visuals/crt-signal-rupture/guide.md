@@ -6,12 +6,12 @@ A bowed CRT raster tears sideways amid fine snow and occasional green flashes.
 
 The four default control positions reproduce the starting arrangement of the original artwork.
 
-Use low Tear rows and a wide sync displacement for tracking damage. Raise Snow grain for a dense, grainy raster.
+Turn Glass curvature clockwise to curve the edges of the tube, then push Sync displacement to break up the picture. Raise Snow grain for a dense, grainy raster.
 
 ## Performance controls
 
-- **E1 · Tear rows** — Split the signal into broad torn rows or thin bands of damage.
-- **E2 · Sync displacement** — Pull groups of raster lines away from their neighbors.
+- **E1 · Glass curvature** — Bow the scan lines and pull the corners inward. Turn back to flare the edges out.
+- **E2 · Sync displacement** — Slip the raster rows sideways. Turn either side of the starting position to reverse the slip.
 - **E3 · Snow grain** — Increase the horizontal frequency of the rolling phosphor snow.
 - **E4 · Raster pitch** — Adjust the spacing of the visible scan lines.
 

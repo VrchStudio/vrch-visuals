@@ -3,6 +3,7 @@
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.
+- Refine the live controls for Contour pitch, Ribbon width, Fold lobes, Glass density.
 
 ## [1.1.0]
 

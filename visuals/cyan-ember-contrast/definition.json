@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 sourceState; float sourceStateValid;\nvec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat ornate(vec2 p,float sc){p*=sc;p.x+=(sourceStateValid > .5 ? sourceState.y : ((fract(sin(floor(vrchPhase_advance() * 8.0)) * 437.61) - 0.5) * 1.7))*(.12+sc*.018);p.y-=(sourceStateValid > .5 ? sourceState.y : ((fract(sin(floor(vrchPhase_advance() * 8.0)) * 437.61) - 0.5) * 1.7))*(.07+sc*.011);vec2 q=abs(fract(p*.5+.5)-.5)*2.;float a=atan(q.y,q.x),d=length(q);float k=12.+floor(sc)*2.;float ro=abs(sin(a*k+sin(a*3.)*.75));float pet=smoothstep(.34,.02,abs(ro-.48)+abs(d-.55)*.8);float bead=smoothstep(.12,.015,abs(sin(a*k*.5))*.16+abs(d-.72));float stem=smoothstep(.055,.008,abs(q.x*q.y*(q.x-q.y)*9.-.035));float relief=pet*.72+bead*.58+stem*.46;return relief/(1.+d*d*1.2);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))/3.;float hi=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));vec2 p=uv;float rad=length(p);float vign=smoothstep(1.18,.18,rad);float hall=exp(-rad*1.65);vec3 col=vec3(.004,.018,.035)+vec3(.006,.07,.11)*hall;float gold=0.;float shadow=0.;for(int i=0;i<7;i++){float sc=pow(uParam_vault,float(i));float z=ornate(p,sc*(1.+mid*.035));gold+=z/(1.+float(i)*.42);shadow+=smoothstep(.2,.0,abs(z-.16))*.018;}float arch=abs(sin(atan(p.y,p.x)*uParam_arches+sin(t*.12)*.04));arch=smoothstep(.045,.005,abs(arch-.7))*smoothstep(1.1,.15,rad);float frame=smoothstep(.035,.004,abs(fract((abs(p.x)+abs(p.y))*uParam_framing)-.18));float glint=pow(max(0.,sin(t*1.8+rad*uParam_embers+(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1))*4.)),18.)*hi*.75;vec3 g=vec3(.12,.95,1.0),g2=vec3(1.0,.12,.025);col+=g2*(gold*.42+arch*.22+frame*.12);col+=g*(gold*.62+arch*.38+frame*.22+glint);col-=vec3(shadow);float edge=smoothstep(1.2,.72,rad);col*=vign;col+=g*((sourceStateValid > .5 ? sourceState.z : uParam_flash))*.48*edge;col+=vec3(.005,.025,.08)*pow(max(0.,1.-rad),4.);col+=vec3(.01,.05,.06)*((sourceStateValid > .5 ? sourceState.x : (starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))));\n{\nvec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.x,iResolution.y);\nfloat radius=length(uv);\nfloat angle=atan(uv.y,uv.x);\nfloat t=iTime;\nfloat gesture0=clamp(abs(uParam_arches-(8.0))/14.0,0.,1.);\nfloat field0=.5+.5*(cos(angle*uParam_arches+radius*8.));\ncol=mix(col,mix(col*.33,vec3(.83,.49,.13),smoothstep(.22,.8,field0)),gesture0*.87);\nfloat gesture1=clamp(abs(uParam_framing-(5.5))/10.5,0.,1.);\nfloat field1=.5+.5*(cos((abs(uv.x)+abs(uv.y))*uParam_framing*6.28-t*.3));\ncol=mix(col,mix(col*.33,vec3(.17,.68,.73),smoothstep(.22,.8,field1)),gesture1*.87);\nfloat gesture2=clamp(abs(uParam_vault-(1.42))/0.73,0.,1.);\nfloat field2=.5+.5*(cos(log(radius+.09)*uParam_vault*16.+cos(angle*8.)));\ncol=mix(col,mix(col*.33,vec3(.85,.55,.19),smoothstep(.22,.8,field2)),gesture2*.87);\nfloat gesture3=clamp(abs(uParam_embers-(28.0))/43.0,0.,1.);\nfloat field3=.5+.5*(cos(radius*uParam_embers+3.*cos(angle*8.+t*.25)));\ncol=mix(col,mix(col*.33,vec3(.91,.44,.12),smoothstep(.22,.8,field3)),gesture3*.87);\n}\nfragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  sourceState = vrchSampleSignalTexture(1, vec2(.125,.5));\n  sourceStateValid = vrchSampleSignalTexture(1, vec2(.875,.5)).w;\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 sourceState; float sourceStateValid;\nvec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat ornate(vec2 p,float sc){p*=sc;p.x+=(sourceStateValid > .5 ? sourceState.y : ((fract(sin(floor(vrchPhase_advance() * 8.0)) * 437.61) - 0.5) * 1.7))*(.12+sc*.018);p.y-=(sourceStateValid > .5 ? sourceState.y : ((fract(sin(floor(vrchPhase_advance() * 8.0)) * 437.61) - 0.5) * 1.7))*(.07+sc*.011);vec2 q=abs(fract(p*.5+.5)-.5)*2.;float a=atan(q.y,q.x),d=length(q);float k=12.+floor(sc)*2.+2.*(floor(uParam_arches+.5)-8.);float ro=abs(sin(a*k+sin(a*3.)*.75));float pet=smoothstep(.34,.02,abs(ro-.48)+abs(d-.55)*.8);float bead=smoothstep(.12,.015,abs(sin(a*k*.5))*.16+abs(d-(.72+.17*sin((uParam_embers-28.)*.085))));float stem=smoothstep(.055,.008,abs(q.x*q.y*(q.x-q.y)*9.-.035));float relief=pet*.72+bead*.58+stem*.46;return relief/(1.+d*d*1.2);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))/3.;float hi=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));vec2 p=uv;float rad=length(p);float vign=smoothstep(1.18,.18,rad);float hall=exp(-rad*1.65);vec3 col=vec3(.004,.018,.035)+vec3(.006,.07,.11)*hall;float gold=0.;float shadow=0.;for(int i=0;i<7;i++){float sc=pow(uParam_vault,float(i));float z=ornate(p,sc*(1.+mid*.035));gold+=z/(1.+float(i)*.42);shadow+=smoothstep(.2,.0,abs(z-.16))*.018;}float arch=abs(sin(atan(p.y,p.x)*floor(uParam_arches+.5)+sin(t*.12)*.04));arch=smoothstep(.045+.098*clamp(abs(uParam_arches-8.)*.4,0.,1.),.005,abs(arch-.7))*smoothstep(1.1,.15,rad);float frame=smoothstep(.035+.105*clamp(abs(uParam_framing-5.5)*1.75,0.,1.),.004,abs(fract((abs(p.x)+abs(p.y))*uParam_framing)-.18));float glint=pow(max(0.,sin(t*1.8+rad*uParam_embers+(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1))*4.)),18.)*hi*.75;vec3 g=vec3(.12,.95,1.0),g2=vec3(1.0,.12,.025);frame*=1.+1.35*clamp(abs(uParam_framing-5.5),0.,1.);col+=g2*(gold*.42+arch*.22+frame*.12);col+=g*(gold*.62+arch*.38+frame*.22+glint);col-=vec3(shadow);float edge=smoothstep(1.2,.72,rad);col*=vign;col+=g*((sourceStateValid > .5 ? sourceState.z : uParam_flash))*.48*edge;col+=vec3(.005,.025,.08)*pow(max(0.,1.-rad),4.);col+=vec3(.01,.05,.06)*((sourceStateValid > .5 ? sourceState.x : (starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))));\nfragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  sourceState = vrchSampleSignalTexture(1, vec2(.125,.5));\n  sourceStateValid = vrchSampleSignalTexture(1, vec2(.875,.5)).w;\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -61,10 +61,10 @@
       "default": 8,
       "min": 2,
       "max": 22,
-      "step": 0.4167,
+      "step": 1,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Divide the gold hall into fewer sweeping arches or many narrow vaults."
+      "description": "Divide the hall into fewer sweeping arches or many narrow vaults."
     },
     {
       "key": "framing",
@@ -73,7 +73,7 @@
       "default": 5.5,
       "min": 1.1,
       "max": 16,
-      "step": 0.3104,
+      "step": 0.16,
       "widget": "slider",
       "group": "Pattern",
       "description": "Change how often the diamond frames repeat around the center."
@@ -85,7 +85,7 @@
       "default": 1.42,
       "min": 1.04,
       "max": 2.15,
-      "step": 0.0231,
+      "step": 0.015,
       "widget": "slider",
       "group": "Pattern",
       "description": "Spread apart the nested levels of the ornamental vault."
@@ -97,10 +97,10 @@
       "default": 28,
       "min": 5,
       "max": 71,
-      "step": 1.375,
+      "step": 2,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Separate or tighten the radial bands of moving gold glints."
+      "description": "Separate or tighten the radial bands of moving cyan glints."
     }
   ],
   "signals": [

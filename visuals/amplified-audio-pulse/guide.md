@@ -11,7 +11,7 @@ Align the two motif layers, spread out the jade loops, and thicken the embroider
 - **E1 · Layer offset** — Slide the secondary gold motif horizontally across the red layer.
 - **E2 · Jade spacing** — Change the spacing of the intertwined cloud-loop outlines.
 - **E3 · Line width** — Broaden the luminous outlines of the two motif layers.
-- **E4 · Cloth relief** — Bend the woven grid into rolling folds.
+- **E4 · Cloth relief** — Turn left or right from the flat setting to roll the woven grid in opposite directions.
 
 ## Sound
 

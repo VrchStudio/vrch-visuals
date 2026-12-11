@@ -11,7 +11,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Try a small spok
 - **E1 · Spokes** — Change the number of ray repeats around the wheel.
 - **E2 · Orbit radius** — Move the bright orbit outward while the surrounding outlines contract around it.
 - **E3 · Ray bend** — Bend straight spokes into winding rays as they leave the hub.
-- **E4 · Ray ripples** — Add radial ripples along each ray and shift the spectrum along their bends.
+- **E4 · Ray ripples** — Compress or spread the repeated bends along the original luminous rays.
 
 Zoom and the other saved controls remain available in Adjust.
 

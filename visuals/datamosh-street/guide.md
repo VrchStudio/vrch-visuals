@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass lengthens horizontal tears when treble or a beat opens the burst gate.
-- **Mid** — With the original settings, midrange alone leaves the street unchanged. Move Block drag away from its starting position to let this band pull block drag toward its starting shape as this frequency range gets louder.
+- **Mid** — With the original settings, midrange alone leaves the street unchanged. Turn Block drag to offset the strips. Louder mids pull them back toward alignment.
 - **High** — Treble opens the block-tear gate and adds a faint violet wash.

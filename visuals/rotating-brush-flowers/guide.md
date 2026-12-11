@@ -10,7 +10,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Try a small Prin
 
 - **E1 · Brush width** — Change the petal outline from a broad brushstroke to a fine hairline.
 - **E2 · Print offset** — Misregister the four printed flower layers for overlapping silhouettes.
-- **E3 · Cream ink** — Choose how many flowers print in red instead of cream.
+- **E3 · Cream ink** — Turn clockwise to print more flowers in red. Turn back to leave cream impressions.
 - **E4 · Petal curl** — Increase the curl in the petals or flatten them into arcs.
 
 Zoom remains available in Adjust.

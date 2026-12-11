@@ -3,6 +3,7 @@
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.
+- Refine the live controls for Corolla count, Corolla radius, Outer halo, Ring spacing.
 
 ## [1.1.0]
 

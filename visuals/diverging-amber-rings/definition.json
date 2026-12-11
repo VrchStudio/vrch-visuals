@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterRaw0, starterRaw1, starterLevel;\nfloat starterInputLevel, starterInputBeat;\nvec4 starterState0, starterState3;\nfloat starterLow;\nfloat starterAmp;\nfloat starterBeat;\nfloat starterPlayWander;\nfloat starterPlayGauge;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float hash12(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}vec2 rot(vec2 p,float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c)*p;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float breath=.72+.28*sin((iTime)*1.15+starterLow*2.4);float low=1.0+starterLow*.22+starterBeat*.10;vec3 col=vec3(.004,.001,0.0);vec2 p=uv;p.x+=.23*(starterPlayWander-.12)*sin(p.y*9.+(iTime)*.5);float haze=exp(-2.4*length(p));col+=vec3(.10,.025,.004)*haze*(.45+.25*sin((iTime)*.24));for(int pass=0;pass<3;pass++){float sc=pass==0?7.0:pass==1?11.5:17.0;vec2 z=p*sc*uParam_trays+vec2(float(pass)*3.7,-float(pass)*2.1);vec2 id=floor(z);vec2 f=fract(z)-.5;for(int k=0;k<4;k++){vec2 o=vec2(hash21(id+float(k)*13.7),hash21(id+vec2(8.2,3.1)+float(k)*7.1))-.5;float ph=hash21(id+vec2(float(k)*5.3,9.7));o+=vec2(sin((iTime)*(.38+ph*.34)+ph*6.28),cos((iTime)*(.31+ph*.27)+ph*4.1))*(starterPlayWander+.04*sin(ph*8.));o+=vec2((starterPlayWander-.12)*1.8*sin(ph*6.28+(iTime)*.4),(starterPlayWander-.12)*.8*cos(ph*8.));vec2 d=f-o;float rr=uParam_diameter+.13*hash21(id+float(k)*4.2);float signv=hash21(id+vec2(float(k)*6.7,2.4))>.5?1.0:-1.0;rr*=1.0+signv*starterAmp*(.42+.18*starterLow)+signv*starterBeat*.16;rr=max(.025,rr);float edge=abs(length(d)-rr);edge/=max(.35,1.+6.5*(starterPlayGauge-.026));float ring=smoothstep(starterPlayGauge,.003,edge);ring+=abs(starterPlayWander-.12)*2.0*exp(-edge*13.);float inner=smoothstep(rr*.92,rr*.1,length(d));float shine=pow(max(0.,dot(normalize(d+vec2(.001)),normalize(vec2(-.62,.78)))),7.);float flick=.72+.28*sin((iTime)*(.35+hash21(id)*.8)+hash21(id+4.));float glow=exp(-length(d)*7.)*.025;ring*=1.+3.*abs(starterPlayWander-.12)+3.*abs(uParam_trays-1.);vec3 amber=vec3(1.0,.22,.018)*(ring*(.35+.65*shine)+inner*.045+glow)*flick;col+=amber*(pass==0?1.0:pass==1?.58:.32);}}float grain=hash12(fragCoord+(iTime))-.5;col+=vec3(1.0,.16,.01)*grain*.012;col*=breath*low;float vig=1.0-smoothstep(.45,1.0,length(uv));col*=.5+.5*vig;col+=vec3(1.0,.3,.025)*starterBeat*.12;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterRaw0 = vrchSampleSignalTexture(0,vec2(1.0/6.0,.5));\n  starterRaw1 = vrchSampleSignalTexture(0,vec2(.5,.5));\n  starterLevel = vrchSampleSignalTexture(0,vec2(5.0/6.0,.5));\n  if (starterLevel.w < 0.5) {\n    starterRaw0 = vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(3),vrchReadSignal(3));\n    starterRaw1 = vec4(vrchReadSignal(3),vrchReadSignal(4),vrchReadSignal(4),vrchReadSignal(4));\n  }\n  starterInputLevel = starterLevel.w > .5 ? starterLevel.x : vrchReadSignal(2);\n  starterInputBeat = starterLevel.w > .5 ? starterLevel.y : vrchReadSignal(1);\n  starterState0 = vrchSampleSignalTexture(1, vec2(0.125, .5));\n  starterState3 = vrchSampleSignalTexture(1, vec2(0.875, .5));\n  starterLow = starterState3.w > .5 ? starterState0.x : ((starterLevel.w > 0.5 ? max(starterRaw0.x,starterRaw0.y) : vrchReadSignal(0)));\n  starterAmp = starterInputLevel;\n  starterBeat = starterInputBeat;\n  starterPlayWander = mix(uParam_wander, 0.12, 0.78 * max(starterRaw0.z,max(starterRaw0.w,starterRaw1.x)));\n  starterPlayGauge = mix(uParam_gauge, 0.026, 0.78 * max(starterRaw1.y,max(starterRaw1.z,starterRaw1.w)));\n  vec2 center = .5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
+    "source": "vec4 starterRaw0, starterRaw1, starterLevel;\nfloat starterInputLevel, starterInputBeat;\nvec4 starterState0, starterState3;\nfloat starterLow;\nfloat starterAmp;\nfloat starterBeat;\nfloat starterPlayWander;\nfloat starterPlayGauge;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float hash12(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}vec2 rot(vec2 p,float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c)*p;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float breath=.72+.28*sin((iTime)*1.15+starterLow*2.4);float low=1.0+starterLow*.22+starterBeat*.10;vec3 col=vec3(.004,.001,0.0);vec2 p=uv;p.x+=.23*(starterPlayWander-.12)*sin(p.y*9.+(iTime)*.5);float haze=exp(-2.4*length(p));col+=vec3(.10,.025,.004)*haze*(.45+.25*sin((iTime)*.24));for(int pass=0;pass<3;pass++){float sc=pass==0?7.0:pass==1?11.5:17.0;vec2 z=p*sc*uParam_trays+vec2(float(pass)*3.7,-float(pass)*2.1);vec2 id=floor(z);vec2 f=fract(z)-.5;for(int k=0;k<4;k++){vec2 o=vec2(hash21(id+float(k)*13.7),hash21(id+vec2(8.2,3.1)+float(k)*7.1))-.5;float ph=hash21(id+vec2(float(k)*5.3,9.7));o+=vec2(sin((iTime)*(.38+ph*.34)+ph*6.28),cos((iTime)*(.31+ph*.27)+ph*4.1))*(starterPlayWander+.04*sin(ph*8.));o+=vec2((starterPlayWander-.12)*1.8*sin(ph*6.28+(iTime)*.4),(starterPlayWander-.12)*.8*cos(ph*8.));vec2 d=f-o;float rr=.18+(uParam_diameter-.18)*1.48+.13*hash21(id+float(k)*4.2);float signv=hash21(id+vec2(float(k)*6.7,2.4))>.5?1.0:-1.0;rr*=1.0+signv*starterAmp*(.42+.18*starterLow)+signv*starterBeat*.16;rr=max(.025,rr);float edge=abs(length(d)-rr);edge/=clamp(exp2(49.*(starterPlayGauge-.026)),.32,2.2);float ring=smoothstep(starterPlayGauge,.003,edge);float inner=smoothstep(rr*.92,rr*.1,length(d));float shine=pow(max(0.,dot(normalize(d+vec2(.001)),normalize(vec2(-.62,.78)))),7.);float flick=.72+.28*sin((iTime)*(.35+hash21(id)*.8)+hash21(id+4.));float glow=exp(-length(d)*7.)*.025;vec3 amber=vec3(1.0,.22,.018)*(ring*(.35+.65*shine)+inner*.045+glow)*flick;col+=amber*(pass==0?1.0:pass==1?.58:.32);}}float grain=hash12(fragCoord+(iTime))-.5;col+=vec3(1.0,.16,.01)*grain*.012;col*=breath*low;float vig=1.0-smoothstep(.45,1.0,length(uv));col*=.5+.5*vig;col+=vec3(1.0,.3,.025)*starterBeat*.12;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterRaw0 = vrchSampleSignalTexture(0,vec2(1.0/6.0,.5));\n  starterRaw1 = vrchSampleSignalTexture(0,vec2(.5,.5));\n  starterLevel = vrchSampleSignalTexture(0,vec2(5.0/6.0,.5));\n  if (starterLevel.w < 0.5) {\n    starterRaw0 = vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(3),vrchReadSignal(3));\n    starterRaw1 = vec4(vrchReadSignal(3),vrchReadSignal(4),vrchReadSignal(4),vrchReadSignal(4));\n  }\n  starterInputLevel = starterLevel.w > .5 ? starterLevel.x : vrchReadSignal(2);\n  starterInputBeat = starterLevel.w > .5 ? starterLevel.y : vrchReadSignal(1);\n  starterState0 = vrchSampleSignalTexture(1, vec2(0.125, .5));\n  starterState3 = vrchSampleSignalTexture(1, vec2(0.875, .5));\n  starterLow = starterState3.w > .5 ? starterState0.x : ((starterLevel.w > 0.5 ? max(starterRaw0.x,starterRaw0.y) : vrchReadSignal(0)));\n  starterAmp = starterInputLevel;\n  starterBeat = starterInputBeat;\n  starterPlayWander = mix(uParam_wander, 0.12, 0.78 * max(starterRaw0.z,max(starterRaw0.w,starterRaw1.x)));\n  starterPlayGauge = mix(uParam_gauge, 0.026, 0.78 * max(starterRaw1.y,max(starterRaw1.z,starterRaw1.w)));\n  vec2 center = .5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -37,7 +37,7 @@
       "default": 1.0,
       "min": 0.4,
       "max": 2.1,
-      "step": 0.05,
+      "step": 0.075,
       "widget": "slider",
       "group": "Performance",
       "description": "Increase the density of the three trays of amber rings."
@@ -49,7 +49,7 @@
       "default": 0.18,
       "min": 0.06,
       "max": 0.42,
-      "step": 0.01,
+      "step": 0.027,
       "widget": "slider",
       "group": "Performance",
       "description": "Open each small amber ring into a broad overlapping circle."
@@ -61,7 +61,7 @@
       "default": 0.026,
       "min": 0.006,
       "max": 0.11,
-      "step": 0.004,
+      "step": 0.006,
       "widget": "slider",
       "group": "Performance",
       "description": "Thicken every amber outline or reduce it to a hairline."
@@ -73,7 +73,7 @@
       "default": 0.12,
       "min": 0.005,
       "max": 0.58,
-      "step": 0.02,
+      "step": 0.029,
       "widget": "slider",
       "group": "Performance",
       "description": "Separate rings from their cell centers and increase their wandering reach."

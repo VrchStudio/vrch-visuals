@@ -11,7 +11,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Widen Laser stro
 - **E1 · Contour count** — Increase the number of laser contours between peaks.
 - **E2 · Terrain relief** — Fold the laser lines around more sharply displaced relief.
 - **E3 · Laser stroke** — Turn the fine traces into broad bands of light.
-- **E4 · Scan position** — Move the broad, soft scan beam vertically through the contour lines.
+- **E4 · Scan position** — Shift the bright scan vertically. Only the contour lines light up as the scan passes.
 
 Zoom remains available in Adjust.
 

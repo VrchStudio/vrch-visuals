@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Restore the original pictures and sound responses at the four default control positions.
+- Refine live control ranges, remove distracting overlays and keep speed changes continuous.
 
 ## [1.4.0]
 

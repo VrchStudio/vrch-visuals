@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterRaw0, starterRaw1, starterLevel;\nfloat starterInputLevel, starterInputBeat;\nvec4 starterState0, starterState3;\nfloat starterKick;\nfloat starterHigh;\nfloat starterWave;\nfloat starterPlayCrown;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),z=fract(p);z=z*z*(3.-2.*z);return mix(mix(hash(i),hash(i+vec2(1.,0.)),z.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),z.x),z.y);}\nfloat fb(vec2 p){float x=0.;x+=n(p)*.55;p*=2.03;x+=n(p)*.27;p*=2.1;x+=n(p)*.13;return x;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float rad=length(uv),ang=atan(uv.y,uv.x);float field=fb(uv*3.0+vec2(t*.08,-t*.045));float breathe=1.+.18*sin(t*2.2)+.24*starterKick;float core=uParam_heart*breathe;float d=rad-core;float shell=exp(-abs(d)*34./max(.25,1.+(uParam_wavewidth-.012)*45.))*(.7+.5*field);float halo=exp(-rad*5.5)*.16;float rip=0.;for(int i=0;i<4;i++){float age=t-starterWave-float(i)*.16;float rr=max(age,0.)*uParam_shock;float width=uParam_wavewidth+.018*max(0.,1.-age*.28);rip+=exp(-abs(rad-rr)/width)*max(0.,1.-age*.22)*step(0.,age);}rip+=min(1.,abs(uParam_shock-.42)*2.8)*exp(-abs(sin((rad-core)*12./uParam_shock-t*.7))*6.)*exp(-abs(rad-core-.08)*4.);float fil=sin(ang*9.+field*5.-t*1.5);float edge=exp(-abs(rad-(core+starterPlayCrown+field*.025))*42.)*(.65+.35*fil);float grain=pow(max(0.,n(uv*70.+t*3.)-.53),5.)*starterHigh*5.;vec3 col=vec3(.002,.004,.009);col+=vec3(1.,.045,.006)*exp(-rad*rad/(core*core*.55))*(1.5+starterKick*.9);col+=vec3(1.,.12,.015)*shell*1.25;col+=vec3(.01,.18,1.)*(halo+edge*1.7);col+=vec3(.02,.32,1.)*rip*1.8;col+=vec3(.3,.7,1.)*grain;col+=vec3(.03,.1,.3)*field*.035;float stars=pow(max(0.,fb(uv*18.+vec2(t*.18))-.72),7.)*(.3+starterHigh*3.);col+=vec3(.05,.3,1.)*stars;float vig=1.-smoothstep(.55,1.15,rad);fragColor=vec4(col*vig,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterRaw0 = vrchSampleSignalTexture(0,vec2(1.0/6.0,.5));\n  starterRaw1 = vrchSampleSignalTexture(0,vec2(.5,.5));\n  starterLevel = vrchSampleSignalTexture(0,vec2(5.0/6.0,.5));\n  if (starterLevel.w < 0.5) {\n    starterRaw0 = vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(3),vrchReadSignal(3));\n    starterRaw1 = vec4(vrchReadSignal(3),vrchReadSignal(2),vrchReadSignal(2),vrchReadSignal(2));\n  }\n  starterInputLevel = starterLevel.w > .5 ? starterLevel.x : vrchReadSignal(4);\n  starterInputBeat = starterLevel.w > .5 ? starterLevel.y : vrchReadSignal(1);\n  starterState0 = vrchSampleSignalTexture(1, vec2(0.125, .5));\n  starterState3 = vrchSampleSignalTexture(1, vec2(0.875, .5));\n  starterKick = starterState3.w > .5 ? starterState0.x : (uParam_kick);\n  starterHigh = max(starterRaw1.y,max(starterRaw1.z,starterRaw1.w));\n  starterWave = starterState3.w > .5 ? starterState0.y : ((iTime - (1.0 - clamp(uParam_wave,0.0,1.0)) * 2.0));\n  starterPlayCrown = mix(uParam_crown, 0.07, 0.78 * max(starterRaw0.z,max(starterRaw0.w,starterRaw1.x)));\n  vec2 center = .5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
+    "source": "vec4 starterRaw0, starterRaw1, starterLevel;\nfloat starterInputLevel, starterInputBeat;\nvec4 starterState0, starterState3;\nfloat starterKick;\nfloat starterHigh;\nfloat starterWave;\nfloat starterPlayCrown;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),z=fract(p);z=z*z*(3.-2.*z);return mix(mix(hash(i),hash(i+vec2(1.,0.)),z.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),z.x),z.y);}\nfloat fb(vec2 p){float x=0.;x+=n(p)*.55;p*=2.03;x+=n(p)*.27;p*=2.1;x+=n(p)*.13;return x;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float rad=length(uv),ang=atan(uv.y,uv.x);float field=fb(uv*3.0+vec2(t*.08,-t*.045));float breathe=1.+.18*sin(t*2.2)+.24*starterKick;float core=uParam_heart*breathe;float d=rad-core-.115*tanh((uParam_shock-.42)*4.1);float shell=exp(-abs(d)*34./clamp(exp2((uParam_wavewidth-.012)*135.),.28,3.8))*(.7+.5*field);float halo=exp(-rad*5.5)*.16;float rip=0.;for(int i=0;i<4;i++){float age=t-starterWave-float(i)*(.16+.21*(uParam_shock-.42));float rr=max(age,0.)*uParam_shock;float width=uParam_wavewidth+.018*max(0.,1.-age*.28);rip+=exp(-abs(rad-rr)/width)*max(0.,1.-age*.22)*step(0.,age);}float fil=sin(ang*9.+field*5.-t*1.5);float edge=exp(-abs(rad-(core+starterPlayCrown+field*.025))*42.)*(.65+.35*fil);float grain=pow(max(0.,n(uv*70.+t*3.)-.53),5.)*starterHigh*5.;vec3 col=vec3(.002,.004,.009);col+=vec3(1.,.045,.006)*exp(-rad*rad/(core*core*.55))*(1.5+starterKick*.9);col+=vec3(1.,.12,.015)*shell*1.25;col+=vec3(.01,.18,1.)*(halo+edge*1.7);col+=vec3(.02,.32,1.)*rip*1.8;col+=vec3(.3,.7,1.)*grain;col+=vec3(.03,.1,.3)*field*.035;float stars=pow(max(0.,fb(uv*18.+vec2(t*.18))-.72),7.)*(.3+starterHigh*3.);col+=vec3(.05,.3,1.)*stars;float vig=1.-smoothstep(.55,1.15,rad);fragColor=vec4(col*vig,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterRaw0 = vrchSampleSignalTexture(0,vec2(1.0/6.0,.5));\n  starterRaw1 = vrchSampleSignalTexture(0,vec2(.5,.5));\n  starterLevel = vrchSampleSignalTexture(0,vec2(5.0/6.0,.5));\n  if (starterLevel.w < 0.5) {\n    starterRaw0 = vec4(vrchReadSignal(0),vrchReadSignal(0),vrchReadSignal(3),vrchReadSignal(3));\n    starterRaw1 = vec4(vrchReadSignal(3),vrchReadSignal(2),vrchReadSignal(2),vrchReadSignal(2));\n  }\n  starterInputLevel = starterLevel.w > .5 ? starterLevel.x : vrchReadSignal(4);\n  starterInputBeat = starterLevel.w > .5 ? starterLevel.y : vrchReadSignal(1);\n  starterState0 = vrchSampleSignalTexture(1, vec2(0.125, .5));\n  starterState3 = vrchSampleSignalTexture(1, vec2(0.875, .5));\n  starterKick = starterState3.w > .5 ? starterState0.x : (uParam_kick);\n  starterHigh = max(starterRaw1.y,max(starterRaw1.z,starterRaw1.w));\n  starterWave = starterState3.w > .5 ? starterState0.y : ((iTime - (1.0 - clamp(uParam_wave,0.0,1.0)) * 2.0));\n  starterPlayCrown = mix(uParam_crown, 0.07, 0.78 * max(starterRaw0.z,max(starterRaw0.w,starterRaw1.x)));\n  vec2 center = .5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb,0.,1.));\n}\n"
   },
   "parameters": [
     {
@@ -73,10 +73,10 @@
       "default": 0.42,
       "min": 0.15,
       "max": 1.15,
-      "step": 0.035,
+      "step": 0.052,
       "widget": "slider",
       "group": "Performance",
-      "description": "Separate the outward-traveling shock fronts."
+      "description": "Move the red shell away from the core and spread the outgoing shock fronts on each hit."
     },
     {
       "key": "crown",
@@ -85,7 +85,7 @@
       "default": 0.07,
       "min": 0.01,
       "max": 0.35,
-      "step": 0.015,
+      "step": 0.025,
       "widget": "slider",
       "group": "Performance",
       "description": "Detach the blue corona from the core or draw both shells together."
@@ -97,7 +97,7 @@
       "default": 0.012,
       "min": 0.002,
       "max": 0.105,
-      "step": 0.004,
+      "step": 0.003,
       "widget": "slider",
       "group": "Performance",
       "description": "Broaden the watery blue shockwave outlines into bands."

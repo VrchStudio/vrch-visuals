@@ -1,8 +1,9 @@
 # CRT Signal Rupture
 
-## [1.1.1]
+## [1.2.0]
 
 - Restore the original default picture and sound response while keeping four live controls.
+- Refine the live controls for Glass curvature, Sync displacement, Snow grain, Raster pitch.
 
 ## [1.1.0]
 

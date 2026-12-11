@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash21(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=hash21(i),b=hash21(i+vec2(1,0)),c=hash21(i+vec2(0,1)),d=hash21(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){s+=a*n2(p);p=m*p+1.7;a*=.5;}return s;}vec3 pal(float t){vec3 a=vec3(.04,.03,.07),b=vec3(.95,.35,1.),c=vec3(.25,.6,.95),d=vec3(.95,.85,.3);return mix(mix(a,b,smoothstep(0.,.45,t)),mix(c,d,smoothstep(.45,1.,t)),smoothstep(.2,.8,t));}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float amp=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))*.333;float hi=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));float low=((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(2))+(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(2)))*.5;vec3 col=vec3(.01,.01,.02);vec2 p=uv;float w=fbm(p*1.3+t*.05);for(int i=0;i<7;i++){float fi=float(i);float r=length(p);float a=atan(p.y,p.x);float sw=sin(a*uParam_folds+t*(1.6+hi*1.8)+fi*.6)+cos(r*5.2-t*(1.15+low*1.2)+fi);p+=.07*vec2(sw,cos(sw+fi+t));p=mat2(cos(.25),-sin(.25),sin(.25),cos(.25))*p;float l=abs(sin(r*uParam_contours-t*2.+w*2.+fi*.4));float g=exp(-abs(l-.15)*uParam_relief);float k=.1*fi+.08*mid+.03*t+.15*amp;col+=pal(k)*g*(.3+.95*amp);col+=vec3(1.)*pow(g,5.)*(.3+.85*hi);col+=vec3(.6,.2,1.)*pow(max(0.,.8-r),5.)*.05*(amp+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));}float scan=sin((uv.y+t*.9)*420.)*.05;float glitch=step(.9,n2(vec2(floor((uv.y+t*.45)*72.),t*3.)));uv.x+=glitch*.13*sin(t*20.+uv.y*50.)*(.5+amp);uv+=scan*vec2(1.,.2);float glass=exp(-abs(fbm(uv*2.5+t*.18)-.5)*4.);col+=vec3(.9,.2,1.)*glass*uParam_mist*(.5+amp);float shock=exp(-abs(length(uv)-.28-((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.03)*28.)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)));col+=vec3(1.,.7,.9)*shock*.8;float flare=pow(max(0.,1.-length(uv*(1.15-.12*amp))),3.)*(.15+.35*amp);col+=vec3(.45,.15,.95)*flare;float vign=1.-dot(uv,uv)*.28;col*=vign*(1.05+amp*.35);col+=vec3(.45,.15,.75)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.1;col=mix(col,col*col*1.2,.25);\n{\nvec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.x,iResolution.y);\nfloat radius=length(uv);\nfloat angle=atan(uv.y,uv.x);\nfloat t=iTime;\nfloat gesture0=clamp(abs(uParam_contours-(8.0))/15.0,0.,1.);\nfloat field0=.5+.5*(cos(radius*uParam_contours*2.+sin(angle*3.)-t*.4));\ncol=mix(col,mix(col*.33,vec3(.84,.31,.8),smoothstep(.22,.8,field0)),gesture0*.87);\nfloat gesture1=clamp(abs(uParam_relief-(18.0))/37.0,0.,1.);\nfloat field1=.5+.5*(cos(radius*11.+2.*sin(angle*3.+t*.18)));\ncol=mix(col,mix(col*.33,vec3(.71,.49,.91),smoothstep(.22,.8,field1)),gesture1*.87);\nfloat gesture2=clamp(abs(uParam_folds-(3.2))/5.8,0.,1.);\nfloat field2=.5+.5*(cos(angle*uParam_folds+radius*9.+sin(t*.3)));\ncol=mix(col,mix(col*.33,vec3(.63,.36,.91),smoothstep(.22,.8,field2)),gesture2*.87);\nfloat gesture3=clamp(abs(uParam_mist-(0.18))/0.97,0.,1.);\nfloat field3=.5+.5*(cos(radius*15.+2.*sin(angle*4.+uParam_mist*1.5)));\ncol=mix(col,mix(col*.33,vec3(.83,.26,.59),smoothstep(.22,.8,field3)),gesture3*.87);\n}\nfragColor=vec4(max(col,0.),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash21(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=hash21(i),b=hash21(i+vec2(1,0)),c=hash21(i+vec2(0,1)),d=hash21(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){s+=a*n2(p);p=m*p+1.7;a*=.5;}return s;}vec3 pal(float t){vec3 a=vec3(.04,.03,.07),b=vec3(.95,.35,1.),c=vec3(.25,.6,.95),d=vec3(.95,.85,.3);return mix(mix(a,b,smoothstep(0.,.45,t)),mix(c,d,smoothstep(.45,1.,t)),smoothstep(.2,.8,t));}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float amp=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));float mid=((starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(0))+(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(0)))*.333;float hi=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));float low=((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(2))+(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(2)))*.5;vec3 col=vec3(.01,.01,.02);vec2 p=uv;float w=fbm(p*1.3+t*.05);for(int i=0;i<7;i++){float fi=float(i);float r=length(p);float a=atan(p.y,p.x);float sw=sin(a*uParam_folds+t*(1.6+hi*1.8)+fi*.6)+cos(r*5.2-t*(1.15+low*1.2)+fi);p+=.07*vec2(sw,cos(sw+fi+t));p=mat2(cos(.25),-sin(.25),sin(.25),cos(.25))*p;float l=abs(sin(r*uParam_contours-t*2.+w*2.+fi*.4));float g=exp(-abs(l-.15)*(18.*exp2((18.-uParam_relief)*(uParam_relief>18.?.031:.064))));float k=.1*fi+.08*mid+.03*t+.15*amp;col+=pal(k)*g*(.3+.95*amp);col+=vec3(1.)*pow(g,5.)*(.3+.85*hi);col+=vec3(.6,.2,1.)*pow(max(0.,.8-r),5.)*.05*(amp+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4))));}float scan=sin((uv.y+t*.9)*420.)*.05;float glitch=step(.9,n2(vec2(floor((uv.y+t*.45)*72.),t*3.)));uv.x+=glitch*.13*sin(t*20.+uv.y*50.)*(.5+amp);uv+=scan*vec2(1.,.2);float glass=exp(-abs(fbm(uv*2.5+t*.18)-.5)*4.);col+=vec3(.9,.2,1.)*glass*(.18+.68*(uParam_mist-.18))*(.5+amp);float shock=exp(-abs(length(uv)-.28-((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.03)*28.)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)));col+=vec3(1.,.7,.9)*shock*.8;float flare=pow(max(0.,1.-length(uv*(1.15-.12*amp))),3.)*(.15+.35*amp);col+=vec3(.45,.15,.95)*flare;float vign=1.-dot(uv,uv)*.28;col*=vign*(1.05+amp*.35);col+=vec3(.45,.15,.75)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.1;col=mix(col,col*col*1.2,.25);\nfragColor=vec4(max(col,0.),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -37,7 +37,7 @@
       "default": 8,
       "min": 2,
       "max": 23,
-      "step": 0.4375,
+      "step": 0.12,
       "widget": "slider",
       "group": "Pattern",
       "description": "Pack more moving light contours into each folded layer."
@@ -49,7 +49,7 @@
       "default": 18,
       "min": 3,
       "max": 55,
-      "step": 1.0833,
+      "step": 2.6,
       "widget": "slider",
       "group": "Pattern",
       "description": "Turn the bright contour lines into thick ribbons or sharp edges."
@@ -61,7 +61,7 @@
       "default": 3.2,
       "min": 1,
       "max": 9,
-      "step": 0.1667,
+      "step": 0.05,
       "widget": "slider",
       "group": "Pattern",
       "description": "Change the number of lobes folded around the central field."
@@ -73,7 +73,7 @@
       "default": 0.18,
       "min": 0,
       "max": 1.15,
-      "step": 0.024,
+      "step": 0.04,
       "widget": "slider",
       "group": "Pattern",
       "description": "Raise the magenta glass behind the ribbons or let the field fall dark."

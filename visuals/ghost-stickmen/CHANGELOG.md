@@ -3,6 +3,7 @@
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
+- Refine the live controls for Figure height, Procession span, Arm reach, Spirit mist.
 
 ## [1.1.0]
 

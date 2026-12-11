@@ -3,6 +3,7 @@
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
+- Refine the live controls for Brush width, Print offset, Cream ink, Petal curl.
 
 ## [1.1.0]
 

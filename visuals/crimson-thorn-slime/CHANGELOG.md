@@ -3,6 +3,7 @@
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.
+- Refine the live controls for Barb reach, Sap cells, Membrane drag, Stalk spacing.
 
 ## [1.1.0]
 

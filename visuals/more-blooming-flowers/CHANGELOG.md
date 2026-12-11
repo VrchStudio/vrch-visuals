@@ -3,6 +3,7 @@
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
+- Refine the live controls for Corolla spread, Ribbon direction, Sun position, Petal breadth.
 
 ## [1.1.0]
 

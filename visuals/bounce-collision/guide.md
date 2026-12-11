@@ -11,7 +11,7 @@ Separate the bodies with Halo falloff, change their pacing and raise Diagonal pi
 - **E1 · Body radius** — Grow the solid centers of the moving bodies.
 - **E2 · Halo falloff** — Concentrate the light near each body or let it spill outward.
 - **E3 · Diagonal pitch** — Change the fine striped floor and the diagonal streaks through the bodies.
-- **E4 · Travel rate** — Change the speed of the crossing paths and the color cycle.
+- **E4 · Travel rate** — Change travel speed and the color cycle smoothly. Turn while the bodies cross to change their pace without resetting their positions.
 
 ## Sound
 

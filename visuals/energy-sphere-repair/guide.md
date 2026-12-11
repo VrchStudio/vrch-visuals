@@ -9,7 +9,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Set Crown offset
 ## Performance controls
 
 - **E1 · Core radius** — Expand the red nucleus inside the blue wave system.
-- **E2 · Shock spacing** — Separate the outward-traveling shock fronts.
+- **E2 · Shock spacing** — Move the red shell away from the core and spread the outgoing shock fronts on each hit.
 - **E3 · Crown offset** — Detach the blue corona from the core or draw both shells together.
 - **E4 · Wave width** — Broaden the watery blue shockwave outlines into bands.
 

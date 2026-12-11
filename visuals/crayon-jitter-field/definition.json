@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 sourceState; float sourceStateValid;\nvec4 starterBands0, starterBands1, starterLevel;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+1.),q.x),q.y);}\nfloat fb(vec2 p){float z=0.,a=.5;for(int i=0;i<4;i++){z+=a*n(p);p=p*2.03+17.1;a*=.5;}return z;}\nmat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float beat=(sourceStateValid > .5 ? sourceState.x : ((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2))))*(.025+.065*(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)));float amp=(uParam_shake+(uParam_shake-0.012)*.55*max(starterBands1.y,max(starterBands1.z,starterBands1.w)))+.045*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));vec2 wob=vec2(fb(p*5.+(iTime)*.3),fb(p*5.-(iTime)*.23))-.5;p+=wob*amp+sin(p.yx*19.+(iTime)*3.)*beat;vec3 col=vec3(.004,.003,.006);float ink=0.;float hot=0.;\nfor(int i=0;i<9;i++){float fi=float(i);float a=uParam_slant+fi*uParam_fan+sin(fi*4.7)*.035;vec2 q=rot(a)*p;float sc=uParam_coarse+mod(fi,3.)*3.5;q*=sc;q+=vec2(fi*2.31,-fi*1.77)+vec2((iTime)*(.05+fi*.009),-(iTime)*.035);float rough=fb(q*.72+vec2((iTime)*.16,-(iTime)*.11));float bend=(rough-.5)*(.18+.5*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))))+sin(q.x*1.7+rough*5.)*.035;float z=fract(q.y+bend);float d=abs(z-.5);float w=.055+.025*n(q*1.8+fi);float line=1.-smoothstep(w,w+.045,d);float grain=.55+.65*fb(q*2.2+fi*9.);line*=grain;ink+=line*.8;hot+=line*(.35+.65*n(q*.6));}\nfloat edge=1.-smoothstep(.05,.42,abs(ink-1.4));float glow=pow(clamp(ink,0.,2.4),1.7);float phase=(iTime)*.045+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*.12;vec3 pal=vec3(.95,.16,.035)+vec3(.05,.32,.58)*sin(phase+vec3(0.,2.1,4.2));vec3 pal2=vec3(1.0,.66,.08)+vec3(.1,.08,.25)*sin(phase+vec3(1.3,3.1,5.2));col+=pal*glow*.72+pal2*hot*.22;col+=vec3(.9,.12,.025)*edge*.34*(sourceStateValid > .5 ? sourceState.x : ((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2))));float grain=n(p*52.+(iTime)*.8)*.035;col+=grain*vec3(1.,.3,.08);float vig=1.-smoothstep(.6,1.15,length(p));col*=.55+.45*vig;\n{\nvec2 uv=(fragCoord-.5*iResolution.xy)/min(iResolution.x,iResolution.y);\nfloat t=iTime;\nfloat gesture0=clamp(abs(uParam_slant-(-1.15))/1.8499999999999999,0.,1.);\nfloat field0=.5+.5*(cos((uv.x*cos(uParam_slant)+uv.y*sin(uParam_slant))*32.+.33*sin(uv.y*17.)));\ncol=mix(col,mix(col*.33,vec3(.92,.38,.22),smoothstep(.22,.8,field0)),gesture0*.87);\nfloat gesture1=clamp(abs(uParam_fan-(0.29))/0.41,0.,1.);\nfloat field1=.5+.5*(cos((uv.x*cos(-1.15+2.*uParam_fan)+uv.y*sin(-1.15+2.*uParam_fan))*44.));\ncol=mix(col,mix(col*.33,vec3(.91,.57,.31),smoothstep(.22,.8,field1)),gesture1*.87);\nfloat gesture2=clamp(abs(uParam_coarse-(10.0))/16.0,0.,1.);\nfloat field2=.5+.5*(cos((uv.x*.49+uv.y)*uParam_coarse*2.3+.45*sin(uv.x*15.)));\ncol=mix(col,mix(col*.33,vec3(.88,.67,.39),smoothstep(.22,.8,field2)),gesture2*.87);\nfloat gesture3=clamp(abs(uParam_shake-(0.012))/0.22799999999999998,0.,1.);\nfloat field3=.5+.5*(cos((uv.x*.44+uv.y+uParam_shake*sin(uv.x*9.+t*.4))*35.));\ncol=mix(col,mix(col*.33,vec3(.25,.55,.63),smoothstep(.22,.8,field3)),gesture3*.87);\n}\nfragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  sourceState = vrchSampleSignalTexture(1, vec2(.125,.5));\n  sourceStateValid = vrchSampleSignalTexture(1, vec2(.875,.5)).w;\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 sourceState; float sourceStateValid;\nvec4 starterBands0, starterBands1, starterLevel;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+1.),q.x),q.y);}\nfloat fb(vec2 p){float z=0.,a=.5;for(int i=0;i<4;i++){z+=a*n(p);p=p*2.03+17.1;a*=.5;}return z;}\nmat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float beat=(sourceStateValid > .5 ? sourceState.x : ((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2))))*(.025+.065*(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0)));float amp=(uParam_shake+(uParam_shake-0.012)*.55*max(starterBands1.y,max(starterBands1.z,starterBands1.w)))+.045*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)));vec2 wob=vec2(fb(p*5.+(iTime)*.3),fb(p*5.-(iTime)*.23))-.5;p+=wob*amp+sin(p.yx*19.+(iTime)*3.)*beat;vec3 col=vec3(.004,.003,.006);float ink=0.;float hot=0.;\nfor(int i=0;i<9;i++){float fi=float(i);float a=uParam_slant+fi*uParam_fan+sin(fi*4.7)*.035;vec2 q=rot(a)*p;float sc=uParam_coarse+mod(fi,3.)*3.5;q*=sc;q+=vec2(fi*2.31,-fi*1.77)+vec2((iTime)*(.05+fi*.009),-(iTime)*.035);float rough=fb(q*.72+vec2((iTime)*.16,-(iTime)*.11));float bend=(rough-.5)*(.18+.5*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))))+sin(q.x*1.7+rough*5.)*.035;float z=fract(q.y+bend);float d=abs(z-.5);float w=.055+.025*n(q*1.8+fi);float line=1.-smoothstep(w,w+.045,d);float grain=.55+.65*fb(q*2.2+fi*9.);line*=grain;ink+=line*.8;hot+=line*(.35+.65*n(q*.6));}\nfloat edge=1.-smoothstep(.05,.42,abs(ink-1.4));float glow=pow(clamp(ink,0.,2.4),1.7);float phase=(iTime)*.045+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*.12;vec3 pal=vec3(.95,.16,.035)+vec3(.05,.32,.58)*sin(phase+vec3(0.,2.1,4.2));vec3 pal2=vec3(1.0,.66,.08)+vec3(.1,.08,.25)*sin(phase+vec3(1.3,3.1,5.2));col+=pal*glow*.72+pal2*hot*.22;col+=vec3(.9,.12,.025)*edge*.34*(sourceStateValid > .5 ? sourceState.x : ((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2))));float grain=n(p*52.+(iTime)*.8)*.035;col+=grain*vec3(1.,.3,.08);float vig=1.-smoothstep(.6,1.15,length(p));col*=.55+.45*vig;\nfragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  sourceState = vrchSampleSignalTexture(1, vec2(.125,.5));\n  sourceStateValid = vrchSampleSignalTexture(1, vec2(.875,.5)).w;\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -37,7 +37,7 @@
       "default": -1.15,
       "min": -2.7,
       "max": 0.7,
-      "step": 0.0708,
+      "step": 0.012,
       "widget": "slider",
       "group": "Pattern",
       "description": "Turn the whole family of wax strokes across the page."
@@ -49,7 +49,7 @@
       "default": 0.29,
       "min": 0.025,
       "max": 0.7,
-      "step": 0.0141,
+      "step": 0.002,
       "widget": "slider",
       "group": "Pattern",
       "description": "Open or close the angle between successive layers of hatching."
@@ -61,7 +61,7 @@
       "default": 10,
       "min": 3,
       "max": 26,
-      "step": 0.4792,
+      "step": 0.08,
       "widget": "slider",
       "group": "Pattern",
       "description": "Spread the strokes into broad bands or compress them into a close grain."
@@ -73,7 +73,7 @@
       "default": 0.012,
       "min": 0,
       "max": 0.24,
-      "step": 0.005,
+      "step": 0.004,
       "widget": "slider",
       "group": "Pattern",
       "description": "Break up the stroke paths with a larger displacement of the paper texture."

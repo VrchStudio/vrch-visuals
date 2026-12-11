@@ -10,7 +10,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Set Etch width l
 
 - **E1 · Totem rows** — Fit more independently oriented totems into the mosaic.
 - **E2 · Quill offset** — Move the feather relative to the triangular totem.
-- **E3 · Bone length** — Stretch or compress the barred bone inside each glyph.
+- **E3 · Bone length** — Lengthen the upright bone strokes without bending the feather marks.
 - **E4 · Etch width** — Widen the fine engraved strokes so the feather and bone silhouettes merge.
 
 Zoom remains available in Adjust.
