@@ -315,7 +315,7 @@
       return output;
     }
 
-    applyBindings(definition, instance, deltaMs) {
+    applyBindings(definition, instance, deltaMs, retained) {
       const parameters = new Map((definition.parameters || []).map((parameter) => [parameter.key, parameter]));
       const values = Object.assign({}, instance.params || {});
       const bindings = Array.isArray(instance.bindings) ? instance.bindings : [];
@@ -350,10 +350,15 @@
         const envelopeMs = Math.abs(target) > Math.abs(previous) ? attack : decay;
         const smoothed = approach(previous, target, deltaMs, envelopeMs, envelopeMs);
         this._bindingState.set(binding.binding_id, smoothed);
-        let effective = binding.operator === 'multiply' ? base * (1 + smoothed) : base + smoothed;
-        if (binding.clamp !== false) effective = Math.max(parameter.min, Math.min(parameter.max, effective));
-        if (parameter.type === 'int') effective = roundHalfAwayFromZero(effective);
-        values[binding.param_key] = effective;
+        function combine(value) {
+          let result = binding.operator === 'multiply' ? value * (1 + smoothed) : value + smoothed;
+          if (binding.clamp !== false) result = Math.max(parameter.min, Math.min(parameter.max, result));
+          return parameter.type === 'int' ? roundHalfAwayFromZero(result) : result;
+        }
+        values[binding.param_key] = combine(base);
+        if (retained && Object.hasOwn(retained.values, binding.param_key) && !retained.stock.has(binding)) {
+          retained.values[binding.param_key] = combine(retained.values[binding.param_key]);
+        }
       });
       return values;
     }

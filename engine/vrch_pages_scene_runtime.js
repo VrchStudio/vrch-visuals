@@ -884,9 +884,12 @@
       const signalUniform = this.uniforms.uVrchSignals.value;
       signalUniform.fill(0);
       signals.slice(0, 16).forEach((value, index) => { signalUniform[index] = value; });
-      const effectiveParams = this.signalBus.applyBindings(this.definition, this.instance, delta * 1000);
+      const retained = this.starterAudio?.retainedBindings(this.instance);
+      const effectiveParams = this.signalBus.applyBindings(this.definition, this.instance, delta * 1000, retained);
       this._applyInstanceUniforms(effectiveParams);
-      const phases = this.parameterPhaseClock.update(effectiveParams, delta);
+      const manualPhase = this.starterAudio?.manualPhase;
+      const phaseParams = manualPhase ? {...effectiveParams, [manualPhase]: retained.values[manualPhase]} : effectiveParams;
+      const phases = this.parameterPhaseClock.update(phaseParams, delta);
       Object.keys(phases).forEach((key) => { this.uniforms['uVrchPhase_' + key].value = phases[key]; });
       this._renderFrameStage();
       this._renderCoarseStage();
@@ -2535,6 +2538,7 @@
       this._activatePerformanceProfile(definition);
       this.lastPacedFrameAt = 0;
       this.outputDeadline = 0;
+      this.outputCadenceSamples = [];
       this.playingOutputScale = null;
       this.outputQualityCeiling = this.performanceState.profile_scale;
       this.outputProbeFrom = null;
@@ -2553,6 +2557,7 @@
       this._applyRenderScale(next);
       this.outputDeadline = 0;
       this.frameSamples = [];
+      this.outputCadenceSamples = [];
     }
 
     // Use local draw cadence to choose a fragment budget on the physical audience screen.
@@ -2571,17 +2576,27 @@
       state.frame_time_p50_ms = percentile(samples, 0.50);
       state.frame_time_mean_ms = mean;
       state.frame_time_p95_ms = p95;
+      // Over a longer window, a single missed refresh in each short window
+      // is a sustained loss of throughput. Balanced late/early frames still cancel.
+      this.outputCadenceSamples.push(...samples);
+      let cadenceMs = 0;
+      if (this.outputCadenceSamples.length >= 48) {
+        const window = this.outputCadenceSamples.splice(0);
+        const total = window.reduce((sum, value) => sum + value, 0);
+        cadenceMs = (total - Math.max(...window)) / (window.length - 1);
+      }
+      const sustainedLag = cadenceMs > target * 1.025;
       const scale = state.render_scale;
       // A 50 ms frame followed by 16.7 ms meets two 30 Hz deadlines. Count the
       // throughput loss across the window, with one exceptional pause winsorized.
       const sorted = samples.slice().sort((a, b) => a - b);
       const sustainedMean = mean - (sorted.at(-1) - sorted.at(-2)) / sorted.length;
-      if (sustainedMean > target * 1.08) {
+      if (sustainedLag || sustainedMean > target * 1.08) {
         state.healthy_windows = 0;
         state.overrun_windows++;
         // Avoid lowering detail for an isolated compilation or host scheduling stall.
-        if (!severe && state.overrun_windows < 2) return;
-        let next = Math.max(1 / 8, scale * Math.min(0.85, Math.sqrt(target * 0.83 / sustainedMean)));
+        if (!sustainedLag && !severe && state.overrun_windows < 2) return;
+        let next = Math.max(1 / 8, scale * Math.min(0.85, Math.sqrt(target * 0.83 / Math.max(cadenceMs, sustainedMean))));
         if (this.outputProbeFrom !== null) {
           // A trial above a proven working scale failed. Stay at the known budget.
           this.outputQualityCeiling = this.outputProbeFrom;
@@ -2589,6 +2604,7 @@
         }
         this.outputProbeFrom = null;
         this._applyRenderScale(next);
+        this.outputCadenceSamples.length = 0;
         state.overrun_windows = 0;
         state.status = next === scale ? 'over_budget' : 'degraded';
         state.degraded_reason = 'output_frame_time';
