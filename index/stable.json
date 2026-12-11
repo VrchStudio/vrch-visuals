@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "latest": "1.3.0",
+  "latest": "1.3.1",
   "versions": {
     "1.0.0": {
       "tag": "vrch-visuals-v1.0.0",
@@ -84,6 +84,20 @@
       "release": {
         "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.3.0/release.json",
         "sha256": "9a0c53747ad5cae4c7bd1e9fb9a17613789270d32240f666788fa74a2b67073a"
+      }
+    },
+    "1.3.1": {
+      "tag": "vrch-visuals-v1.3.1",
+      "source_commit": "b98b4bb0214dc29f82218ab53ae5bf2cdfdd3a53",
+      "archive": {
+        "name": "vrch-visuals-1.3.1.zip",
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.3.1/vrch-visuals-1.3.1.zip",
+        "sha256": "af915abd544e732ce4e0c1b718c6d391f0002719ab0b7b455f548245812141b9",
+        "size": 12174685
+      },
+      "release": {
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.3.1/release.json",
+        "sha256": "683a71ed299897d42eb1241cfeab29358815e101509d92f702353005edcbf4de"
       }
     }
   },
@@ -10447,7 +10461,7 @@
       }
     },
     "user.vp-amber-kaleidoscope": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -10531,6 +10545,92 @@
           "program": {
             "scene_id": "user.vp-amber-kaleidoscope",
             "content_hash": "sha256:9a573aa0b577031dd257449504da9dea91d278c05ccadf102591394f57799410",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.0": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-amber-kaleidoscope",
+          "publisher": "vrch",
+          "name": "Amber Kaleidoscope",
+          "version": "1.1.0",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "91e634533b7af6527d5418a34a803f773538faeb64ecc44faa67af1fbd2921c0"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/amber-kaleidoscope/CHANGELOG.md",
+              "size": 192,
+              "sha256": "f9116dd29fb1831060a55512d81d6704712299b705420990459c4c84e74cc0e0"
+            },
+            {
+              "role": "license",
+              "path": "visuals/amber-kaleidoscope/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/amber-kaleidoscope/definition.json",
+              "size": 6186,
+              "sha256": "66f5194da2dff40bb9dec0f36deae5b5e2334033ccfccbb0532c1323cd478033"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/amber-kaleidoscope/guide.md",
+              "size": 321,
+              "sha256": "e80813e517ddc7916d5b83463cb0128652caef60924aae666673cdb2eaafb21e"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/amber-kaleidoscope/thumbnails/selector-user.vp-amber-kaleidoscope.webp",
+              "size": 35264,
+              "sha256": "acbac2695e9d744e9ff7e687f677023cfb815625fb4819a7b5dfba17f85a3aa4"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/amber-kaleidoscope/visual.json",
+              "size": 699,
+              "sha256": "b3565f9738525e5ea2e09feaa0a395a233a4c30146fc4199b726f0a00d386f2e"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "b98b4bb0214dc29f82218ab53ae5bf2cdfdd3a53",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "01cd87fd9a0b8ac51c6aab8a92630e7f6ac06499977f4c73e145d19800f8c089",
+          "package_digest": "6ddec10d5330974b454e7cb0a7c3dd9cee50ba572b0400b6a542edc9e2282931",
+          "program": {
+            "scene_id": "user.vp-amber-kaleidoscope",
+            "content_hash": "sha256:91e634533b7af6527d5418a34a803f773538faeb64ecc44faa67af1fbd2921c0",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -17973,6 +18073,11 @@
         "sha256": "f5b647855f78a377d0f94b6171ecbc8bf4c3276b907a29e1870a44c90d8c5a7b",
         "size": 46408,
         "package_digest": "e6c1e69a6607c3adfc16ec5c26da68c650be53d21110a375f0ebd0ea39252c10"
+      },
+      "1.1.0": {
+        "sha256": "7dbc27e7612e85f6b7de6a485ef08c7a70d7497460cfae68fbe95b17454375c9",
+        "size": 47453,
+        "package_digest": "6ddec10d5330974b454e7cb0a7c3dd9cee50ba572b0400b6a542edc9e2282931"
       }
     },
     "user.vp-amplified-audio-pulse": {
