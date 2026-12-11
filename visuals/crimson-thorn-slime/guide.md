@@ -15,8 +15,8 @@ Spread the stalks until their silhouette is easy to see. Raise Barb reach, then 
 
 ## Sound
 
-- **Low** — Bass moves Barb reach towards 0.43. Extend the paired red thorns from the stalks into the surrounding slime.
-- **Mid** — Midrange moves Sap cells towards 19. Change the scale of the pockets of slime between thorn stems.
-- **High** — Treble moves Membrane drag towards 1.03. Pull the teal membrane sideways into broader liquid folds.
+- **Low** — Bass extends the paired barbs away from the stalks.
+- **Mid** — Midrange breaks the sap into smaller pockets.
+- **High** — Treble pulls the teal membrane into broader sideways folds.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

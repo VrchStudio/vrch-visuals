@@ -15,8 +15,8 @@ Open Shard orbit first. Broaden the bevel and reduce Facet etching to make large
 
 ## Sound
 
-- **Low** — Bass moves Shard orbit towards 0.48. Move the ring of small crystal shards closer to or farther from the central tower.
-- **Mid** — Midrange moves Wedge cut towards 1.9. Change the side angle of every wedge, from broad glass plates to narrow spears.
-- **High** — Treble moves Glass bevel towards 0.27. Broaden the beveled shoulders of the tower and surrounding crystals.
+- **Low** — Bass carries the orbiting shards outward from the tower.
+- **Mid** — Midrange steepens the side cuts in the wedges.
+- **High** — Treble broadens their reflective bevels.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

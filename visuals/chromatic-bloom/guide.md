@@ -15,8 +15,8 @@ Bring the outer halo toward the corolla. Change the petal count while keeping th
 
 ## Sound
 
-- **Low** — Bass moves Corolla count towards 24. Change the number of petals around the central flower.
-- **Mid** — Midrange moves Corolla radius towards 0.67. Push the petal rim outward past the halo or pull it into the center.
-- **High** — Treble moves Outer halo towards 0.18. Place the halo inside or outside the corolla.
+- **Low** — Bass divides the corolla into more petals.
+- **Mid** — Midrange extends the petal tips toward the rim.
+- **High** — Treble draws the outer halo inward.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

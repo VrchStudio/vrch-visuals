@@ -15,8 +15,8 @@ Open Arm fan, give the limbs a deep coil, then sweep the jet width underneath th
 
 ## Sound
 
-- **Low** — Bass moves Mantle span towards 0.56. Widen the translucent mantle without stretching its head.
-- **Mid** — Midrange moves Arm fan towards 0.79. Pack the arms tightly together or open them into a wide fan.
-- **High** — Treble moves Arm coil towards 0.46. Increase the sideways curl of the eight luminous arms.
+- **Low** — Bass widens the mantle around the head.
+- **Mid** — Midrange opens the eight arms into a wider fan.
+- **High** — Treble curls the arms farther to either side.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

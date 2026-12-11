@@ -15,8 +15,8 @@ Begin with parallel thick strokes. Increase Crosshatch fan for a woven surface; 
 
 ## Sound
 
-- **Low** — Bass moves Hatch slant towards 0.7. Turn the whole family of wax strokes across the page.
-- **Mid** — Midrange moves Crosshatch fan towards 0.7. Open or close the angle between successive layers of hatching.
-- **High** — Treble moves Chalk spacing towards 26. Spread the strokes into broad bands or compress them into a close grain.
+- **Low** — Bass swings the hatch strokes toward the opposite slant.
+- **Mid** — Midrange spreads the angles between crossing strokes.
+- **High** — Treble packs the chalk texture into shorter intervals.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

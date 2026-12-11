@@ -17,6 +17,6 @@ Zoom remains available in Adjust.
 
 ## Sound
 
-- **Low** — Bass speeds the outer ring and lights the central blue halo.
-- **Mid** — Mids accelerate the middle rings and brighten the jewels in their facets.
-- **High** — Highs speed the innermost ring, broaden its relief and brighten the core star.
+- **Low** — Bass turns the inner facets and lights the central blue halo.
+- **Mid** — Mids turn the rings by different amounts and brighten the jewels in their facets.
+- **High** — Highs turn the outer rings, broaden the glowing relief and brighten the core star.

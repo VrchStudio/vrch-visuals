@@ -15,8 +15,8 @@ Adjust Fold angle until two streams meet. Set the Cascade ratio, then bring the 
 
 ## Sound
 
-- **Low** — Bass moves Fold angle towards -0.72. Rotate the fold between consecutive layers, changing where the streams meet.
-- **Mid** — Midrange moves Valley gap towards 0.56. Open or close the gap made by each mirrored fold.
-- **High** — Treble moves Cascade ratio towards 2.9. Set how quickly successive layers shrink toward the core.
+- **Low** — Bass turns successive folds toward a reverse angle.
+- **Mid** — Midrange opens the valleys between mirrored currents.
+- **High** — Treble increases the scale difference between one cascade layer and the next.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

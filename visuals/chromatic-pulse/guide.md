@@ -15,8 +15,8 @@ Broaden the ribbons and reduce Glass density to see each fold. Bring the glass b
 
 ## Sound
 
-- **Low** — Bass moves Contour pitch towards 23. Pack more moving light contours into each folded layer.
-- **Mid** — Midrange moves Ribbon width towards 55. Turn the bright contour lines into thick ribbons or sharp edges.
-- **High** — Treble moves Fold lobes towards 9. Change the number of lobes folded around the central field.
+- **Low** — Bass crowds more contours into each folded layer.
+- **Mid** — Midrange tightens the illuminated ribbons into fine edges.
+- **High** — Treble adds lobes around the fold.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

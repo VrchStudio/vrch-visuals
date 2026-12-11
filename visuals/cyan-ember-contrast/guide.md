@@ -15,8 +15,8 @@ Use a wide Vault depth for separated layers. Tune the diamond spacing against th
 
 ## Sound
 
-- **Low** — Bass moves Arch count towards 22. Divide the gold hall into fewer sweeping arches or many narrow vaults.
-- **Mid** — Midrange moves Diamond frames towards 16. Change how often the diamond frames repeat around the center.
-- **High** — Treble moves Vault depth towards 2.15. Spread apart the nested levels of the ornamental vault.
+- **Low** — Bass subdivides the hall into more gold arches.
+- **Mid** — Midrange repeats the diamond window frames more tightly.
+- **High** — Treble separates the nested vaults into more pronounced layers.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

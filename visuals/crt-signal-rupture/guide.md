@@ -15,8 +15,8 @@ Use low Tear rows and a wide sync displacement for tracking damage. Raise Snow g
 
 ## Sound
 
-- **Low** — Bass moves Tear rows towards 284. Split the signal into broad torn rows or thin bands of damage.
-- **Mid** — Midrange moves Sync displacement towards 0.25. Pull groups of raster lines away from their neighbors.
-- **High** — Treble moves Snow grain towards 1.15. Increase the horizontal frequency of the rolling phosphor snow.
+- **Low** — Bass splits the damaged signal into finer rows.
+- **Mid** — Midrange pulls neighboring lines farther out of alignment.
+- **High** — Treble packs the phosphor snow more densely across the raster.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

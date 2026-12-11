@@ -15,8 +15,8 @@ Place the moat outside the arches. Open Coral lobes for broad silhouettes, then 
 
 ## Sound
 
-- **Low** — Bass moves Coral lobes towards 18. Change how many coral lobes gather around each arch.
-- **Mid** — Midrange moves Rib fan towards 32. Increase the number of fine ribs across each coral chamber.
-- **High** — Treble moves Palace moat towards 0.67. Move the undulating outer ring closer to the facade or farther into the water.
+- **Low** — Bass adds coral lobes around each arch.
+- **Mid** — Midrange fans more ribs across each chamber.
+- **High** — Treble pushes the undulating moat away from the facade.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.
