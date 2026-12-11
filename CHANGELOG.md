@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Shape Amber Kaleidoscope live with Spokes, Twist and Palette alongside Zoom.
+
 - Play 77 audio-reactive GLSL works from Other, each with its own square cover and offline guide.
 
 ## [1.2.0]
