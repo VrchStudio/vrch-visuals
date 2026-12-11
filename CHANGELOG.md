@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Fix Pages catalog imports for twelve Other visuals while preserving their appearance.
+
+## [1.4.1]
+
 - Restore the original pictures and sound responses at the four default control positions.
 - Refine live control ranges, remove distracting overlays and keep speed changes continuous.
 
