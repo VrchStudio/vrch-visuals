@@ -42,6 +42,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(r.required_bump(before,after),1)
         after['parameters'][0]['key']='new_speed'
         self.assertEqual(r.required_bump(before,after),0)
+        expanded=copy.deepcopy(before)
+        expanded['parameters'].append({'key':'twist','type':'float','default':0})
+        self.assertEqual(r.required_bump(before,expanded),1)
+        self.assertEqual(r.required_bump(expanded,before),0)
+        changed_type=copy.deepcopy(before);changed_type['parameters'][0]['type']='int'
+        self.assertEqual(r.required_bump(before,changed_type),0)
         self.assertEqual(r.required_bump(before,before),2)
 
     def test_engine_sync_uses_committed_whitelist(self):

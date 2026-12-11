@@ -66,8 +66,10 @@ def bundle_files(root):
 
 def required_bump(before, after):
     old={p['key']:p for p in before['parameters']};new={p['key']:p for p in after['parameters']}
-    if set(old)!=set(new) or any(old[k]['type']!=new[k]['type'] for k in old):return 0
-    if any(old[k]['default']!=new[k]['default'] for k in old):return 1
+    if any(key not in new or param['type'] != new[key]['type'] for key, param in old.items()):
+        return 0
+    if new.keys() - old.keys() or any(param['default'] != new[key]['default'] for key, param in old.items()):
+        return 1
     return 2
 
 

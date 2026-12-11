@@ -113,6 +113,10 @@ bundle-relative paths preserved. It requires neither the global catalog nor anot
 visual. Source definitions retain their original logical Pages thumbnail references;
 resource consumers resolve actual files through resource.json.
 
+Adding a control with a default value requires a minor work version. Saved values for
+existing keys carry forward. Removing or renaming an existing key, or changing its
+type, requires a major work version.
+
 The serialized Release workflow validates first, verifies draft assets, publishes,
 checks anonymous downloads, and only then updates index/stable.json on latest main.
 Retrying identical content is safe; published missing or different assets are refused,
