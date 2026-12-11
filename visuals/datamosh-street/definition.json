@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float box(vec2 p,vec2 a,vec2 b){return step(a.x,p.x)*step(a.y,p.y)*step(p.x,b.x)*step(p.y,b.y);}vec3 street(vec2 q,float t){vec3 col=vec3(.006,.009,.014);float sky=step(q.y,.28);col=mix(col,vec3(.035,.055,.075)+.035*noise(q*9.+t*.33),sky);float road=step(.28,q.y);col=mix(col,vec3(.025,.027,.03),road);float horizon=smoothstep(.03,.0,abs(q.y-.28));col+=vec3(.12,.13,.12)*horizon;for(int i=0;i<7;i++){float x=-.9+float(i)*.29;float ww=.18+.035*sin(float(i)*8.);float bh=.20+.12*hash(vec2(float(i),4.));float b=box(q,vec2(x,-.02),vec2(x+ww,bh));vec3 bc=vec3(.055,.06,.065)*(1.+.7*hash(vec2(i,2)));col=mix(col,bc,b);for(int j=0;j<4;j++){float wx=x+.035+float(j)*.038;float wy=.06+mod(float(j)*.071+float(i)*.021,.18);float win=box(q,vec2(wx,wy),vec2(wx+.018,wy+.035));col=mix(col,vec3(.38,.25,.08)*(.45+.35*sin(t*.7+float(i))),win*b);}}float side=step(q.y,.28)*step(-.93,q.x)*step(q.x,-.78);col=mix(col,vec3(.08,.085,.08),side);float lane=step(.292,q.y)*step(q.y,.31)*smoothstep(.004,0.,abs(fract(q.x*3.3-t*.42)-.5)-.015);col+=lane*vec3(.25,.19,.1);for(int k=0;k<5;k++){float x=-1.+fract(float(k)*.2+t*.045)*1.9;float yy=.305+.01*sin(float(k));float car=box(q,vec2(x,yy),vec2(x+.18,yy+.055));col=mix(col,vec3(.12,.13,.14),car);col+=vec3(.8,.16,.04)*box(q,vec2(x+.16,yy+.018),vec2(x+.19,yy+.035))*car;}float vig=1.-smoothstep(.35,1.05,length(q*vec2(.82,1.)));return col*vig;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float hf=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(1)));float gate=smoothstep(.06,.38,hf);float idle=.40+.14*sin((iTime)*.9)+.10*sin((iTime)*2.3+1.7);float burst=max(idle,gate*(.35+.95*low)+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.8);float rows=floor((uv.y+.9)*58.);float h=hash(vec2(rows,floor((iTime)*7.)));float tear=step(.42,h)*burst;float shift=(hash(vec2(rows,13.))-.5)*(.08+.45*burst)*tear;vec2 p=uv+vec2(shift,0.);float bands=step(.18,fract(rows*.17+(iTime)*.16))*burst;float chop=(hash(vec2(rows,31.))-.5)*.22*bands;p.x+=chop;vec3 col=street(p,(iTime));float grid=floor((uv.y+.9)*92.);float blocks=step(.58,hash(vec2(grid,floor(uv.x*11.)+floor((iTime)*5.))))*burst;vec3 alt=street(vec2(p.x+(hash(vec2(grid,8.))-.5)*.36*blocks,p.y),(iTime));col=mix(col,alt,blocks*.62);float smear=smoothstep(.3,1.,burst)*step(.55,hash(vec2(floor(uv.y*80.),floor((iTime)*13.))));col+=vec3(.7,.08,.24)*smear*.12;col.r= mix(col.r,fract(col.r*3.5+shift*4.),burst*.18);col.g=mix(col.g,fract(col.g*2.7-chop*3.),burst*.13);col.b=mix(col.b,fract(col.b*4.1+shift*2.),burst*.16);float scan=.94+.06*sin(fragCoord.y*1.7);col*=scan;col+=vec3(.03,.012,.04)*hf;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float box(vec2 p,vec2 a,vec2 b){return step(a.x,p.x)*step(a.y,p.y)*step(p.x,b.x)*step(p.y,b.y);}vec3 street(vec2 q,float t){vec3 col=vec3(.006,.009,.014);q.y+=(uParam_buildings-.29)*.45*sin(q.x*9.);float sky=step(q.y,.28);col=mix(col,vec3(.075,.105,.16)+.07*noise(q*9.+t*.33),sky);float road=step(.28,q.y);col=mix(col,vec3(.08,.05,.09)+.035*sin(q.x*18.+q.y*15.),road);float horizon=smoothstep(.03,.0,abs(q.y-.28));col+=vec3(.12,.13,.12)*horizon;for(int i=0;i<7;i++){float x=-.9+float(i)*uParam_buildings;float ww=uParam_buildings*.68+.035*sin(float(i)*8.);float bh=.20+.12*hash(vec2(float(i),4.));float b=box(q,vec2(x,-.31),vec2(x+ww,bh));vec3 bc=mix(vec3(.14,.38,.57),vec3(.83,.46,.29),hash(vec2(i,2)))*(.6+.4*step(.4,fract(q.y*19.+float(i))));col=mix(col,bc,b);for(int j=0;j<4;j++){float wx=x+.035+float(j)*.038;float wy=.06+mod(float(j)*.071+float(i)*.021,.18);float win=box(q,vec2(wx,wy),vec2(wx+.018,wy+.035));col=mix(col,vec3(.38,.25,.08)*(.45+.35*sin(t*.7+float(i))),win*b);}}float side=step(q.y,.28)*step(-.93,q.x)*step(q.x,-.78);col=mix(col,vec3(.08,.085,.08),side);float lane=step(.292,q.y)*step(q.y,.31)*smoothstep(.004,0.,abs(fract(q.x*3.3-t*.42)-.5)-.015);col+=lane*vec3(.25,.19,.1);for(int k=0;k<5;k++){float x=-1.+fract(float(k)*.2+t*.045)*1.9;float yy=.305+.01*sin(float(k));float car=box(q,vec2(x,yy),vec2(x+.18,yy+.055));col=mix(col,vec3(.12,.13,.14),car);col+=vec3(.8,.16,.04)*box(q,vec2(x+.16,yy+.018),vec2(x+.19,yy+.035))*car;}float vig=1.-smoothstep(.35,1.05,length(q*vec2(.82,1.)));return col*vig;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float hf=max(max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0))),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0)));float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(1)));float gate=smoothstep(.06,.38,hf);float idle=.40+.14*sin((iTime)*.9)+.10*sin((iTime)*2.3+1.7);float burst=max(idle,gate*(.35+.95*low)+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.8);float rows=floor((uv.y+.9)*uParam_rows);float h=hash(vec2(rows,floor((iTime)*7.)));float tear=step(.42,h)*burst+.48*hf*step(.55,h);float shift=(hash(vec2(rows,13.))-.5)*(.08+uParam_drag*burst)*tear;shift+=(.16+uParam_drag*.8+low*.48)*sin(rows*.93)*(.5+.5*h);vec2 p=uv+vec2(shift,0.);float bands=step(.18,fract(rows*.17+(iTime)*.16))*burst;float chop=(hash(vec2(rows,31.))-.5)*.22*bands;p.x+=chop+.16*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3))*sin(rows*.43);vec3 col=street(p,(iTime));float grid=floor((uv.y+.9)*92.);float blocks=step(.58,hash(vec2(grid,floor(uv.x*11.)+floor((iTime)*5.))))*burst;vec3 alt=street(vec2(p.x+(hash(vec2(grid,8.))-.5)*.36*blocks,p.y),(iTime));col=mix(col,alt,blocks*.62);float smear=smoothstep(.3,1.,burst)*step(.55,hash(vec2(floor(uv.y*80.),floor((iTime)*13.))));col+=vec3(.7,.08,.24)*smear*.12;col.r= mix(col.r,fract(col.r*3.5+shift*uParam_bleed),burst*.18);col.g=mix(col.g,fract(col.g*2.7-chop*3.),burst*.13);col.b=mix(col.b,fract(col.b*4.1+shift*2.),burst*.16);col.r=mix(col.r,street(p+vec2((uParam_bleed-4.)*.018,0.),iTime).r,.85);col.r+=.34*sin(p.x*10.+uParam_bleed*.24)*(.55+.45*sin(rows*.5));float scan=.94+.06*sin(fragCoord.y*1.7);col*=scan;col+=vec3(.28,.05,.34)*hf*(.45+.55*step(.4,h));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "rows",
+      "label": "Tear height",
+      "type": "float",
+      "default": 58.0,
+      "min": 8.0,
+      "max": 110.0,
+      "step": 3.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Break the street into a few thick tape bands or many narrow scan rows."
+    },
+    {
+      "key": "drag",
+      "label": "Block drag",
+      "type": "float",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.7,
+      "step": 0.05,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Pull rows of cars and buildings farther away from their neighbors."
+    },
+    {
+      "key": "buildings",
+      "label": "Street spacing",
+      "type": "float",
+      "default": 0.29,
+      "min": 0.13,
+      "max": 0.52,
+      "step": 0.015,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Spread the building facades along the street or overlap them into a dense skyline."
+    },
+    {
+      "key": "bleed",
+      "label": "Channel bleed",
+      "type": "float",
+      "default": 4.0,
+      "min": 0.0,
+      "max": 14.0,
+      "step": 0.5,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Push the red channel away from the shifted street blocks to expose colored ghosts."
     }
   ],
   "signals": [
@@ -47,6 +95,12 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -89,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "rows",
+      "drag",
+      "buildings",
+      "bleed"
     ]
   }
 }

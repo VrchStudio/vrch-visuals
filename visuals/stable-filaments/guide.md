@@ -2,10 +2,21 @@
 
 Mirrored filaments meet at the center. Beat accents switch their arrangement and add a flash.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Use Horizontal fold and Vertical fold together, then turn Fold turn slowly through the aligned grid.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Cut flash to increase the cut flash. Raise Pattern advance to keep the pattern advancing between beats.
+- **E1 · Horizontal fold** — Move the horizontal fold to split and repeat the filament lattice.
+- **E2 · Vertical fold** — Move the vertical fold to change the spacing between stacked repeats.
+- **E3 · Fold turn** — Rotate one fold against the next to turn a grid into woven diagonals.
+- **E4 · Gilt brightness** — Lift the fine colored filaments above the wine-colored halo.
+
+Zoom and the other saved controls remain available in Adjust.
+
+## Sound
+
+- **Low** — Bass expands the folds and lifts the wine-colored glow.
+- **Mid** — Mids move the narrow lines and turn their gold toward cyan.
+- **High** — Treble lights the fine filigree and shifts silver flecks toward violet.

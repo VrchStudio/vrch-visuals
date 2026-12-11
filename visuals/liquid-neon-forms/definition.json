@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float z=0.,a=.5;for(int i=0;i<4;i++){z+=a*n(p);p*=2.03;a*=.5;}return z;}float tube(vec2 p,float k,float phase,float breath){float d=9.;for(int j=0;j<4;j++){float x=float(j)-1.5;float y=.18*sin(x*3.1+k+phase)+.08*sin(x*8.-k*1.7);vec2 z=p-vec2(x*.27,y);float rr=.043+.012*sin(k+x*2.);d=min(d,length(z)-rr);p=vec2(p.x*.82-p.y*.12,p.x*.12+p.y*.82);}return d;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(.04,.8,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),mid=smoothstep(.02,.8,((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1))));float pulse=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.07;vec2 p=uv/pulse;p*=1.+.04*sin((iTime)*.7);float d=9.;for(int i=0;i<7;i++){float a=float(i)*.897+sin((iTime)*.18)*.14;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));vec2 z=R*p;d=min(d,tube(z,(iTime)*(.75+mid*.22)+float(i)*.9,float(i)*1.7,low));}float glow=exp(-max(d,0.)*38.);float core=1.-smoothstep(-.018,.018,d);float halo=exp(-abs(d)*10.);float at=fb(uv*3.2+vec2((iTime)*.025,-(iTime)*.018));float ph=(iTime)*.12+mid*.28;vec3 col=.5+.5*cos(6.28318*(vec3(.02,.34,.66)+ph+vec3(0,.12,.24)));col*=glow*1.25+core*1.8+halo*.09;col+=vec3(.01,.015,.035)*at;float sparks=pow(max(0.,n(uv*48.+(iTime)*2.)-.72),5.)*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.7;col+=vec3(.1,.35,1.)*sparks;float vig=1.-smoothstep(.55,1.1,length(uv));col*=vig;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float z=0.,a=.5;for(int i=0;i<4;i++){z+=a*n(p);p*=2.03;a*=.5;}return z;}float tube(vec2 p,float k,float phase,float breath){float d=9.;for(int j=0;j<4;j++){float x=float(j)-1.5;float y=uParam_lobes*sin(x*3.1+k+phase)+.08*sin(x*8.-k*1.7);vec2 z=p-vec2(x*uParam_chain,y);float rr=uParam_plasma+.012*sin(k+x*2.);d=min(d,length(z)-rr);p=vec2(p.x*.82-p.y*.12,p.x*.12+p.y*.82);}return d;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(.04,.8,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),mid=smoothstep(.02,.8,((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1))));float pulse=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.07;vec2 p=uv/pulse;p*=1.+.04*sin((iTime)*.7);float d=9.;for(int i=0;i<7;i++){float a=float(i)*uParam_fan+sin((iTime)*.18)*.14;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));vec2 z=R*p;d=min(d,tube(z,(iTime)*.75+mid*.65+float(i)*.9,float(i)*1.7,low));}float glow=exp(-max(d,0.)*38.);float core=1.-smoothstep(-.018,.018,d);float halo=exp(-abs(d)*10.);float at=fb(uv*3.2+vec2((iTime)*.025,-(iTime)*.018));float ph=(iTime)*.12+mid*.28;vec3 col=.5+.5*cos(6.28318*(vec3(.02,.34,.66)+ph+vec3(0,.12,.24)));col*=glow*1.25+core*1.8+halo*.09;col+=vec3(.01,.015,.035)*at;float sparks=pow(max(0.,n(uv*48.+(iTime)*2.)-.72),5.)*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.7;col+=vec3(.1,.35,1.)*(sparks+.7*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3))*halo);float vig=1.-smoothstep(.55,1.1,length(uv));col*=vig;fragColor=vec4(1.-exp(-1.25*max(col,vec3(0.))),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "lobes",
+      "label": "Lobe reach",
+      "type": "float",
+      "default": 0.18,
+      "min": 0.025,
+      "max": 0.62,
+      "step": 0.022,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Push the blobs farther along their wavering arms."
+    },
+    {
+      "key": "chain",
+      "label": "Bead spacing",
+      "type": "float",
+      "default": 0.27,
+      "min": 0.065,
+      "max": 0.68,
+      "step": 0.024,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Separate the beads until the chain breaks into islands."
+    },
+    {
+      "key": "plasma",
+      "label": "Plasma radius",
+      "type": "float",
+      "default": 0.043,
+      "min": 0.01,
+      "max": 0.21,
+      "step": 0.008,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Inflate each neon droplet until nearby forms fuse together."
+    },
+    {
+      "key": "fan",
+      "label": "Chain angle",
+      "type": "float",
+      "default": 0.897,
+      "min": 0.24,
+      "max": 1.73,
+      "step": 0.055,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Fan the seven chains outward into a star or fold them together."
     }
   ],
   "signals": [
@@ -95,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "lobes",
+      "chain",
+      "plasma",
+      "fan"
     ]
   }
 }

@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(float n){return fract(sin(n*127.1)*43758.5);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i.x+i.y*57.),hash(i.x+1.+i.y*57.),f.x),mix(hash(i.x+(i.y+1.)*57.),hash(i.x+1.+(i.y+1.)*57.),f.x),f.y);}float crack(vec2 p,float k,float t){float d=9.;for(int i=0;i<7;i++){float fi=float(i),y=fi*.27-.82;y+=.12*sin(t*(.55+fi*.13)+fi*2.7);vec2 q=p;q.y-=y;q.x-=sin(y*9.+fi*2.1+t*(.4+fi*.09))*.05;q.x-=.1*sin(t*(.31+fi*.07)+fi*1.8);float w=.018+.012*noise(vec2(fi,2.));d=min(d,abs(q.y-(.18*sin(q.x*18.+fi*4.)+.07*sin(q.x*47.-fi))*k)-w);for(int j=0;j<3;j++){float fj=float(j);vec2 z=q;float bx=-.72+fj*.72;z.x-=bx;z.y-=.18*sin(bx*18.+fi*4.);float a=.72*(fj-.8)+.16*sin(t*(.42+fi*.06)+fi+fj*1.7);z=mat2(cos(a),-sin(a),sin(a),cos(a))*z;d=min(d,abs(z.y)-.012-.009*noise(vec2(fi,fj)));}}return d;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);p+=vec2(sin(t*1.25)*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.045,cos(t*.95)*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.03);float kick=1.+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*1.8+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*1.5;float reveal=smoothstep(-.18,.18,t*1.15-1.0);float d=crack(p,kick,t);float fiss=smoothstep(.028,.002,d)*reveal;float halo=exp(-max(d,0.)*70.)*(.45+.65*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2))));float pulse=.72+.28*sin(t*28.+noise(p*4.)*6.)+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.75;float core=pow(max(fiss,0.),.55);vec3 white=vec3(1.);vec3 violet=vec3(.45,.0,1.)*(1.5+1.8*pulse);vec3 col=mix(white,violet,core);col+=vec3(.32,.02,.7)*halo;float edge=smoothstep(.002,-.006,d)*reveal;col=mix(col,vec3(.03,0.,.07),edge*.72);float burst=exp(-length(p)*5.)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*.9;col+=vec3(.5,0.,1.)*burst;float vign=smoothstep(1.15,.28,length(p));col*=.94+.06*vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(float n){return fract(sin(n*127.1)*43758.5);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i.x+i.y*57.),hash(i.x+1.+i.y*57.),f.x),mix(hash(i.x+(i.y+1.)*57.),hash(i.x+1.+(i.y+1.)*57.),f.x),f.y);}float crack(vec2 p,float k,float t){float d=9.;for(int i=0;i<7;i++){float fi=float(i),y=(fi-3.)*uParam_faults-.01;y+=.12*sin(t*(.55+fi*.13)+fi*2.7);vec2 q=p;q.y-=y;q.x-=sin(y*9.+fi*2.1+t*(.4+fi*.09))*.05;q.x-=.1*sin(t*(.31+fi*.07)+fi*1.8);float w=uParam_gouge+.012*noise(vec2(fi,2.));d=min(d,abs(q.y-(.18*sin(q.x*uParam_bends+fi*4.)+.07*sin(q.x*47.-fi))*k)-w);for(int j=0;j<3;j++){float fj=float(j);vec2 z=q;float bx=-.72+fj*.72;z.x-=bx;z.y-=.18*sin(bx*18.+fi*4.);float a=uParam_fork*(fj-.8)+.5*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(4))+.16*sin(t*(.42+fi*.06)+fi+fj*1.7);z=mat2(cos(a),-sin(a),sin(a),cos(a))*z;d=min(d,abs(z.y)-.012-.009*noise(vec2(fi,fj)));}}return d;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);p+=vec2(sin(t*1.25)*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.045,cos(t*.95)*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.03);float kick=1.+((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*1.8+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*1.5;float reveal=.7+.3*smoothstep(-.18,.18,t*1.15-1.0);float d=crack(p,kick,t);float fiss=smoothstep(.028,.002,d)*reveal;d-=.027*(starterLevel.w>.5 ? max(starterBands1.y,max(starterBands1.z,starterBands1.w)) : vrchReadSignal(2));float halo=exp(-max(d,0.)*70.)*(.45+.65*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2))));float pulse=.72+.28*sin(t*28.+noise(p*4.)*6.)+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.75;float core=pow(max(fiss,0.),.55);vec3 white=vec3(.83,.81,.88);vec3 violet=vec3(.45,.0,1.)*(1.5+1.8*pulse);vec3 col=mix(white,violet,core);col+=vec3(.68,.27,.88)*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2))*exp(-abs(d)*14.);col+=vec3(.32,.02,.7)*halo;float edge=smoothstep(.002,-.006,d)*reveal;col=mix(col,vec3(.03,0.,.07),edge*.72);float burst=exp(-length(p)*5.)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*.9;col+=vec3(.5,0.,1.)*burst;float vign=smoothstep(1.15,.28,length(p));col*=.94+.06*vign;fragColor=vec4(1.-exp(-1.7*max(col,vec3(0.))),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "faults",
+      "label": "Fault spacing",
+      "type": "float",
+      "default": 0.27,
+      "min": 0.09,
+      "max": 0.58,
+      "step": 0.02,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Bring the seven fault lines together or fan them apart."
+    },
+    {
+      "key": "bends",
+      "label": "Fracture folds",
+      "type": "float",
+      "default": 18.0,
+      "min": 4.0,
+      "max": 48.0,
+      "step": 1.6,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Increase the number of zigzags along each main fracture."
+    },
+    {
+      "key": "fork",
+      "label": "Branch angle",
+      "type": "float",
+      "default": 0.72,
+      "min": -0.7,
+      "max": 2.1,
+      "step": 0.1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Pivot the branches where they join each drifting fault."
+    },
+    {
+      "key": "gouge",
+      "label": "Gouge width",
+      "type": "float",
+      "default": 0.018,
+      "min": 0.002,
+      "max": 0.12,
+      "step": 0.004,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Open the dark gouges inside the violet fractures."
     }
   ],
   "signals": [
@@ -52,6 +100,12 @@
     },
     {
       "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
       "type": "scalar",
       "optional": true,
       "default": 0
@@ -95,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "faults",
+      "bends",
+      "fork",
+      "gouge"
     ]
   }
 }

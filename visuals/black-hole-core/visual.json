@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-black-hole-core",
   "title": "Black Hole Core",
-  "description": "A pale halo forms around a central point of light. Beats build up the glow and it fades between hits.",
+  "description": "Orange accretion ridges wind around a dark horizon through a stream of cool blue dust.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:c10718bbaac01d2d38ecc5976c30b4b7b49b25a7110e0ef01626f823d367e538",
-  "version": "1.0.0",
+  "content_hash": "sha256:1d888e545dc7369eb2b8fe9ab74b7722e952d49a14816c24391b6be358db92cf",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

@@ -1,11 +1,22 @@
 # Blooming Flower Mosaic
 
-Colored daisies pack the screen into a moving mosaic of small petals and bright centers.
+Apricot and raspberry flowers turn on enamel tiles, each with a striped golden seed disc.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Open the beds until you can follow a single bloom. Change the lobe count, stretch the petals, then bring the seed disc forward against them.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Flower beds** — Space the flower beds into large tiles or plant the surface with many small blooms.
+- **E2 · Corolla lobes** — Change the number of rounded lobes on each corolla.
+- **E3 · Seed disc** — Grow the striped seed discs until they push the petals to the outer rim, or shrink them to small button centers.
+- **E4 · Petal reach** — Lengthen the petals into star-shaped tips or flatten them into nearly circular blossoms.
+
+## Sound
+
+- **Low** — Bass brings more flower beds into view.
+- **Mid** — Midrange turns the petal shapes across the faces of the tiles.
+- **High** — Treble fans cream-colored pollen streaks across each petal, growing wider with louder highs. An amber outline follows the outside of each bloom; the seed centers stay visible.
+
+Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.

@@ -1,5 +1,9 @@
 # Vivid Neon Forms
 
+## [1.1.0]
+
+- Shape Vivid Neon Forms live with Tile scatter, Tile tilt, Rim inset, and Enamel fill.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

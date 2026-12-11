@@ -1,5 +1,9 @@
 # Soap Wool Formation
 
+## [1.1.0]
+
+- Shape Soap Wool Formation live with Fleece texture, Soap radius, Light direction, and Film hue.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

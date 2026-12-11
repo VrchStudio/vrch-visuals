@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-amber-kaleidoscope",
   "title": "Amber Kaleidoscope",
-  "description": "Colored spokes twist around the center and repeat into a bright rosette as the music builds.",
+  "description": "Amber glass petals turn through cobalt shadows. Honey-colored seams trace the rings as the flower folds and opens.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:91e634533b7af6527d5418a34a803f773538faeb64ecc44faa67af1fbd2921c0",
-  "version": "1.1.0",
+  "content_hash": "sha256:df0456a26fd936bbf9d8a5f2a42237106f5f6a97c2c9dc10d5e58cd56ff38fe6",
+  "version": "1.2.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

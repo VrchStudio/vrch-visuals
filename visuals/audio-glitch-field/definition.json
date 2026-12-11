@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-audio-glitch-field",
   "title": "Audio Glitch Field",
-  "description": "Horizontal scan lines break a field of red, green and blue blocks into moving strips.",
+  "description": "Colored bars break into drifting strips, split into three print plates and drop into dark tape scars.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}float blocks(vec2 p,float z){vec2 q=floor(p*z);float h=hash(q);float w=step(.34,fract(h*17.13));float v=step(.24,fract(h*31.7));return w*v;}vec3 field(vec2 p){float n=noise(p*2.7+vec2((iTime)*.08,-(iTime)*.05));float b=blocks(p+vec2(n*.09,0.),5.5);float b2=blocks(p*1.35+vec2(-n*.15,n*.11),11.);float scan=.78+.22*sin(p.y*310.+(iTime)*2.);float edge=smoothstep(1.15,.08,length(p));vec3 col=vec3(.005,.008,.012);vec3 a=vec3(1.,.015,.015)*b;vec3 g=vec3(.01,1.,.035)*(1.-b)*b2;vec3 bl=vec3(.02,.18,1.)*(1.-b)*(.35+.65*noise(p*7.));col+=(a+g+bl)*(.72+.28*n)*scan;col+=vec3(.03,.04,.07)*noise(p*18.)*.18;return col*edge;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float j=(((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.18+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))*.045)*(sin((iTime)*29.)*.55+sin((iTime)*47.)*.45);float sh=sin((iTime)*13.)*.012*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)));vec2 p=uv;float cut=step(.63,fract(sin(floor(uv.y*18.)*8.2+floor((iTime)*5.))*51.));p.x+=j*cut-j*.38;p.y+=sin((iTime)*37.+uv.x*18.)*.004*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)));float sep=.018+.05*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)));float rr=field(p+vec2(sep+sh,0.)).r;float gg=field(p+vec2(-sep*.35,-sh*.4)).g;float bb=field(p-vec2(sep*.8,0.)).b;vec3 col=vec3(rr,gg,bb);float tear=step(.78,fract(sin(floor(uv.y*43.)+floor((iTime)*8.))*91.));col*=1.-tear*.65;col+=vec3(tear*.12,tear*.02,tear*.16);float rad=exp(-length(uv)*4.2);col+=vec3(.9,.12,.03)*rad*(((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.32+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.8);col+=vec3(.02,.15,.9)*rad*rad*(((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.28+((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))*.12);float vign=1.-smoothstep(.72,1.22,length(uv));col*=.55+.45*vign;col*=1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.38;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(0), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(3), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(4), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  // Tape strips move continuously. Each RGB plate is sampled at its own position.\n  float lane = (p.y + 0.5) * uParam_strips;\n  float row = floor(lane);\n  float slip = sin(row*2.17 + t*0.76) * (0.12 + 1.65*uParam_slip + 0.22*low);\n  float split = 0.007 + uParam_split + 0.081 * high;\n  vec2 q = vec2(p.x + slip + 0.12*sin(3.0*p.y + 0.54*t), p.y);\n  float slope = 7.5*q.y + t*0.62 + mid*2.4;\n  vec3 x = (q.x + vec3(-split,0.0,split)) * 23.0;\n  vec3 bar = smoothstep(vec3(-0.72),vec3(0.55),sin(x + slope + 2.0*sin(x*0.31 - 0.51*t)));\n  vec3 plate = mix(vec3(0.10,0.075,0.16),vec3(0.92,0.77,0.84),bar);\n  float stripe = 0.5 + 0.5*sin(row*1.7 + q.x*2.3 - t*0.36);\n  float dark = smoothstep(0.04,0.62,uParam_drop - stripe + 0.14*beat);\n  float rip = smoothstep(0.32,0.85,fract(lane));\n  vec3 color = plate * (1.0 - dark*(0.50 + 0.38*rip));\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "strips",
+      "label": "Slice count",
+      "type": "float",
+      "default": 18,
+      "min": 3,
+      "max": 72,
+      "step": 1,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Divide the image into fewer broad cuts or many narrow horizontal strips."
+    },
+    {
+      "key": "slip",
+      "label": "Strip slip",
+      "type": "float",
+      "default": 0,
+      "min": -0.32,
+      "max": 0.32,
+      "step": 0.018,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Shift selected strips sideways even between beats."
+    },
+    {
+      "key": "split",
+      "label": "RGB offset",
+      "type": "float",
+      "default": 0.018,
+      "min": 0,
+      "max": 0.16,
+      "step": 0.006,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Separate the red, green and blue blocks into visible offset copies."
+    },
+    {
+      "key": "drop",
+      "label": "Dropout",
+      "type": "float",
+      "default": 0.65,
+      "min": 0,
+      "max": 1,
+      "step": 0.035,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Darken the torn scan rows or let the grid shine through them."
     }
   ],
   "signals": [
@@ -83,7 +131,7 @@
       },
       "high": {
         "variant": "high",
-        "preferred_scale": 1.0
+        "preferred_scale": 1
       }
     }
   },
@@ -101,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "strips",
+      "slip",
+      "split",
+      "drop"
     ]
   }
 }

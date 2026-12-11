@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nvec3 vaGrade(vec3 c, vec2 fc){\n  c = max(c, 0.0);\n  float m = max(max(c.r, c.g), c.b);\n  float k = m < 0.8 ? m : 0.8 + 0.2 * (1.0 - exp(-(m - 0.8) * 5.0));\n  c *= k / max(m, 1e-5);\n  return c + (fract(sin(dot(fc*0.00317, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * (1.6/255.0);\n}\nfloat hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(4.7,-2.1);a*=.5;}return v;}\nfloat film(vec2 p, float phase, float squash){\n  p.x*=1.0+squash*.82;\n  p.y*=1.0-squash*.34;\n  float n=fbm(p*2.0+vec2(phase,-phase*.6));\n  float r=length(p+vec2(.12*sin(phase),.04*cos(phase)));\n  float edge=abs(r-(.42+.12*n+.035*sin(p.x*9.+phase)+.02*cos(p.y*14.-phase)));\n  return edge;\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);\n  float t=(iTime), macro=t*.035, meso=t*.4, micro=t*2.6;\n  float bass=(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0))*.62+(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0))*.38;\n  float perc=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));\n  float squash= bass*.42 + (uParam_pulse)*.12;\n  vec2 p=uv;\n  p.x+=.16*sin(meso*.7)+.06*sin(macro*5.);\n  p.y+=.09*cos(meso*.53);\n  float order=2.0+floor(mod(macro*1.7+(uParam_pulse)*2.0,3.0));\n  float ang=atan(p.y+.08,p.x-.12);\n  float rad=length(p);\n  float sector=cos(ang*order+sin(meso*.3)*.35);\n  vec2 q=p+vec2(.22*sector,-.06*sector);\n  float d1=film(q+vec2(.27,.04),macro*2.3,squash);\n  float d2=film(q*1.12+vec2(-.38,.18),macro*1.45+2.2,squash*.7);\n  float d3=film(q*1.55+vec2(.12,-.33),macro*.8+4.0,squash*.4);\n  float glow1=exp(-d1*34.)*.95;\n  float glow2=exp(-d2*45.)*.72;\n  float glow3=exp(-d3*58.)*.5;\n  float tearNoise=fbm(p*18.+vec2(micro*1.7,-micro*1.1));\n  float tears=smoothstep(.62,.92,tearNoise)*smoothstep(.012,.0,abs(sin(p.x*38.+p.y*11.+micro*2.))*0.02+abs(sin(p.y*29.-micro*1.4))*0.012);\n  tears*=.18+perc*.95;\n  float filmField=fbm(p*3.4+vec2(meso*.12,-macro*2.));\n  vec3 deep=vec3(.006,.012,.035)+vec3(.012,.006,.03)*filmField;\n  vec3 blue=vec3(.03,.22,.72);\n  vec3 violet=vec3(.43,.04,.82);\n  vec3 cyan=vec3(.02,.72,.78);\n  vec3 amber=vec3(1.0,.24,.025);\n  vec3 magenta=vec3(.9,.03,.35);\n  float ir=fract(filmField*.85+rad*2.2+sin(meso*.2)*.08);\n  vec3 oil=mix(blue,cyan,smoothstep(.12,.38,ir));\n  oil=mix(oil,violet,smoothstep(.38,.67,ir));\n  oil=mix(oil,magenta,smoothstep(.67,.82,ir));\n  oil=mix(oil,amber,smoothstep(.86,.97,ir));\n  vec3 col=deep;\n  col+=oil*(glow1+glow2*.9+glow3*.65)*(1.0+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.7);\n  col+=mix(cyan,amber,fract(ir+0.42))*(0.055+0.07*filmField);\n  col+=amber*tears;\n  float grain=noise(fragCoord*.42+micro)*.025;\n  col+=vec3(.015,.025,.05)*grain;\n  col*=1.0+0.22*sin(macro*6.283+filmField*8.);\n  float vign=1.0-.18*smoothstep(.5,1.25,length(uv-vec2(.16,-.08)));\n  col*=vign;\n  fragColor=vec4(vaGrade(col,fragCoord),1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nvec3 vaGrade(vec3 c, vec2 fc){\n  c = max(c, 0.0);\n  float m = max(max(c.r, c.g), c.b);\n  float k = m < 0.8 ? m : 0.8 + 0.2 * (1.0 - exp(-(m - 0.8) * 5.0));\n  c *= k / max(m, 1e-5);\n  return c + (fract(sin(dot(fc*0.00317, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * (1.6/255.0);\n}\nfloat hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+vec2(4.7,-2.1);a*=.5;}return v;}\nfloat film(vec2 p, float phase, float squash){\n  p.x*=1.0+squash*.82;\n  p.y*=1.0-squash*.34;\n  float n=fbm(p*2.0+vec2(phase,-phase*.6));\n  float r=length(p+vec2(.12*sin(phase),.04*cos(phase)));\n  float edge=abs(r-(uParam_membrane+.12*n+.035*sin(p.x*9.+phase)+.02*cos(p.y*14.-phase)));\n  return edge;\n}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);\n  float t=(iTime), macro=t*.035, meso=t*.4, micro=t*2.6;\n  float bass=(starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(0))*.62+(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(0))*.38;\n  float perc=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(1)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(1))));\n  float squash= bass*.42 + (uParam_pulse)*.12;\n  vec2 p=uv;\n  p.x+=.16*sin(meso*.7)+.06*sin(macro*5.);\n  p.y+=.09*cos(meso*.53);\n  float order=uParam_lobes+floor(mod(macro*1.7+(uParam_pulse)*2.0,3.0));\n  float ang=atan(p.y+.08,p.x-.12);\n  float rad=length(p);\n  float sector=cos(ang*order+sin(meso*.3)*.35);\n  vec2 q=p+vec2(.22*sector,-.06*sector);q.x+=(uParam_slide+.38)*.2*sin(p.y*7.);\n  float d1=film(q+vec2(.27,.04),macro*2.3,squash);\n  float d2=film(q*1.12+vec2(.22*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(4)),-.12*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(4)))+vec2(uParam_slide,.18),macro*1.45+2.2,squash*.7);\n  float d3=film(q*1.55+vec2(.12,-.33),macro*.8+4.0,squash*.4);\n  float glow1=exp(-d1*uParam_bead)*.95;\n  float glow2=exp(-d2*26.)*1.25;\n  float glow3=exp(-d3*58.)*.5;\n  float tearNoise=fbm(p*18.+vec2(micro*1.7,-micro*1.1));\n  float tears=smoothstep(.62,.92,tearNoise)*smoothstep(.012,.0,abs(sin(p.x*38.+p.y*11.+micro*2.))*0.02+abs(sin(p.y*29.-micro*1.4))*0.012);\n  tears*=.18+perc*.95;\n  float filmField=fbm(p*3.4+vec2(meso*.12,-macro*2.));\n  vec3 deep=vec3(.006,.012,.035)+vec3(.012,.006,.03)*filmField;\n  vec3 blue=vec3(.03,.22,.72);\n  vec3 violet=vec3(.43,.04,.82);\n  vec3 cyan=vec3(.02,.72,.78);\n  vec3 amber=vec3(1.0,.24,.025);\n  vec3 magenta=vec3(.9,.03,.35);\n  float ir=fract(filmField*.85+rad*2.2+sin(meso*.2)*.08);\n  vec3 oil=mix(blue,cyan,smoothstep(.12,.38,ir));\n  oil=mix(oil,violet,smoothstep(.38,.67,ir));\n  oil=mix(oil,magenta,smoothstep(.67,.82,ir));\n  oil=mix(oil,amber,smoothstep(.86,.97,ir));\n  vec3 col=deep;\n  col+=oil*(glow1+glow2*.9+glow3*.65)*(1.0+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.7);\n  col+=mix(cyan,amber,fract(ir+0.42))*(0.055+0.07*filmField);\n  col+=amber*(tears+1.15*perc*(.2+.8*filmField)*smoothstep(.18,.68,tearNoise));\n  float grain=noise(fragCoord*.42+micro)*.025;\n  col+=vec3(.015,.025,.05)*grain;\n  col*=1.0+0.22*sin(macro*6.283+filmField*8.);\n  float vign=1.0-.18*smoothstep(.5,1.25,length(uv-vec2(.16,-.08)));\n  col*=vign;\n  fragColor=vec4(vaGrade(col,fragCoord),1.);\n}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -41,6 +41,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Set the base level of the pulse energy effect."
+    },
+    {
+      "key": "membrane",
+      "label": "Film diameter",
+      "type": "float",
+      "default": 0.42,
+      "min": 0.12,
+      "max": 0.86,
+      "step": 0.03,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Inflate the three membranes until their overlapping rims intersect."
+    },
+    {
+      "key": "lobes",
+      "label": "Film folds",
+      "type": "float",
+      "default": 2.0,
+      "min": 1.0,
+      "max": 9.0,
+      "step": 0.3,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Fold each membrane into more mirrored sectors."
+    },
+    {
+      "key": "slide",
+      "label": "Layer shear",
+      "type": "float",
+      "default": -0.38,
+      "min": -0.55,
+      "max": 0.65,
+      "step": 0.045,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Slide the second film through the other two wet surfaces."
+    },
+    {
+      "key": "bead",
+      "label": "Rim thickness",
+      "type": "float",
+      "default": 34.0,
+      "min": 9.0,
+      "max": 105.0,
+      "step": 4.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Focus the main membrane into a sharp line or spread its iridescence into a broad bead."
     }
   ],
   "signals": [
@@ -64,6 +112,12 @@
     },
     {
       "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
       "type": "scalar",
       "optional": true,
       "default": 0
@@ -124,8 +178,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom",
-      "pulse"
+      "membrane",
+      "lobes",
+      "slide",
+      "bead"
     ]
   }
 }

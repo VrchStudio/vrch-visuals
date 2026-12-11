@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-audio-pulse-waves",
   "title": "Audio Pulse Waves",
-  "description": "Blue wave lines bend across a dark field. Beat accents travel from line to line.",
+  "description": "A staff of electric-blue traces bends across the screen while a cyan chase moves between the rows.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:183e6d5cb65151aa3737d139fb45dabb7d5dec9547b0378a2473aca43b856d8e",
-  "version": "1.0.0",
+  "content_hash": "sha256:4203d32e179d64a562af1295195df603e6584818d38d644d00beac58fad7fbf5",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

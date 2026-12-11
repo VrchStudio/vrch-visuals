@@ -2,10 +2,21 @@
 
 Bright lines slide past one another at different angles and flare on beats.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Sweep Branch angle over a low kick with widely spaced faults.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Fault spacing** — Bring the seven fault lines together or fan them apart.
+- **E2 · Fracture folds** — Increase the number of zigzags along each main fracture.
+- **E3 · Branch angle** — Pivot the branches where they join each drifting fault.
+- **E4 · Gouge width** — Open the dark gouges inside the violet fractures.
+
+Zoom remains available in Adjust.
+
+## Sound
+
+- **Low** — Bass increases the displacement of the zigzags.
+- **Mid** — Mids turn the thin branches away from the main fracture.
+- **High** — Treble adds a violet halo along their edges.

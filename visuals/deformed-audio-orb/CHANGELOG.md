@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.0]
+
+- Shape Deformed Audio Orb live with Spine rows, Spine length, Flute depth, and Orb body.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

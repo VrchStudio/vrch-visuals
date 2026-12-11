@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-audio-reactive-pulse",
   "title": "Audio Reactive Pulse",
-  "description": "A bright central disc pulses inside fine rippling contours and a ring of light.",
+  "description": "A pale-gold sun throws a broken corona across a field of blue ripples.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:cbfb8ae919429ea7d653915629d6efb895566dd1685e65e66f55734264317d19",
-  "version": "1.0.0",
+  "content_hash": "sha256:864799892cd341ee30641842b5af6b34fd5009f5fcaf3eaa6b8875f1ee44965d",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

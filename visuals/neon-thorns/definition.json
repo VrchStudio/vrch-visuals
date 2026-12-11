@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat rotline(vec2 p,float a,float k){float ca=cos(a),sa=sin(a);p=mat2(ca,-sa,sa,ca)*p;float x=p.x*k;float y=p.y*k;float z=fract((y+3.0)*.5)-.5;float w=.05+.018*sin(x*2.7+a);float path=.12*sin(x*.72+a*2.1)+.045*sin(x*1.9-a);float d=abs(z-path);float tip=abs(fract(x*1.18+a*.37)-.5);float spike=max(0.,1.-tip*15.);float fling=.18*spike*(.35+.65*sin(x*6.283+a));float side=abs(z-path-fling);float thorn=smoothstep(.075,.0,side);float vine=smoothstep(w,.008,d);return max(vine,thorn*.98)+spike*.025;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(.02,.6,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),hi=smoothstep(.02,.65,((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(1)))),q=length(p),ang=atan(p.y,p.x);p*=1.0-.2*low;p+=vec2(cos(ang+1.3)*q*q*.19*low,sin(ang+1.3)*q*q*.19*low);float field=0.;for(int i=0;i<7;i++){float fi=float(i);float a=fi*.41+sin(fi*7.1)*.12+sin((iTime)*1.7+fi*8.)*.025*(.4+low)+cos((iTime)*3.1+fi)*.02*hi;vec2 z=p;float ca=cos(a),sa=sin(a);z=mat2(ca,-sa,sa,ca)*z;float sling=.008*hi*sin(z.x*27.+(iTime)*(2.5+fi*.7)+fi*4.7)+.006*low*sin(z.x*61.-(iTime)*3.5+fi);float swing=.055*sin((iTime)*(1.15+fi*.23)+fi*2.8)+.035*sin((iTime)*(2.7+fi*.41)-z.x*3.4+fi);z.y+=sling+swing;z.x+=.035*sin((iTime)*(1.7+fi*.17)+z.y*4.2+fi*1.9)+.018*cos((iTime)*3.6-z.x*2.1);field=max(field,rotline(z,(iTime)*(.012+.006*low)*(fi-3.)+a,3.15+fi*.12));}float grain=sin(p.x*120.+p.y*93.+(iTime)*.8)*.018*(.5+hi);float edge=smoothstep(.025,.0,field),ink=smoothstep(.08,.3,field+grain);vec3 bg=vec3(.18,.08,.28)+vec3(.3,.08,.38)*exp(-q*1.7)+vec3(.1,.04,.16)*low;vec3 branch=vec3(.12,.035,.2);vec3 rim=vec3(.75,.16,1.)*edge*(.5+1.15*hi);vec3 aura=vec3(.18,.03,.8)*smoothstep(.18,.0,field)*(0.3+.8*hi);vec3 spark=vec3(.1,.65,1.)*smoothstep(.014,.0,abs(field-.018))*(.25+1.8*hi);vec3 col=mix(bg,branch,ink);col+=rim+aura+spark;col+=vec3(.28,.03,.42)*field*(.55+1.6*low);col*=1.0+.42*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2)))+.18*hi;float vig=1.-smoothstep(.55,1.15,q);col*=.9+.25*vig;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat rotline(vec2 p,float a,float k){float ca=cos(a),sa=sin(a);p=mat2(ca,-sa,sa,ca)*p;float x=p.x*k;float y=p.y*k;float z=fract((y+3.0)*.5)-.5;float w=uParam_vinewidth+.018*sin(x*2.7+a);float path=.035*(uParam_thorns-1.18)*sin(x*3.+a)+(.12+.24*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3)))*sin(x*.72+a*2.1)+.045*sin(x*1.9-a);float d=abs(z-path);float tip=abs(fract(x*uParam_thorns+a*.37)-.5);float spike=max(0.,1.-tip*15.);float fling=.18*spike*(.35+.65*sin(x*6.283+a));float side=abs(z-path-fling);float thorn=smoothstep(.075,.0,side);float vine=smoothstep(w,.008,d);return max(vine,thorn*.98)+spike*.025;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 p=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(.02,.6,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),hi=smoothstep(.02,.65,((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(1)))),q=length(p),ang=atan(p.y,p.x);p*=1.0-.2*low;p+=vec2(cos(ang+1.3)*q*q*.19*low,sin(ang+1.3)*q*q*.19*low);float field=0.;for(int i=0;i<7;i++){float fi=float(i);float a=fi*uParam_fan+sin(fi*7.1)*.12+sin((iTime)*1.7+fi*8.)*.025*(.4+low)+cos((iTime)*3.1+fi)*.02*hi;vec2 z=p;float ca=cos(a),sa=sin(a);z=mat2(ca,-sa,sa,ca)*z;float sling=.008*hi*sin(z.x*27.+(iTime)*(2.5+fi*.7)+fi*4.7)+.006*low*sin(z.x*61.-(iTime)*3.5+fi);float swing=uParam_sway*sin((iTime)*(1.15+fi*.23)+fi*2.8)+.035*sin((iTime)*(2.7+fi*.41)-z.x*3.4+fi);z.y+=sling+swing;z.x+=.035*sin((iTime)*(1.7+fi*.17)+z.y*4.2+fi*1.9)+.018*cos((iTime)*3.6-z.x*2.1);field=max(field,rotline(z,(iTime)*(.012+.006*low)*(fi-3.)+a,3.15+fi*.12));}float grain=sin(p.x*120.+p.y*93.+(iTime)*.8)*.018*(.5+hi);float edge=smoothstep(.025,.0,field),ink=smoothstep(.08,.3,field+grain);vec3 bg=vec3(.18,.08,.28)+vec3(.3,.08,.38)*exp(-q*1.7)+vec3(.1,.04,.16)*low;vec3 branch=vec3(.12,.035,.2);vec3 rim=vec3(.75,.16,1.)*edge*(.5+1.15*hi);vec3 aura=vec3(.18,.03,.8)*smoothstep(.18,.0,field)*(0.3+.8*hi);vec3 spark=vec3(.1,.65,1.)*smoothstep(.014,.0,abs(field-.018))*(.25+1.8*hi);vec3 col=mix(bg,branch,ink);col+=rim+aura+spark;col+=vec3(.28,.03,.42)*field*(.55+1.6*low);col*=1.0+.42*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2)))+.18*hi;float vig=1.-smoothstep(.55,1.15,q);col*=.9+.25*vig;col=1.-exp(-1.45*max(col,vec3(0.)));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "fan",
+      "label": "Vine fan",
+      "type": "float",
+      "default": 0.41,
+      "min": 0.07,
+      "max": 1.15,
+      "step": 0.05,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Spread the seven vine layers apart or compress them into a tight fan."
+    },
+    {
+      "key": "thorns",
+      "label": "Thorn pitch",
+      "type": "float",
+      "default": 1.18,
+      "min": 0.24,
+      "max": 3.2,
+      "step": 0.1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Space the serrations far apart or pack the thorns along each vine."
+    },
+    {
+      "key": "vinewidth",
+      "label": "Vine width",
+      "type": "float",
+      "default": 0.05,
+      "min": 0.015,
+      "max": 0.19,
+      "step": 0.008,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Grow the thin vein into a thick dark band with a bright rim."
+    },
+    {
+      "key": "sway",
+      "label": "Vine sway",
+      "type": "float",
+      "default": 0.055,
+      "min": 0,
+      "max": 0.32,
+      "step": 0.01,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Increase the sideways swing of the crossing vine layers."
     }
   ],
   "signals": [
@@ -46,6 +94,12 @@
     },
     {
       "id": "audio.v2.energy",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
       "type": "scalar",
       "optional": true,
       "default": 0
@@ -89,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "fan",
+      "thorns",
+      "vinewidth",
+      "sway"
     ]
   }
 }

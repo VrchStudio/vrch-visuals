@@ -1,5 +1,9 @@
 # Amber Kaleidoscope
 
+## [1.2.0]
+
+- Shape glass panes with Ring pitch, Marble depth, Petal flare and Facet relief. Music moves the panes smoothly throughout a set.
+
 ## [1.1.0]
 
 - Adjust Zoom, Spokes, Twist and Palette with the four encoders.

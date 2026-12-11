@@ -2,10 +2,21 @@
 
 Bands of rainbow light slide across a repeating holographic pattern.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Use narrow Foil ribs and a little Crosshatch before increasing Foil crumple.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Foil ribs** — Increase the density of the main foil ribs.
+- **E2 · Crosshatch** — Etch a second family of diagonal lines across the foil.
+- **E3 · Foil crumple** — Crumple the parallel ribs into irregular bends.
+- **E4 · Ridge depth** — Split each broad band into smaller reflective grooves.
+
+Zoom remains available in Adjust.
+
+## Sound
+
+- **Low** — Bass bends the foil left and right.
+- **Mid** — Mids tilt the entire ribbed surface.
+- **High** — Treble flashes along the reflective ridges.

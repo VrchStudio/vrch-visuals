@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-brighter-gem-shimmer",
   "title": "Brighter Gem Shimmer",
-  "description": "A regular grid of small gems catches shifting flecks of color and light.",
+  "description": "Emerald and violet cuts rotate within a dark enamel grid. A moving cross of light sweeps each stone.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:7732db7923c43a9e5dbe6a561ee313a01a76aca99c633846c8472c7a01df7e2a",
-  "version": "1.0.0",
+  "content_hash": "sha256:f48c081ed5f225010c40e94cc5024f506e1dbf5b00bc003001d3a7d9a2a586c3",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

@@ -2,10 +2,21 @@
 
 Fine colored rings and spokes rotate inside a dark kaleidoscope.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Set Ring turn near zero to inspect the facets, then reverse it for counter-motion.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view.
+- **E1 · Ring facets** — Change the number of mirrored facets in each nested ring.
+- **E2 · Ring turn** — Reverse the counter-rotating rings, stop them, or spin them faster.
+- **E3 · Relief width** — Widen the glowing ridges at the heart of each jeweled ring.
+- **E4 · Facet bevel** — Warp the colored bevel and shift the jewel tones across each cut.
+
+Zoom remains available in Adjust.
+
+## Sound
+
+- **Low** — Bass speeds the outer ring and lights the central blue halo.
+- **Mid** — Mids accelerate the middle rings and brighten the jewels in their facets.
+- **High** — Highs speed the innermost ring, broaden its relief and brighten the core star.

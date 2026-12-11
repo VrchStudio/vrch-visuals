@@ -2,10 +2,21 @@
 
 Thin iridescent films fold across a dark field, picking up red and blue highlights.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Thicken the rim before moving Layer shear to see the overlaps.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pulse energy to sustain the pulse glow between beats.
+- **E1 · Film diameter** — Inflate the three membranes until their overlapping rims intersect.
+- **E2 · Film folds** — Fold each membrane into more mirrored sectors.
+- **E3 · Layer shear** — Slide the second film through the other two wet surfaces.
+- **E4 · Rim thickness** — Focus the main membrane into a sharp line or spread its iridescence into a broad bead.
+
+Zoom and the other saved controls remain available in Adjust.
+
+## Sound
+
+- **Low** — Bass squashes the membranes along their shared axis.
+- **Mid** — Mids pull the second sheet sideways.
+- **High** — Treble reveals amber tears across the film.

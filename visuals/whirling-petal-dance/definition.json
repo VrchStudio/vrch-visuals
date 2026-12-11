@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}return v;}float pet(vec2 z,float k,float w,float sz){float a=atan(z.y,z.x),d=length(z),p=abs(cos(a*k+sin(a*3.)*.16));return smoothstep(sz+w,sz-.012,pow(p,.42)*(1.+d*1.7)-d);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float low=smoothstep(.12,.8,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),hi=smoothstep(.08,.75,((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(1))));float br=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.12;uv/=br;float ang=atan(uv.y,uv.x),rad=length(uv);float warp=fb(uv*16.+vec2(t*.65,-t*.3));vec2 z=uv*(1.+warp*.045);float spin=t*.72+low*.55+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.16;mat2 rot=mat2(cos(spin),-sin(spin),sin(spin),cos(spin));vec2 dz=rot*z;float breathe=1.+sin(t*2.1)*.035+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.12;dz*=breathe;float flower=0.;flower+=pet(dz,5.,.055,.20);flower+=pet(dz,8.,.045,.255)*.9;flower+=pet(dz,13.,.035,.31)*.78;flower+=pet(dz,21.,.026,.36)*.62;flower+=pet(dz,34.,.018,.405)*.5;float rings=0.;for(int i=1;i<7;i++){float fi=float(i);float rr=.075+fi*.053+sin(fi*2.7+t*.35)*.008;rings+=smoothstep(.009,-.004,abs(rad-rr)-.014*abs(sin(ang*(fi*3.+5.)+fi)));}float folds=abs(sin(ang*18.-rad*48.+sin(ang*7.)*.4));float lace=smoothstep(.62,.98,folds)*smoothstep(.47,.06,rad)*smoothstep(.48,.12,rad);float veins=pow(max(0.,cos(ang*13.+rad*38.+sin(rad*20.)*1.8)),24.)*smoothstep(.48,.08,rad);float edge=flower*smoothstep(.47,.025,rad);float grain=n(uv*92.+vec2(t*2.,-t))*hi;float sparks=step(.84,n(floor(uv*vec2(210.,240.)+t)))*hi*smoothstep(.48,.08,rad);vec3 bg=vec3(.004,.0015,.004)+vec3(.018,.001,.012)*exp(-rad*3.);vec3 pink=vec3(1.,.015,.34),hot=vec3(1.,.22,.68);float glow=exp(-abs(rad-.29)*55.)*(.28+hi*.8);float heart=exp(-rad*42.)*(.8+low*.9);vec3 col=bg+pink*(edge*(.3+folds*.2+veins*1.7+grain*.32)+rings*.3+lace*.34+glow)+hot*(rings*.38+heart+sparks+veins*.55);col*=.86+.14*sin(fragCoord.y*1.8);col+=pink*flower*.12;float vign=smoothstep(1.2,.18,rad);col*=vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}return v;}float pet(vec2 z,float k,float w,float sz){float a=atan(z.y,z.x),d=length(z),p=abs(cos(a*k+sin(a*3.)*.16));return smoothstep(sz+w,sz-.012,pow(p,uParam_bloom)*(1.+d*1.7)-d);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float low=smoothstep(.12,.8,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),hi=smoothstep(.08,.75,((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(1))));float br=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.12;uv/=br;float ang=atan(uv.y,uv.x),rad=length(uv);float warp=fb(uv*16.+vec2(t*.65,-t*.3));vec2 z=uv*(1.+warp*.045);float spin=.34*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3))+t*uParam_turn+low*.55+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.16;mat2 rot=mat2(cos(spin),-sin(spin),sin(spin),cos(spin));float laceTurn=.85*uParam_turn*sin(7.*rad)+(uParam_winding-48.)*.04*rad;vec2 dz=rot*mat2(cos(laceTurn),-sin(laceTurn),sin(laceTurn),cos(laceTurn))*z;float breathe=1.+sin(t*2.1)*.035+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.12;dz*=breathe;float flower=0.;flower+=pet(dz,5.,.055,.20);flower+=pet(dz,8.,.045,.255)*.9;flower+=pet(dz,13.,.035,.31)*.78;flower+=pet(dz,21.,.026,.36)*.62;flower+=pet(dz,34.,.018,.405)*.5;float rings=0.;for(int i=1;i<7;i++){float fi=float(i);float rr=.075+.11*uParam_turn*sin(ang*(fi+2.)+fi)+fi*uParam_ringstep+sin(fi*2.7+t*.35)*.008;rings+=smoothstep(.009,-.004,abs(rad-rr)-.014*abs(sin(ang*(fi*3.+5.)+fi)));}float folds=abs(sin(ang*18.+3.2*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3))-rad*uParam_winding+sin(ang*7.)*.4));float lace=smoothstep(.62,.98,folds)*smoothstep(.47,.06,rad)*smoothstep(.48,.12,rad);float veins=pow(max(0.,cos(ang*13.+rad*38.+sin(rad*20.)*1.8)),24.)*smoothstep(.48,.08,rad);float edge=flower*smoothstep(.47,.025,rad);float grain=n(uv*92.+vec2(t*2.,-t))*hi;float sparks=step(.84,n(floor(uv*vec2(210.,240.)+t)))*hi*smoothstep(.48,.08,rad);vec3 bg=vec3(.004,.0015,.004)+vec3(.018,.001,.012)*exp(-rad*3.);vec3 pink=vec3(1.,.015,.34),hot=vec3(1.,.22,.68);float glow=exp(-abs(rad-.29)*55.)*(.28+hi*.8);float heart=exp(-rad*42.)*(.8+low*.9);vec3 col=bg+pink*(edge*(.3+folds*.2+veins*1.7+grain*.32)+rings*.3+lace*.95+glow)+hot*(rings*.38+heart+sparks+veins*.55);col*=.86+.14*sin(fragCoord.y*1.8);col+=pink*flower*.12;col+=hot*hi*(.3+.7*cos(rad*32.+folds))*(.45*lace+.42*flower+.50*rings);float vign=smoothstep(1.2,.18,rad);col*=vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "bloom",
+      "label": "Petal opening",
+      "type": "float",
+      "default": 0.42,
+      "min": 0.17,
+      "max": 0.95,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Change the taper and opening of every nested pink petal."
+    },
+    {
+      "key": "ringstep",
+      "label": "Ring spacing",
+      "type": "float",
+      "default": 0.053,
+      "min": 0.016,
+      "max": 0.095,
+      "step": 0.0025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Spread the six glowing hoops apart or gather them into one collar."
+    },
+    {
+      "key": "winding",
+      "label": "Lace spiral",
+      "type": "float",
+      "default": 48.0,
+      "min": 12.0,
+      "max": 102.0,
+      "step": 2.5,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Wind the lace around the petals into tighter spirals."
+    },
+    {
+      "key": "turn",
+      "label": "Flower turn",
+      "type": "float",
+      "default": 0.72,
+      "min": -1.3,
+      "max": 2.2,
+      "step": 0.1,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Reverse or speed the whirling petal layers within the luminous hoops."
     }
   ],
   "signals": [
@@ -47,6 +95,12 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -89,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "bloom",
+      "ringstep",
+      "winding",
+      "turn"
     ]
   }
 }

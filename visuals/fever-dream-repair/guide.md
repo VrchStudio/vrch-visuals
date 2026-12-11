@@ -2,10 +2,21 @@
 
 Curved bands of red and blue stretch around dark shapes and bend with the music.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. Use low Stem spacing and raise Tendril fan to open the central knot.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pulse energy to sustain the pulse glow between beats.
+- **E1 · Tendril bend** — Bend the luminous tendrils into longer lateral loops.
+- **E2 · Stem spacing** — Separate the five stems or stack them into a single bright knot.
+- **E3 · Tube width** — Grow the luminous tube casing around the central strands.
+- **E4 · Tendril fan** — Fan the five stems out in different directions.
+
+Zoom and the other saved controls remain available in Adjust.
+
+## Sound
+
+- **Low** — Bass bends the main bundle from side to side.
+- **Mid** — Mids illuminate the tube edges and gently warp the viewing field.
+- **High** — Highs scatter fine colored light and strengthen the outer aura.

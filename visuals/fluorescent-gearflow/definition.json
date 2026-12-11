@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat gear(vec2 p,float rot){float r=length(p),a=atan(p.y,p.x)+rot;float teeth=16.;float edge=.25+.035*cos(teeth*a);float body=smoothstep(.69,.67,r);float tooth=smoothstep(edge+.06,edge-.015,r);float hole=1.-smoothstep(.18,.2,r);return (body+tooth)*hole;}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.22,.56)+x*vec3(.98,1.04,.88)));}\nfloat arrow(vec2 p,float ang,float sp,float seed){p=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*p;p.x+=(iTime)*sp+seed;vec2 g=fract(p*vec2(5.2,3.4))-.5;float lane=smoothstep(.16,.12,abs(g.y));float shaft=smoothstep(.035,.012,abs(g.y))*smoothstep(.35,.28,abs(g.x));float head=max(smoothstep(.045,.012,abs(g.y-(.24-abs(g.x))*.72)),smoothstep(.045,.012,abs(g.y+(.24-abs(g.x))*.72)));float tip=smoothstep(.13,.035,length(g-vec2(.27,0.)));return lane*(shaft+head*.8+tip*.5);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec3 col=vec3(0.001,0.002,0.008);float g1=gear(uv*.92,t*.055),g2=gear(uv*1.34,-t*.072+starterPI/16.);col+=vec3(.015,.025,.05)*(g1*.9+g2*.45);col-=vec3(.025)*smoothstep(.5,.95,length(uv));\nfloat a=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2))),b=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0))));float m=0.;vec3 ac=vec3(0.);float ang[6];ang[0]=.0;ang[1]=starterPI*.5;ang[2]=starterPI*.25;ang[3]=starterPI*.75;ang[4]=-.32;ang[5]=1.18;\nfor(int i=0;i<6;i++){float z=arrow(uv,ang[i],(.12+float(i)*.018)*(1.+(starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(1))*.9),float(i)*.73);vec3 cc=pal(float(i)*.19+float(i%3)*.21);m+=z*.8;ac+=cc*z*(1.2+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*1.8);}\nfloat cross=pow(max(0.,m-1.35),2.)*7.;float burst=(.35+.65*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3))))*(0.4+a*2.);float spark=0.;for(int j=0;j<10;j++){vec2 p=uv*vec2(2.2,1.6)+vec2(float(j)*1.71,t*(.3+float(j)*.04));spark+=smoothstep(.018,.0,length(fract(p)-.5))*b*.18;}\ncol+=ac*(.7+a*.9)+pal(t*.06)*cross*burst+vec3(1.,.72,.34)*spark;float glow=exp(-length(uv)*2.2);col+=vec3(.015,.02,.06)*glow;col*=1.-.45*smoothstep(.75,1.05,length(uv));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float starterPI = 3.14159265359;\nfloat hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat gear(vec2 p,float rot){float r=length(p),a=atan(p.y,p.x)+rot;float teeth=16.;float edge=.25+.035*cos(teeth*a);float body=smoothstep(.69,.67,r);float tooth=smoothstep(edge+.06,edge-.015,r);float hole=1.-smoothstep(.18,.2,r);return (body+tooth)*hole;}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.22,.56)+x*vec3(.98,1.04,.88)));}\nfloat arrow(vec2 p,float ang,float sp,float seed){p=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*p;p.x+=(iTime)*sp*.45+.24*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1))+seed;p.y+=.14*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(4))*sin(p.x*4.+seed);p.x+=(uParam_flare-1.35)*.18*cos(p.y*9.+seed);vec2 g=fract(p*vec2(5.2,uParam_lanes))-.5;float lane=smoothstep(.16,.12,abs(g.y));float shaft=smoothstep(.035,.012,abs(g.y))*smoothstep(.35,.28,abs(g.x));float head=max(smoothstep(.045,.012,abs(g.y-(.24-abs(g.x))*uParam_heads)),smoothstep(.045,.012,abs(g.y+(.24-abs(g.x))*.72)));float tip=smoothstep(.13,.035,length(g-vec2(.27,0.)));return lane*(shaft+head*.8+tip*.5);}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec3 col=vec3(0.001,0.002,0.008);float g1=gear(uv*.92,t*.055),g2=gear(uv*1.34,-t*.072+starterPI/16.);col+=vec3(.015,.025,.05)*(g1*.9+g2*.45);col-=vec3(.025)*smoothstep(.5,.95,length(uv));\nfloat a=((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(2))),b=max((starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)),max((starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0)),(starterLevel.w > 0.5 ? starterBands1.w : vrchReadSignal(0))));float m=0.;vec3 ac=vec3(0.);float ang[6];ang[0]=.0;ang[1]=starterPI*.5;ang[2]=starterPI*.25;ang[3]=starterPI*.75;ang[4]=-.32;ang[5]=1.18;\nfor(int i=0;i<6;i++){float z=arrow(uv,ang[i]+uParam_junction*float(i)*.32,(.12+float(i)*.018),float(i)*.73);vec3 cc=pal(float(i)*.19+float(i%3)*.21);m+=z*.8;ac+=cc*z*(1.2+(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(1))*1.8);}\nac+=vec3(.64,.45,.18)*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(0))*m;ac+=vec3(1.2,.74,.16)*(starterLevel.w>.5 ? max(starterBands1.y,max(starterBands1.z,starterBands1.w)) : vrchReadSignal(0))*smoothstep(.28,1.2,m);float cross=pow(max(0.,m-uParam_flare),2.)*7.;float burst=(.35+.65*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(3))))*(0.4+a*2.);float spark=0.;for(int j=0;j<10;j++){vec2 p=uv*vec2(2.2,1.6)+vec2(float(j)*1.71,t*(.3+float(j)*.04));spark+=smoothstep(.018,.0,length(fract(p)-.5))*b*.18;}\ncol+=ac*(.7+a*.9)+pal(t*.06)*cross*burst+vec3(1.,.72,.34)*spark;float glow=exp(-length(uv)*2.2);col+=vec3(.015,.02,.06)*glow;col*=1.-.45*smoothstep(.75,1.05,length(uv));fragColor=vec4(1.-exp(-1.1*max(col,vec3(0.))),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "lanes",
+      "label": "Arrow lanes",
+      "type": "float",
+      "default": 3.4,
+      "min": 1.0,
+      "max": 10.0,
+      "step": 0.3,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Pack the crossing arrow routes into dense parallel lanes."
+    },
+    {
+      "key": "junction",
+      "label": "Junction angle",
+      "type": "float",
+      "default": 0.0,
+      "min": -0.85,
+      "max": 1.2,
+      "step": 0.08,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Rotate alternate routes so their intersections move around the gears."
+    },
+    {
+      "key": "heads",
+      "label": "Arrowheads",
+      "type": "float",
+      "default": 0.72,
+      "min": 0.16,
+      "max": 2.4,
+      "step": 0.08,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Open each arrowhead into a wide chevron or close it into the shaft."
+    },
+    {
+      "key": "flare",
+      "label": "Cross flare",
+      "type": "float",
+      "default": 1.35,
+      "min": 0.25,
+      "max": 3.5,
+      "step": 0.12,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Pick which intersections ignite, from faint overlaps to the busiest crossings."
     }
   ],
   "signals": [
@@ -53,6 +101,12 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.low",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -95,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "lanes",
+      "junction",
+      "heads",
+      "flare"
     ]
   }
 }

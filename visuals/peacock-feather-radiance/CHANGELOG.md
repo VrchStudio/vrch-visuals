@@ -1,5 +1,9 @@
 # Peacock Feather Radiance
 
+## [1.1.0]
+
+- Shape Peacock Feather Radiance live with Tail spread, Plume width, Tier spacing, and Cobalt eyes.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

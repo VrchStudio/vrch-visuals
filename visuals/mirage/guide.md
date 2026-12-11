@@ -2,10 +2,21 @@
 
 A soft, layered flower rises out of a shifting field of light.
 
-## Start
+## Play
 
-Press Play. Choose Demo rhythm to preview the response, or Mic / Line In to play to your own audio.
+Choose Demo rhythm, or select Mic / Line In for your own music. With Apparition radius wide, turn Heat refraction until the petals curl into the shell.
 
-## Controls
+## Performance controls
 
-Raise Zoom to bring the center closer, or lower it for a wider view. Raise Pattern advance to keep the pattern advancing between beats.
+- **E1 · Mirage fringes** — Fit more concentric fringes around the mirage.
+- **E2 · Petal divisions** — Divide the swirling field into additional petals.
+- **E3 · Heat refraction** — Bend and curl the petals in the rising heat.
+- **E4 · Apparition radius** — Move the blue rim across the warm petals.
+
+Zoom and the other saved controls remain available in Adjust.
+
+## Sound
+
+- **Low** — Bass shifts the concentric fringes.
+- **Mid** — Mids bring the broad blue rim into view.
+- **High** — Treble introduces ripples at the bright petal edges.

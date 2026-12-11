@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\n\nvec3 vaGrade(vec3 c, vec2 fc){\n  c = max(c, 0.0);\n  float m = max(max(c.r, c.g), c.b);\n  float k = m < 0.8 ? m : 0.8 + 0.2 * (1.0 - exp(-(m - 0.8) * 5.0));\n  c *= k / max(m, 1e-5);\n  return c + (fract(sin(dot(fc*0.00317, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * (1.6/255.0);\n}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}\n// TWO octaves, not four, inside a FORTY-EIGHT step march, not 150. The original\n// evaluated 4-octave fbm at every one of 150 steps: 600 noise lookups (2400\n// hashes) per pixel per frame. iOS WebKit's GPU watchdog killed the context and\n// the user got a black screen — 「运行不起来」. This is 96 lookups.\nfloat fb(vec2 p){return .6667*n2(p)+.3333*n2(p*2.03+vec2(8.2,3.1));}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.19,.38)+x*vec3(.92,1.12,1.34)));}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float flow=(iTime)*(1.35+1.9*((1.35 * vrchReadSignal(0))));vec3 rd=normalize(vec3(uv,1.9));\n// The ray origin is 0, so p = rd*depth and atan(p.y,p.x) is CONSTANT along the\n// ray — the original recomputed it, and length(p.xy), at every step for nothing.\nfloat ang=atan(rd.y,rd.x);float rxy=length(rd.xy);\nvec3 col=vec3(0.);float depth=0.;\nfor(int i=0;i<48;i++){float z=rd.z*depth+flow;float rr=rxy*depth;float warp=fb(vec2(ang*2.7+z*.16,z*.075))-.5;float sector=abs(fract((ang+warp*.75+z*.035)/1.0472)-.5);float ring=abs(fract(z*.115+warp*.22)-.5);float edge=smoothstep(.44,.05,sector)*smoothstep(.48,.08,ring);float tunnel=abs(rr-(.92+.18*sin(z*.21+warp*4.)));\n// Wall widened .24->.30 and the accumulation scaled 3.1x: with a third of the\n// samples the same slab is crossed by fewer steps, so a narrow wall would band.\nfloat wall=smoothstep(.30,.02,tunnel);float glow=wall*edge*(1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*2.8);float lum=glow/(1.+depth*.035);col+=pal(warp+z*.018+float(i)*.019)*lum*.22;col+=vec3(.04,.16,.3)*exp(-tunnel*18.)*.028;depth+=.132+.006*sin(float(i));}\nfloat star=pow(max(0.,1.-length(uv)*.7),7.)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)));col+=vec3(1.,.28,.06)*star*.8;float vig=1.-smoothstep(.55,1.25,length(uv));col*=vig;col+=vec3(.005,.008,.015)*(1.-vig);\n// renderer.toneMapping does NOT apply to a custom ShaderMaterial in r158, so an\n// unbounded additive col clips to white and loses hue. vaGrade is the rolloff.\nfragColor=vec4(vaGrade(col,fragCoord),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\n\nvec3 vaGrade(vec3 c, vec2 fc){\n  c = max(c, 0.0);\n  float m = max(max(c.r, c.g), c.b);\n  float k = m < 0.8 ? m : 0.8 + 0.2 * (1.0 - exp(-(m - 0.8) * 5.0));\n  c *= k / max(m, 1e-5);\n  return c + (fract(sin(dot(fc*0.00317, vec2(12.9898,78.233))) * 43758.5453) - 0.5) * (1.6/255.0);\n}\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}\n// TWO octaves, not four, inside a FORTY-EIGHT step march, not 150. The original\n// evaluated 4-octave fbm at every one of 150 steps: 600 noise lookups (2400\n// hashes) per pixel per frame. iOS WebKit's GPU watchdog killed the context and\n// the user got a black screen — 「运行不起来」. This is 96 lookups.\nfloat fb(vec2 p){return .6667*n2(p)+.3333*n2(p*2.03+vec2(8.2,3.1));}\nvec3 pal(float x){return .5+.5*cos(6.28318*(vec3(.02,.19,.38)+x*vec3(.92,1.12,1.34)));}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float flow=(iTime)*1.35+2.55*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0));vec3 rd=normalize(vec3(uv,1.9));\n// The ray origin is 0, so p = rd*depth and atan(p.y,p.x) is CONSTANT along the\n// ray — the original recomputed it, and length(p.xy), at every step for nothing.\nfloat ang=atan(rd.y,rd.x)+.38*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2));float rxy=length(rd.xy);\nvec3 col=vec3(0.);float depth=0.;\nfor(int i=0;i<48;i++){float z=rd.z*depth+flow;float rr=rxy*depth;float warp=fb(vec2(cos(ang)*2.7+z*.16,sin(ang)*2.7+z*.075))-.5;float sector=abs(fract((ang+warp*.75+z*uParam_helix)/(6.28318/max(1.,floor(uParam_panels+.5))))-.5);float ring=abs(fract(z*uParam_rings+warp*.22)-.5);float edge=smoothstep(.44,.05,sector)*smoothstep(.48,.08,ring);float tunnel=abs(rr-(.92+uParam_cavity*sin(z*.21+warp*4.)));\n// Wall widened .24->.30 and the accumulation scaled 3.1x: with a third of the\n// samples the same slab is crossed by fewer steps, so a narrow wall would band.\nfloat wall=smoothstep(.30,.02,tunnel);float glow=wall*edge*(1.+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*2.8);float lum=glow/(1.+depth*.035);col+=vec3(.11,.19,.25)*exp(-tunnel*5.)*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3))*.075;col+=pal(warp+z*.018+float(i)*.019)*lum*.22;col+=vec3(.04,.16,.3)*exp(-tunnel*18.)*.028;depth+=.132+.006*sin(float(i));}\nfloat star=pow(max(0.,1.-length(uv)*.7),7.)*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)));col+=vec3(1.,.28,.06)*star*.8;float vig=1.-smoothstep(.55,1.25,length(uv));col*=vig;col+=vec3(.005,.008,.015)*(1.-vig);\n// renderer.toneMapping does NOT apply to a custom ShaderMaterial in r158, so an\n// unbounded additive col clips to white and loses hue. vaGrade is the rolloff.\nfragColor=vec4(1.-exp(-1.2*max(col,vec3(0.))),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "panels",
+      "label": "Wall panels",
+      "type": "float",
+      "default": 6.0,
+      "min": 3.0,
+      "max": 17.0,
+      "step": 1.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Split the tunnel wall into more luminous facets."
+    },
+    {
+      "key": "rings",
+      "label": "Tunnel courses",
+      "type": "float",
+      "default": 0.115,
+      "min": 0.045,
+      "max": 0.42,
+      "step": 0.014,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Increase the density of tile courses along the tunnel."
+    },
+    {
+      "key": "helix",
+      "label": "Panel twist",
+      "type": "float",
+      "default": 0.035,
+      "min": -0.32,
+      "max": 0.37,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Wrap the longitudinal panel joints into a left- or right-handed helix."
+    },
+    {
+      "key": "cavity",
+      "label": "Wall relief",
+      "type": "float",
+      "default": 0.18,
+      "min": 0.015,
+      "max": 0.9,
+      "step": 0.035,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Push the undulating walls deeply into the tunnel cavity."
     }
   ],
   "signals": [
@@ -41,6 +89,18 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -83,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "panels",
+      "rings",
+      "helix",
+      "cavity"
     ]
   }
 }

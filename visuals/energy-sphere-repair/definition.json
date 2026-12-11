@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),z=fract(p);z=z*z*(3.-2.*z);return mix(mix(hash(i),hash(i+vec2(1.,0.)),z.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),z.x),z.y);}\nfloat fb(vec2 p){float x=0.;x+=n(p)*.55;p*=2.03;x+=n(p)*.27;p*=2.1;x+=n(p)*.13;return x;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float rad=length(uv),ang=atan(uv.y,uv.x);float field=fb(uv*3.0+vec2(t*.08,-t*.045));float breathe=1.+.18*sin(t*2.2)+.24*(uParam_kick);float core=.22*breathe;float d=rad-core;float shell=exp(-abs(d)*34.)*(.7+.5*field);float halo=exp(-rad*5.5)*.16;float rip=0.;for(int i=0;i<4;i++){float age=t-((iTime - (1.0 - clamp(uParam_wave * 0.5,0.0,1.0)) * 2.0))-float(i)*.16;float rr=max(age,0.)*.42;float width=.012+.018*max(0.,1.-age*.28);rip+=exp(-abs(rad-rr)/width)*max(0.,1.-age*.22)*step(0.,age);}float fil=sin(ang*9.+field*5.-t*1.5);float edge=exp(-abs(rad-(core+.07+field*.025))*42.)*(.65+.35*fil);float grain=pow(max(0.,n(uv*70.+t*3.)-.53),5.)*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))*5.;vec3 col=vec3(.002,.004,.009);col+=vec3(1.,.045,.006)*exp(-rad*rad/(core*core*.55))*(1.5+(uParam_kick)*.9);col+=vec3(1.,.12,.015)*shell*1.25;col+=vec3(.01,.18,1.)*(halo+edge*1.7);col+=vec3(.02,.32,1.)*rip*1.8;col+=vec3(.3,.7,1.)*grain;col+=vec3(.03,.1,.3)*field*.035;float stars=pow(max(0.,fb(uv*18.+vec2(t*.18))-.72),7.)*(.3+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))*3.);col+=vec3(.05,.3,1.)*stars;float vig=1.-smoothstep(.55,1.15,rad);fragColor=vec4(col*vig,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),z=fract(p);z=z*z*(3.-2.*z);return mix(mix(hash(i),hash(i+vec2(1.,0.)),z.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),z.x),z.y);}\nfloat fb(vec2 p){float x=0.;x+=n(p)*.55;p*=2.03;x+=n(p)*.27;p*=2.1;x+=n(p)*.13;return x;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);float rad=length(uv),ang=atan(uv.y,uv.x);float field=fb(uv*3.0+vec2(t*.08,-t*.045));float hit=(starterLevel.w>.5 ? starterLevel.y : vrchReadSignal(1));float breathe=1.+.32*hit+.4*(starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0))+.18*sin(t*2.2)+.24*(uParam_kick);float core=uParam_heart*breathe;float d=rad-core;float shell=exp(-abs(d)*34.)*(.7+.5*field);float halo=exp(-rad*5.5)*.16;float rip=0.;for(int i=0;i<4;i++){float age=t-((iTime - (1.0 - clamp(uParam_wave * 0.5,0.0,1.0)) * 2.0))-float(i)*.16;age+=.23*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3));float rr=max(age,0.)*uParam_shock;float width=uParam_wavewidth+.018*max(0.,1.-age*.28);rip+=exp(-abs(rad-rr)/width)*max(0.,1.-age*.22)*step(0.,age);}float fil=sin(ang*9.+field*5.-t*1.5);float edge=exp(-abs(rad-(core+uParam_crown+field*.025))*42.)*(.65+.35*fil);float grain=pow(max(0.,n(uv*70.+t*3.)-.53),5.)*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))*5.;vec3 col=vec3(.002,.004,.009);col+=vec3(1.,.045,.006)*exp(-rad*rad/(core*core*.55))*(1.5+(uParam_kick)*.9);col+=vec3(1.,.12,.015)*shell*1.25;col+=vec3(.01,.18,1.)*(halo+edge*(1.7+1.3*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2))));col+=vec3(.02,.32,1.)*rip*1.8;col+=vec3(.20,.48,.78)*(.15+.7*field)*exp(-rad*1.2)*(starterLevel.w>.5 ? max(starterBands1.y,max(starterBands1.z,starterBands1.w)) : vrchReadSignal(2));col+=vec3(.3,.7,1.)*grain;col+=vec3(.03,.1,.3)*field*.035;float stars=pow(max(0.,fb(uv*18.+vec2(t*.18))-.72),7.)*(.3+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))*3.);col+=vec3(.05,.3,1.)*stars;float vig=1.-smoothstep(.55,1.15,rad);fragColor=vec4(1.-exp(-1.42*col*vig),1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -53,6 +53,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Set the base level of the wave impulse effect."
+    },
+    {
+      "key": "heart",
+      "label": "Core radius",
+      "type": "float",
+      "default": 0.22,
+      "min": 0.06,
+      "max": 0.49,
+      "step": 0.015,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Expand the red nucleus inside the blue wave system."
+    },
+    {
+      "key": "shock",
+      "label": "Shock spacing",
+      "type": "float",
+      "default": 0.42,
+      "min": 0.15,
+      "max": 1.15,
+      "step": 0.035,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Separate the outward-traveling shock fronts."
+    },
+    {
+      "key": "crown",
+      "label": "Crown offset",
+      "type": "float",
+      "default": 0.07,
+      "min": 0.01,
+      "max": 0.35,
+      "step": 0.015,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Detach the blue corona from the core or draw both shells together."
+    },
+    {
+      "key": "wavewidth",
+      "label": "Wave width",
+      "type": "float",
+      "default": 0.012,
+      "min": 0.002,
+      "max": 0.105,
+      "step": 0.004,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Broaden the watery blue shockwave outlines into bands."
     }
   ],
   "signals": [
@@ -70,6 +118,12 @@
     },
     {
       "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
       "type": "scalar",
       "optional": true,
       "default": 0
@@ -146,9 +200,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom",
-      "kick",
-      "wave"
+      "heart",
+      "shock",
+      "crown",
+      "wavewidth"
     ]
   }
 }

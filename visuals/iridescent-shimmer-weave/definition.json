@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*no(p);p=p*2.03+vec2(4.7,1.8);a*=.5;}return v;}vec3 hsv(vec3 c){vec4 K=vec4(1.,.6666667,.3333333,3.);vec3 p=abs(fract(c.xxx+K.xyz)*6.-K.www);return c.z*mix(K.xxx,clamp(p-K.xxx,0.,1.),c.y);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec2 q=uv;float low=((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)));float breath=1.+.18*low+.06*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)));float ang=.22*sin(q.x*2.7)+.17*cos(q.y*3.4);q+=vec2(ang*.18,-ang*.12);vec2 w=vec2(sin(q.y*4.1+(iTime)*.8)+cos(q.x*2.7-(iTime)*.55),cos(q.x*3.6+(iTime)*.68)-sin(q.y*2.3-(iTime)*.72));q+=w*(.026+.025*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1))));float land=fb(q*2.25+vec2(sin(q.y*2.8+(iTime)*.7),cos(q.x*2.4-(iTime)*.6))*.08);float rid=fb(q*4.2+vec2(8.)+vec2(cos(q.y*5.2-(iTime)*.9),sin(q.x*4.4+(iTime)*.75))*.06);float contour=abs(fract(land*7.2+rid*.9)-.5);float edge=smoothstep(.21,.02,contour);float basin=smoothstep(.24,.72,land);vec2 g=q*vec2(145.,108.)*breath;vec2 cell=fract(g)-.5;vec2 id=floor(g);float j=hash(id);float radius=(.12+.09*edge+.055*basin)*(1.+.42*low);radius*=.82+.32*j;float d=length(cell);float dot=smoothstep(radius,radius-.035,d);float micro=smoothstep(.34,.02,abs(fract(land*13.+rid*2.1+j*.7)-.5));dot*=.56+.72*micro+.6*edge;float glow=smoothstep(.5,.08,dot)*dot;vec3 bg=vec3(.008,.004,.012);float hue=fract(land*1.25+rid*.85+(iTime)*.075+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))*.32+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.08);vec3 och=hsv(vec3(hue,.82,.72+.28*edge+.18*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))));vec3 gl=hsv(vec3(fract(hue+.16+.18*rid),.86,.62+.3*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))));vec3 col=bg+och*dot*1.55+gl*glow*1.15;float grain=(hash(fragCoord+(iTime))-.5)*.025;col+=grain;float vign=smoothstep(1.15,.18,length(uv));col*=.72+.28*vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*no(p);p=p*2.03+vec2(4.7,1.8);a*=.5;}return v;}vec3 hsv(vec3 c){vec4 K=vec4(1.,.6666667,.3333333,3.);vec3 p=abs(fract(c.xxx+K.xyz)*6.-K.www);return c.z*mix(K.xxx,clamp(p-K.xxx,0.,1.),c.y);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec2 q=uv;float low=((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)));float breath=1.+.18*low+.06*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)));float ang=.22*sin(q.x*2.7)+.17*cos(q.y*3.4);q+=vec2(ang*.18,-ang*.12);vec2 w=vec2(sin(q.y*4.1+(iTime)*.8)+cos(q.x*2.7-(iTime)*.55),cos(q.x*3.6+(iTime)*.68)-sin(q.y*2.3-(iTime)*.72));q+=w*(uParam_pleats+.025*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1))));q+=.07*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(3))*vec2(sin(q.y*8.),cos(q.x*6.));float land=fb(q*2.25+vec2(sin(q.y*2.8+(iTime)*.7),cos(q.x*2.4-(iTime)*.6))*.08);float rid=fb(q*4.2+vec2(8.)+vec2(cos(q.y*5.2-(iTime)*.9),sin(q.x*4.4+(iTime)*.75))*.06);float contour=abs(fract(land*uParam_ridges+rid*.9)-.5);float edge=smoothstep(.21,.02,contour);float basin=smoothstep(.24,.72,land);vec2 g=q*vec2(uParam_warpcount,108.)*breath;vec2 cell=fract(g)-.5;vec2 id=floor(g);float j=hash(id);float radius=(uParam_beads+.09*edge+.055*basin)*(1.+.42*low);radius*=.82+.32*j;float d=length(cell);float dot=smoothstep(radius,radius-.035,d);float micro=smoothstep(.34,.02,abs(fract(land*13.+rid*2.1+j*.7)-.5));dot*=.56+.72*micro+.6*edge;float glow=smoothstep(.5,.08,dot)*dot;vec3 bg=vec3(.008,.004,.012);float hue=fract(land*1.25+rid*.85+(iTime)*.075+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))*.32+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.08);vec3 och=hsv(vec3(hue,.82,.72+.28*edge+.18*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))));vec3 gl=hsv(vec3(fract(hue+.16+.18*rid),.86,.62+.3*((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))));vec3 col=bg+och*dot*1.55+gl*glow*1.15;float grain=(hash(fragCoord+(iTime))-.5)*.025;col+=grain+vec3(.38,.42,.59)*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(4))*edge*(.3+.7*dot);float vign=smoothstep(1.15,.18,length(uv));col*=.72+.28*vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "warpcount",
+      "label": "Warp threads",
+      "type": "float",
+      "default": 145.0,
+      "min": 40.0,
+      "max": 235.0,
+      "step": 7.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Change the horizontal pitch of the colored threads."
+    },
+    {
+      "key": "beads",
+      "label": "Stitch width",
+      "type": "float",
+      "default": 0.12,
+      "min": 0.035,
+      "max": 0.38,
+      "step": 0.015,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Open the stitches into bright beads across the cloth."
+    },
+    {
+      "key": "ridges",
+      "label": "Cloth contours",
+      "type": "float",
+      "default": 7.2,
+      "min": 2.0,
+      "max": 22.0,
+      "step": 0.8,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Add finer raised contour lines to the underlying fabric."
+    },
+    {
+      "key": "pleats",
+      "label": "Weave pleats",
+      "type": "float",
+      "default": 0.026,
+      "min": -0.24,
+      "max": 0.32,
+      "step": 0.02,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Bend the warp and weft together into loose pleats."
     }
   ],
   "signals": [
@@ -47,6 +95,18 @@
     {
       "id": "audio.v2.beat",
       "type": "trigger",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.high",
+      "type": "scalar",
       "optional": true,
       "default": 0
     },
@@ -89,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "warpcount",
+      "beads",
+      "ridges",
+      "pleats"
     ]
   }
 }

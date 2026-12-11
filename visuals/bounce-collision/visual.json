@@ -2,12 +2,12 @@
   "schema_version": 1,
   "visual_id": "user.vp-bounce-collision",
   "title": "Bounce Collision",
-  "description": "Bright shapes drift across diagonal streaks. Bass swells their halos and beat accents push the shapes apart.",
+  "description": "Turquoise and tangerine bodies slide past one another on a striped floor. Their impact halos overlap as their tracks cross.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:9d0e39f5a569241680a8c2a05225469341e032360c475ff84fb3691f95a88d8e",
-  "version": "1.0.0",
+  "content_hash": "sha256:b289e62805db4be589ba71f47915035e55378f081b9e3ec4a674de3527d0d250",
+  "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

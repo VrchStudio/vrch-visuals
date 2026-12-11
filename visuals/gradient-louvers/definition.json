@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float tri(vec2 p){return step(p.y,p.x)*step(p.y,1.-p.x);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec3 col=vec3(.002,.004,.008);vec2 z=uv*vec2(10.,6.2);vec2 id=floor(z),f=fract(z);float n=hash(id),alt=mod(id.x+id.y,2.);float phase=sin(t*8.+alt*3.14159+n*1.4);float flick=.5+.5*phase;float gx=smoothstep(.045,.0,abs(f.x-.5));float gy=smoothstep(.045,.0,abs(f.y-.5));float grid=max(gx,gy);float cyan=(.18+.82*flick)*(.35+.65*(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0)));col+=vec3(0.,.35,.42)*grid*cyan*(.5+.5*sin(t*2.4+alt*3.14159));float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(1)));float open=.5+.5*sin(t*1.45)+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.5+(starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(2))*.22;open=clamp(open*.52,0.,1.);float pulse=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.32+smoothstep(.48,.8,low)*.22;open=clamp(open+pulse,0.,1.);float gap=mix(.93,.12,open);float xx=(f.x-.5)/(gap+.001)+.5;float inside=step(0.,xx)*step(xx,1.);float tm=tri(vec2(xx,f.y));float d1=abs(f.y-xx),d2=abs(f.y-(1.-xx));float edge=smoothstep(.08,.0,d1)+smoothstep(.08,.0,d2);float mask=tm*inside;vec3 orange=mix(vec3(1.,.12,.008),vec3(.98,.42,.015),smoothstep(.12,.88,open));float shimmer=.72+.28*sin(t*7.+f.x*18.+f.y*11.+(starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0))*4.);float glow=(exp(-24.*d1)+exp(-24.*d2))*(.22+.28*shimmer);float outline=clamp(edge,0.,1.)*inside;float trace=.16+.84*(.5+.5*sin(t*5.2+(f.x+f.y)*18.));outline*=trace;float halo=(exp(-58.*min(d1,d2))+exp(-20.*min(d1,d2))*.42)*inside;float energy=1.15+.9*(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(2))+.75*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+1.1*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)));col+=orange*mask*(.45+.55*(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(2)));col+=orange*glow*(.7+.7*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.45*(starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)));col+=orange*outline*energy*shimmer;col+=orange*halo*(.7+.8*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))+.55*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.35*(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(2)));float seam=smoothstep(.025,0.,min(min(f.x,1.-f.x),min(f.y,1.-f.y)));col+=vec3(.04,.015,.002)*seam;float vign=1.-smoothstep(.62,1.15,length(uv));col*=vign;col+=vec3(0.,.012,.018)*exp(-4.*length(uv));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float tri(vec2 p){return step(p.y,p.x)*step(p.y,1.-p.x);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float t=(iTime);vec3 col=vec3(.002,.004,.008);vec2 z=uv*vec2(uParam_panes,6.2);vec2 id=floor(z),f=fract(z);float n=hash(id),alt=mod(id.x+id.y,2.);float phase=sin(t*8.+alt*3.14159+n*1.4);float flick=.5+.5*phase;float gx=smoothstep(.045,.0,abs(f.x-.5));float gy=smoothstep(.045,.0,abs(f.y-.5));float grid=max(gx,gy);float cyan=(.18+.82*flick)*(.35+.65*(starterLevel.w > 0.5 ? starterBands1.z : vrchReadSignal(0)));col+=vec3(0.,.35,.42)*grid*cyan*(.5+.5*sin(t*2.4+alt*3.14159));float low=max((starterLevel.w > 0.5 ? starterBands0.x : vrchReadSignal(1)),(starterLevel.w > 0.5 ? starterBands0.y : vrchReadSignal(1)));float open=.5+.5*sin(t*1.45)+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))*.5+(starterLevel.w > 0.5 ? starterBands0.z : vrchReadSignal(2))*.22;open=clamp(open*.52,0.,1.);float pulse=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))*.32+smoothstep(.48,.8,low)*.22;open=clamp(open+pulse,0.,1.);float gap=clamp(mix(.93,.12,open)+uParam_aperture,.04,1.65);float xx=(f.x-.5+uParam_tilt*(f.y-.5))/(gap+.001)+.5;float inside=step(0.,xx)*step(xx,1.);float flutes=sin(f.y*uParam_ribs+f.x*4.);xx+=.2*flutes;float tm=tri(vec2(xx,f.y));float d1=abs(f.y-xx),d2=abs(f.y-(1.-xx));xx+=.10*(uParam_ribs-18.)/18.*sin(f.y*uParam_ribs);float edge=smoothstep(.08,.0,d1)+smoothstep(.08,.0,d2);float mask=tm*inside;vec3 orange=mix(vec3(1.,.12,.008),vec3(.98,.42,.015),smoothstep(.12,.88,open));float shimmer=.72+.28*sin(t*7.+f.x*18.+f.y*11.+(starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0))*4.);float glow=(exp(-24.*d1)+exp(-24.*d2))*(.22+.28*shimmer);float outline=clamp(edge,0.,1.)*inside;f.x+=.2*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(0));float trace=.16+.84*(.5+.5*sin(t*5.2+(f.x+f.y)*uParam_ribs));outline*=trace;float halo=(exp(-58.*min(d1,d2))+exp(-20.*min(d1,d2))*.42)*inside;float energy=1.15+.9*(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(2))+.75*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+1.1*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)));col+=vec3(.15,.29,.34)*grid*(starterLevel.w>.5 ? max(starterBands1.y,max(starterBands1.z,starterBands1.w)) : vrchReadSignal(0));col+=orange*mask*(.45+.55*(starterLevel.w > 0.5 ? starterBands0.w : vrchReadSignal(2)));col+=orange*glow*(.7+.7*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.45*(starterLevel.w > 0.5 ? starterBands1.y : vrchReadSignal(0)));col+=orange*outline*energy*shimmer;col+=orange*halo*(.7+.8*((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(4)))+.55*((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3)))+.35*(starterLevel.w > 0.5 ? starterBands1.x : vrchReadSignal(2)));float seam=smoothstep(.025,0.,min(min(f.x,1.-f.x),min(f.y,1.-f.y)));col+=vec3(.04,.015,.002)*seam;float vign=1.-smoothstep(.62,1.15,length(uv));col*=vign;col+=vec3(0.,.012,.018)*exp(-4.*length(uv));fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "panes",
+      "label": "Louver columns",
+      "type": "float",
+      "default": 10.0,
+      "min": 3.0,
+      "max": 25.0,
+      "step": 1.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Split the wall into more columns of triangular shutters."
+    },
+    {
+      "key": "tilt",
+      "label": "Blade lean",
+      "type": "float",
+      "default": 0.0,
+      "min": -0.9,
+      "max": 1.1,
+      "step": 0.075,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Lean the orange shutter blades against the cyan grid."
+    },
+    {
+      "key": "aperture",
+      "label": "Shutter gap",
+      "type": "float",
+      "default": 0.0,
+      "min": -0.58,
+      "max": 0.8,
+      "step": 0.05,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Close each blade down to a sliver or let it fill the pane."
+    },
+    {
+      "key": "ribs",
+      "label": "Edge tracing",
+      "type": "float",
+      "default": 18.0,
+      "min": 3.0,
+      "max": 50.0,
+      "step": 1.8,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Break the lit edges into a finer sequence of traveling marks."
     }
   ],
   "signals": [
@@ -101,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "panes",
+      "tilt",
+      "aperture",
+      "ribs"
     ]
   }
 }

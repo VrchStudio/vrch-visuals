@@ -1,5 +1,9 @@
 # Audio Pulse Waves
 
+## [1.1.0]
+
+- Perform with Wave height, Line spread, Core width, Chase length; the guide describes each encoder and audio band.
+
 ## [1.0.0]
 
 - First official edition with audio input, a square cover and a playback guide.

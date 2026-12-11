@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float PI=3.14159265;float star(vec2 q,float n,float k){float a=atan(q.y,q.x),r=length(q),z=abs(cos(a*n*.5));float edge=mix(.82,1.,pow(z,5.));return r-edge*k;}float line(float d,float w){return 1.-smoothstep(0.,w,abs(d));}vec3 pal(float x){float k=mod(floor(x*6.),6.);return k<1.?vec3(.04,.32,.52):k<2.?vec3(.82,.16,.12):k<3.?vec3(.95,.62,.12):k<4.?vec3(.12,.48,.31):k<5.?vec3(.42,.16,.48):vec3(.86,.78,.55);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float tm=(iTime);float low=mix(((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0))),((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.35+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))*.65,.22);float breath=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.055+sin(tm*1.35)*.018;float rr=length(uv);vec2 p=uv*(1.+(breath-1.)*(.7+.5*rr*rr));float vign=1.-smoothstep(.55,1.02,rr);float scale=7.8;vec2 g=p*scale;vec2 q=fract(g)-.5;vec2 id=floor(g);float seed=fract(sin(dot(id,vec2(12.7,78.2)))*43758.5);float seed2=fract(sin(dot(id,vec2(41.3,19.7)))*24634.6);float rot=(seed-.5)*.35+tm*(.18+.42*seed2)+(seed2>.58?PI*.25:0.);float cs=cos(rot),sn=sin(rot);q=mat2(cs,-sn,sn,cs)*q;float n=4.+floor(seed2*4.);float side=star(q,n,.47);float outer=line(side,.035);float ring1=line(star(q,n,.34),.022);float ring2=line(star(q,n,.22),.018);float core=smoothstep(.12,0.,length(q));float rays=pow(max(0.,cos(atan(q.y,q.x)*n)),18.)*smoothstep(.52,0.,length(q));float idx=fract(seed+.37*seed2+.17*floor(id.x+id.y));vec3 col=pal(idx);vec3 ink=vec3(.008,.012,.025);float tile=smoothstep(.01,.035,.47-length(q));vec3 outc=ink+col*(tile*.72+outer*.95)+vec3(.98,.72,.22)*(ring1*.9)+vec3(.025,.16,.55)*(ring2*.85)+vec3(1.,.8,.35)*(core*.75+rays*.32);float seam=1.-smoothstep(.01,.045,min(min(fract(g.x),fract(g.y)),min(1.-fract(g.x),1.-fract(g.y))));outc*=.72+.28*seam;float glow=(outer+ring1+ring2+core+rays)*(.08+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.16+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.28);outc+=col*glow;outc*=.65+.35*vign;outc+=vec3(.008,.012,.024)*(1.-vign)*.45;fragColor=vec4(outc,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nconst float PI=3.14159265;float star(vec2 q,float n,float k){float a=atan(q.y,q.x),r=length(q),z=abs(cos(a*n*.5));float edge=mix(uParam_scallop,1.,pow(z,3.));return r-edge*k;}float line(float d,float w){return 1.-smoothstep(0.,w,abs(d));}vec3 pal(float x){float k=mod(floor(x*6.),6.);return k<1.?vec3(.04,.32,.52):k<2.?vec3(.82,.16,.12):k<3.?vec3(.95,.62,.12):k<4.?vec3(.12,.48,.31):k<5.?vec3(.42,.16,.48):vec3(.86,.78,.55);}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float tm=(iTime);float low=mix(((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0))),((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))*.35+((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(1)))*.65,.22);float breath=1.+low*.18+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.055+sin(tm*1.35)*.018;float rr=length(uv);vec2 p=uv*(1.+(breath-1.)*(.7+.5*rr*rr));float vign=1.-smoothstep(.55,1.02,rr);float scale=uParam_tiles;vec2 g=p*scale;vec2 q=fract(g)-.5;vec2 id=floor(g);float seed=fract(sin(dot(id,vec2(12.7,78.2)))*43758.5);float seed2=fract(sin(dot(id,vec2(41.3,19.7)))*24634.6);float rot=.85*(starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(4))*(seed2+.4)+(seed-.5)*.35+tm*(.18+.42*seed2)+(seed2>.58?PI*.25:0.);float cs=cos(rot),sn=sin(rot);q=mat2(cs,-sn,sn,cs)*q;float n=uParam_points+floor(seed2*4.);float side=star(q,n,.47);float outer=line(side,.035);float ring1=line(star(q,n,uParam_inlay),.04);float ring2=line(star(q,n,.22),.018);float core=smoothstep(.12,0.,length(q));float rays=pow(max(0.,cos(atan(q.y,q.x)*n)),18.)*smoothstep(.52,0.,length(q));float idx=fract(seed+.37*seed2+.17*floor(id.x+id.y));vec3 col=pal(idx);vec3 ink=vec3(.008,.012,.025);float tile=smoothstep(.01,.035,.47-length(q));vec3 outc=ink+col*(tile*.72+outer*.95)+vec3(.98,.72,.22)*(ring1*.9)+vec3(.025,.16,.55)*(ring2*.85)+vec3(1.,.8,.35)*(core*.75+rays*.32);float seam=1.-smoothstep(.01,.045,min(min(fract(g.x),fract(g.y)),min(1.-fract(g.x),1.-fract(g.y))));outc*=.72+.28*seam;float glow=(outer+ring1+ring2+core+rays)*(.08+((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))*.16+((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(2)))*.28);outc+=col*glow+vec3(.42,.32,.15)*(starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3))*(ring1+.35*tile);outc*=.65+.35*vign;outc+=vec3(.008,.012,.024)*(1.-vign)*.45;fragColor=vec4(outc,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "tiles",
+      "label": "Mosaic pitch",
+      "type": "float",
+      "default": 7.8,
+      "min": 3.0,
+      "max": 19.0,
+      "step": 0.6,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Set the number of enamel tiles across the mosaic."
+    },
+    {
+      "key": "points",
+      "label": "Star points",
+      "type": "float",
+      "default": 4.0,
+      "min": 2.0,
+      "max": 15.0,
+      "step": 1.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Carve additional points into each star motif."
+    },
+    {
+      "key": "inlay",
+      "label": "Inlay radius",
+      "type": "float",
+      "default": 0.34,
+      "min": 0.12,
+      "max": 0.6,
+      "step": 0.02,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Move the gold inlay between the central glaze and the tile rim."
+    },
+    {
+      "key": "scallop",
+      "label": "Scallop depth",
+      "type": "float",
+      "default": 0.82,
+      "min": 0.18,
+      "max": 1.12,
+      "step": 0.035,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Cut deep scallops in the stars or smooth them toward round medallions."
     }
   ],
   "signals": [
@@ -52,6 +100,12 @@
     },
     {
       "id": "audio.v2.high",
+      "type": "scalar",
+      "optional": true,
+      "default": 0
+    },
+    {
+      "id": "audio.v2.mid",
       "type": "scalar",
       "optional": true,
       "default": 0
@@ -95,7 +149,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "tiles",
+      "points",
+      "inlay",
+      "scallop"
     ]
   }
 }

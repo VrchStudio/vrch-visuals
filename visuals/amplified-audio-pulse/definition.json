@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-amplified-audio-pulse",
   "title": "Amplified Audio Pulse",
-  "description": "Thin copper rings and jade-edged diamonds overlap. Bass changes their spacing and higher notes sharpen the outlines.",
+  "description": "Copper rings, gold diamonds and jade loops slide past each other across a folded brocade.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat box(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}\nfloat dia(vec2 p,float a){p=abs(p);return (p.x+p.y-a)*.7071;}\nfloat cloud(vec2 p){p=mod(p+.5,1.)-.5;float d=9.;d=min(d,abs(length(p-vec2(-.25,.02))-.20));d=min(d,abs(length(p-vec2(.25,.02))-.20));d=min(d,abs(length(p-vec2(0.,.16))-.22));d=min(d,abs(length(p-vec2(0.,-.15))-.15));d=min(d,abs(length(p-vec2(-.12,-.08))-.12));d=min(d,abs(length(p-vec2(.12,-.08))-.12));return d;}\nfloat motif(vec2 p){vec2 a=mod(p,2.)-1.;float d=9.;d=min(d,abs(box(a,vec2(.46,.025))));d=min(d,abs(box(a,vec2(.025,.46))));d=min(d,abs(dia(a,.62)));d=min(d,abs(dia(a,.30)));d=min(d,cloud(p*.92));return d;}\nvoid starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);float low=smoothstep(0.,.72,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0))));float beat=((starterLevel.w > 0.5 ? starterLevel.y : vrchReadSignal(1)))*(.8+.8*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2))));float breath=.68+.58*low+.12*sin((iTime)*.72)*low;float pulse=.42*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+.38*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+beat;float scale=3.1+pulse;vec2 p=uv*scale;float d1=motif(p);float d2=motif(p*(.5+.05*beat)+vec2(.5));float cl=cloud(p*(1.16+.24*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+beat*.16)+vec2(.5));float g1=exp(-d1*(62.+90.*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+55.*beat));float g2=exp(-d2*(72.+110.*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+65.*beat));float gc=exp(-cl*(88.+95.*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+55.*beat));float edge=exp(-abs(d1)*(190.+230.*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+100.*beat))*(.42+.52*((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(2)))+.35*beat)+exp(-abs(d2)*(150.+170.*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))))*(.22+.36*((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(3)))+.2*beat);vec3 ink=vec3(.055,.012,.018),red=vec3(.42,.035,.018),gold=vec3(.72,.31,.045),jade=vec3(.035,.27,.24);vec3 col=ink+red*g1+gold*g2+jade*gc+vec3(.18,.055,.015)*edge;float depth=.62+.38*sin(p.x*3.1415)*sin(p.y*3.1415);col*=breath*depth*(1.+.62*beat);float vign=1.-.14*smoothstep(.45,1.05,length(uv));col*=vign;fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(0), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(2), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(3), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(1), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  // The three registers of brocade are printed in different metals.\n  vec2 fold = vec2(sin(6.0*p.y + 0.62*t), cos(5.0*p.x - 0.51*t));\n  vec2 cloth = p + uParam_weave * 0.10 * fold;\n  float light = 0.5 + 0.5 * sin(11.0 * cloth.y + t * 0.64 + 2.4 * cos(7.0 * cloth.x));\n  float breath = 3.8 - low * 1.0 + 0.12 * sin(t * 0.41);\n  vec2 grid = cloth * breath;\n  vec2 cell = abs(fract(grid + vec2(0.07 * t, -0.05 * t)) - 0.5);\n  float copper = abs(length(cell) - 0.30);\n  vec2 goldCell = abs(fract(grid + vec2(uParam_register + mid * 0.29 - 0.05 * t, 0.04 * t)) - 0.5);\n  float gold = abs(goldCell.x + goldCell.y - 0.43);\n  vec2 jadeCell = fract((cloth + vec2(0.03 * t, 0.065 * t)) * (1.3 + 2.6 * uParam_cloud)) - 0.5;\n  float cloud = abs(length(jadeCell * vec2(0.78, 1.12)) - (0.28 + 0.08 * cos(6.0 * jadeCell.x)));\n  float width = 0.014 + 0.059 * uParam_stroke;\n  vec3 color = mix(vec3(0.08,0.06,0.12), vec3(0.38,0.17,0.18), light * (0.15 + 0.33*uParam_weave));\n  color = mix(color,vec3(0.96,0.48,0.26),1.0 - smoothstep(width*0.45,width,copper));\n  color = mix(color,vec3(0.16,0.78,0.59),0.91*(1.0-smoothstep(0.025+high*0.03,0.069+high*0.10,cloud)));\n  color = mix(color,vec3(0.97,0.79,0.38),0.95*(1.0-smoothstep(width*0.40,width+beat*0.014,gold)));\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "register",
+      "label": "Layer offset",
+      "type": "float",
+      "default": 0,
+      "min": -0.6,
+      "max": 0.6,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Slide the gold diamonds horizontally past the copper grid."
+    },
+    {
+      "key": "cloud",
+      "label": "Jade spacing",
+      "type": "float",
+      "default": 1,
+      "min": 0.35,
+      "max": 2.8,
+      "step": 0.05,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Change the repeat spacing of the jade contours without moving the copper pattern."
+    },
+    {
+      "key": "stroke",
+      "label": "Line width",
+      "type": "float",
+      "default": 1,
+      "min": 0.23,
+      "max": 3,
+      "step": 0.08,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Broaden the engraved copper and gold lines into ribbons or narrow them to fine edges."
+    },
+    {
+      "key": "weave",
+      "label": "Cloth relief",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 2.4,
+      "step": 0.06,
+      "widget": "slider",
+      "group": "Pattern",
+      "description": "Deepen the alternating dark folds or flatten the motif into one lit surface."
     }
   ],
   "signals": [
@@ -77,7 +125,7 @@
       },
       "high": {
         "variant": "high",
-        "preferred_scale": 1.0
+        "preferred_scale": 1
       }
     }
   },
@@ -95,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "register",
+      "cloud",
+      "stroke",
+      "weave"
     ]
   }
 }

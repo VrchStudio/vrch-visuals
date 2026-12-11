@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec2 p=uv;float t=(iTime);float low=smoothstep(.08,.62,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),mid=smoothstep(.06,.62,((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1)))),hi=smoothstep(.05,.62,((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))),amp=smoothstep(.015,.72,((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))));float n=fbm(p*2.8+vec2(t*.025,-t*.018));float rr=length(p);float ripple=sin(rr*17.-low*rr*17.-t*.22)*(.019+.045*low);p+=normalize(p+vec2(.0001))*ripple;p+=vec2((n-.5)*(.028*mid+.022*amp),(fbm(p*3.+4.)-.5)*(.022*mid+.016*amp));float a=atan(p.y,p.x),r0=length(p);float rake=sin(r0*82.+sin(a*5.+n*3.)*1.2+t*.035+mid*sin(t*.17));float bands=smoothstep(.14,.88,abs(rake));float arc=sin(a*18.+r0*7.+n*5.)*.025;float grooves=smoothstep(.7,.97,abs(sin(r0*78.+arc+ripple*190.)));float broken=grooves*(.7+.3*sin(a*9.+n*8.));float central=exp(-r0*r0*7.);float edge=smoothstep(.94,.48,r0);float sand=.045+bands*(.29+.16*amp)+broken*(.2+.12*low)+central*.045;float grain=(noise(p*235.+t*.03)-.5)*(.05+.18*hi+.05*amp);float fine=(noise(p*510.-t*.02)-.5)*(.02+.08*hi);float shade=sand*edge+grain+fine;float vign=smoothstep(1.15,.28,r0);vec3 ink=vec3(.012,.013,.014),ash=vec3(.53,.54,.52),chalk=vec3(.88,.87,.82);float luminous=smoothstep(.3,.78,shade);vec3 col=mix(ink,ash,clamp(shade*1.85,0.,1.));col=mix(col,chalk,luminous*luminous*(.48+.18*amp));float glow=exp(-abs(rake)*(6.-2.*mid))*(.018+.045*amp+.035*mid);col+=glow*vec3(.65);col*=vign;col+=vec3(.028)*exp(-r0*r0*2.)*(.4+.6*mid+.25*amp);fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
+    "source": "vec4 starterBands0, starterBands1, starterLevel;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.03;a*=.5;}return v;}void starterImage(out vec4 fragColor, in vec2 fragCoord) {vec2 uv=(fragCoord-.5*(iResolution.xy))/min((iResolution.xy).x,(iResolution.xy).y);vec2 p=uv;float t=(iTime);float low=smoothstep(.08,.62,((starterLevel.w > 0.5 ? max(starterBands0.x,starterBands0.y) : vrchReadSignal(0)))),mid=smoothstep(.06,.62,((starterLevel.w > 0.5 ? (starterBands0.z+starterBands0.w+starterBands1.x)/3.0 : vrchReadSignal(1)))),hi=smoothstep(.05,.62,((starterLevel.w > 0.5 ? max(max(starterBands1.y,starterBands1.z),starterBands1.w) : vrchReadSignal(2)))),amp=smoothstep(.015,.72,((starterLevel.w > 0.5 ? starterLevel.x : vrchReadSignal(3))));float n=fbm(p*2.8+vec2(t*.025,-t*.018));float rr=length(p);float ripple=sin(rr*17.-low*rr*17.-t*.22)*(.019+.045*low);p+=normalize(p+vec2(.0001))*ripple;p+=vec2((n-.5)*(.028*mid+.022*amp),(fbm(p*3.+4.)-.5)*(.022*mid+.016*amp));p+=vec2(.21,-.19)*(uParam_granules-.05)*fbm(p*42.);float a=atan(p.y,p.x),r0=length(p);float rake=sin(r0*uParam_rake+sin(a*5.+n*3.)*uParam_scallop+t*.035+mid*sin(t*.17));float bands=smoothstep(.14,.88,abs(rake));float arc=sin(a*18.+r0*7.+n*5.)*.025;float grooves=smoothstep(.7,.97,abs(sin(r0*78.+arc+ripple*190.)));float broken=grooves*(.7+.3*sin(a*9.+n*8.));float central=exp(-r0*r0*7.);float edge=smoothstep(.94,.48,r0);float sand=.045+bands*(.29+.16*amp)+broken*(uParam_grooves+.12*low)+central*.045;float grain=(noise(p*235.+t*.03)-.5)*(uParam_granules+.36*hi+.05*amp);float fine=(noise(p*510.-t*.02)-.5)*(.02+.08*hi);float shade=sand*edge+grain+fine;float vign=smoothstep(1.15,.28,r0);vec3 ink=vec3(.012,.013,.014),ash=vec3(.53,.54,.52),chalk=vec3(.88,.87,.82);float luminous=smoothstep(.3,.78,shade);vec3 col=mix(ink,ash,clamp(shade*1.85,0.,1.));col=mix(col,chalk,luminous*luminous*(.48+.18*amp));float glow=exp(-abs(rake)*(6.-2.*mid))*(.018+.045*amp+.035*mid);col+=glow*vec3(.65);col*=vign;col+=vec3(.028)*exp(-r0*r0*2.)*(.4+.6*mid+.25*amp);fragColor=vec4(col,1.);}\n\nvoid mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  starterBands0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  starterBands1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  starterLevel = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  vec2 center = 0.5 * iResolution.xy;\n  starterImage(fragColor, center + (fragCoord - center) / uParam_zoom);\n  fragColor.rgb = vrchSrgbToLinear(clamp(fragColor.rgb, 0.0, 1.0));\n}"
   },
   "parameters": [
     {
@@ -29,6 +29,54 @@
       "widget": "slider",
       "group": "Motion",
       "description": "Enlarge the pattern around the center."
+    },
+    {
+      "key": "rake",
+      "label": "Rake pitch",
+      "type": "float",
+      "default": 82.0,
+      "min": 24.0,
+      "max": 158.0,
+      "step": 1.0,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Change the spacing of concentric rake marks in the sand."
+    },
+    {
+      "key": "scallop",
+      "label": "Scallop depth",
+      "type": "float",
+      "default": 1.2,
+      "min": 0.0,
+      "max": 5.0,
+      "step": 0.2,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Carve deeper scallops into each ring."
+    },
+    {
+      "key": "grooves",
+      "label": "Broken grooves",
+      "type": "float",
+      "default": 0.2,
+      "min": 0.02,
+      "max": 0.76,
+      "step": 0.025,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Raise or lower the broken marks cutting through the main ridges."
+    },
+    {
+      "key": "granules",
+      "label": "Sand grain",
+      "type": "float",
+      "default": 0.05,
+      "min": 0.02,
+      "max": 0.42,
+      "step": 0.02,
+      "widget": "slider",
+      "group": "Performance",
+      "description": "Bring coarse sand grains above the smooth chalk surface."
     }
   ],
   "signals": [
@@ -95,7 +143,10 @@
   },
   "ui": {
     "simple_parameters": [
-      "zoom"
+      "rake",
+      "scallop",
+      "grooves",
+      "granules"
     ]
   }
 }
