@@ -2,7 +2,7 @@
 
 ## [1.1.0]
 
-- Perform with Orb radius, Halo falloff, Diagonal pitch, Travel rate; the guide describes each encoder and audio band.
+- Move five enamel orbs across striped lanes and blend their circular halos with treble.
 
 ## [1.0.0]
 

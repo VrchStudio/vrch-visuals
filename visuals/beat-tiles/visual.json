@@ -2,11 +2,11 @@
   "schema_version": 1,
   "visual_id": "user.vp-beat-tiles",
   "title": "Beat Tiles",
-  "description": "Blue-violet city blocks march across a wall of neon panels. Golden windows and mint rooflines shine behind rolling shutters.",
+  "description": "Large blocks of dusk sky and stepped rooftops slide across a bank of city panels. Amber windows sit beneath mint cornices.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:0be5208c6aba9ef6d7fdc02918dfea38be279fd2463cc9efc6d05158af65a5b9",
+  "content_hash": "sha256:91a55bbb9afd15fab59cf591f578f6054461237aae3dbf654f8ce57c25884dd0",
   "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",

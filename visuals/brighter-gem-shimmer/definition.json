@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_id": "user.vp-brighter-gem-shimmer",
   "title": "Brighter Gem Shimmer",
-  "description": "Emerald and violet cuts rotate within a dark enamel grid. A moving cross of light sweeps each stone.",
+  "description": "Ruby, emerald and sapphire cuts sit in staggered gold settings on dark blue enamel. Light travels over the broad faces and flashes along the edges.",
   "runtime": {
     "abi": "vrch-mainimage",
     "abi_version": 1,
@@ -15,7 +15,7 @@
   },
   "fragment": {
     "entry_point": "mainImage",
-    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(2), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(0), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(3), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  vec2 bed = p * (uParam_pave*(0.88+0.24*low)) + vec2(0.064*t,-0.04*t);\n  vec2 cell=floor(bed), q=fract(bed)-0.5;\n  float seed=fract(sin(dot(cell,vec2(127.1,311.7)))*45572.9);\n  float angle=uParam_facet*(0.2+0.8*seed)+mid*0.86+t*0.11;\n  vec2 cut = mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*q;\n  float d = abs(cut.x)*0.71+abs(cut.y)*0.98;\n  float radius=0.09+0.48*uParam_inlay;\n  float stone=1.0-smoothstep(radius-0.030,radius+0.012,d);\n  float facet=0.5+0.5*sin(4.0*atan(cut.y,cut.x+0.000001) + 0.8*sin(0.71*t + seed*5.4));\n  vec3 enamel=mix(vec3(0.17,0.16,0.29),vec3(0.31,0.29,0.41),0.5+0.5*cos(10.0*q.x)*cos(10.0*q.y));\n  vec3 gem=mix(vec3(0.31,0.37,0.72),vec3(0.81,0.42,0.70),seed);\n  gem=mix(gem*0.65,vec3(0.43,0.92,0.86),facet);\n  float flare = exp(-min(abs(cut.x+0.17*sin(t+seed)+0.18*beat),abs(cut.y-0.19*cos(0.68*t+seed)))*uParam_sparkline);\n  vec3 color=mix(enamel,gem,stone);\n  color=mix(color,vec3(0.98,0.85,0.94),flare*(0.16+0.32*stone+0.40*high+0.06*beat));\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
+    "source": "void mainImage(out vec4 fragColor, in vec2 fragCoord) {\n  vec4 b0 = vrchSampleSignalTexture(0, vec2(1.0/6.0, 0.5));\n  vec4 b1 = vrchSampleSignalTexture(0, vec2(0.5, 0.5));\n  vec4 levels = vrchSampleSignalTexture(0, vec2(5.0/6.0, 0.5));\n  float low = clamp(levels.w > 0.5 ? 0.5*(b0.x+b0.y) : vrchReadSignal(2), 0.0, 1.0);\n  float mid = clamp(levels.w > 0.5 ? (b0.z+b0.w+b1.x)/3.0 : vrchReadSignal(0), 0.0, 1.0);\n  float high = clamp(levels.w > 0.5 ? (b1.y+b1.z+b1.w)/3.0 : vrchReadSignal(1), 0.0, 1.0);\n  float beat = clamp(levels.w > 0.5 ? levels.y : vrchReadSignal(3), 0.0, 1.0);\n  vec2 p = (fragCoord - 0.5*iResolution.xy) / (min(iResolution.x, iResolution.y)*uParam_zoom);\n  float t = iTime;\n  float spacing = (0.96+uParam_pave*0.142)*(0.83+0.39*low);\n  vec2 bed = p*spacing+vec2(0.037*t,-0.026*t);\n  bed.x += mod(floor(bed.y),2.0)*0.5;\n  vec2 cell=floor(bed),q=fract(bed)-0.5;\n  float seed=fract(sin(dot(cell,vec2(127.1,311.7)))*45572.9);\n  float angle=0.23+uParam_facet*(0.48+0.45*seed)+1.33*mid+0.07*t;\n  vec2 v=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*q;\n  float fit=0.13+0.24*sqrt(uParam_inlay/1.2);\n  vec2 cut=v/vec2(fit,fit*1.29);\n  vec2 ac=abs(cut);\n  float stoneD=max(max(ac.x,ac.y),0.69*(ac.x+ac.y));\n  float outside=1.0-smoothstep(1.08,1.15,stoneD);\n  float stone=1.0-smoothstep(0.975,1.025,stoneD);\n  float table=1.0-smoothstep(0.52,0.69,stoneD);\n  vec3 metal=mix(vec3(0.07,0.115,0.17),vec3(0.15,0.235,0.31),0.5+0.5*cos(2.2*(bed.x-bed.y)));\n  vec3 color=mix(metal,mix(vec3(0.39,0.24,0.13),vec3(0.99,0.78,0.45),smoothstep(-0.50,0.50,v.y-v.x)),outside);\n  vec3 base=seed<0.37 ? vec3(0.88,0.12,0.35) : (seed<0.71 ? vec3(0.04,0.77,0.58) : vec3(0.17,0.49,0.98));\n  float face=ac.x>ac.y ? (cut.x>0.0 ? 0.29 : 0.82) : (cut.y>0.0 ? 1.0 : 0.43);\n  float bisect=smoothstep(0.13,0.36,abs(ac.x-ac.y));\n  vec3 bezel=base*(0.41+0.62*face)+vec3(0.27,0.21,0.19)*face*bisect;\n  vec3 center=base*(0.56+0.28*smoothstep(-0.7,0.7,cut.x-cut.y));\n  color=mix(color,mix(bezel,center,table),stone);\n  vec2 crossPos = cut-vec2(0.42*sin(0.83*t+seed*7.0)+0.28*beat,0.46*cos(0.75*t+seed*4.0));\n  float axis=min(abs(crossPos.x),abs(crossPos.y));\n  float spread=(32.0-uParam_sparkline)/30.0;\n  float width=0.018+0.58*spread*spread;\n  float glint=(1.0-smoothstep(0.16*width,1.8*width,axis))*exp(-0.59*length(crossPos));\n  float polish=0.5+0.5*cos(cut.x*3.2-cut.y*2.0-0.82*t-seed*5.0);\n  vec3 flash=vec3(1.0,0.96,0.83);\n  color=mix(color,flash,stone*0.77*sqrt(high)*polish);\n  float edgeFade=1.0-smoothstep(0.90,1.34,stoneD);\n  float open=0.36+0.47*spread+0.16*sqrt(high);\n  color=mix(color,flash,glint*edgeFade*open);\n  fragColor = vec4(vrchSrgbToLinear(clamp(color, 0.0, 1.0)), 1.0);\n}\n"
   },
   "parameters": [
     {
@@ -70,7 +70,7 @@
       "key": "sparkline",
       "label": "Flare width",
       "type": "float",
-      "default": 9,
+      "default": 15,
       "min": 2,
       "max": 32,
       "step": 0.9,

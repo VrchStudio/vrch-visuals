@@ -2,7 +2,7 @@
 
 ## [1.1.0]
 
-- Perform with Pave spacing, Facet angle, Stone fill, Flare width; the guide describes each encoder and audio band.
+- Shape the size, cut and moving cross reflections of ruby, emerald and sapphire stones.
 
 ## [1.0.0]
 

@@ -1,22 +1,22 @@
 # Brighter Gem Shimmer
 
-Emerald and violet cuts rotate within a dark enamel grid. A moving cross of light sweeps each stone.
+Ruby, emerald and sapphire cuts sit in staggered gold settings on dark blue enamel. Light travels over the broad faces and flashes along the edges.
 
 ## Play
 
-Set large stones first. Turn Facet angle to expose a turquoise face, then grow the inlays and narrow the flares for crisp gem edges.
+Start with widely spaced stones. Turn their facets slowly, open the inlays, then adjust the cross reflections until the flat tables and sloping cut faces are easy to distinguish.
 
 ## Performance controls
 
-- **E1 · Pave spacing** — Lay out a few large stones or many small settings across the surface.
-- **E2 · Facet angle** — Turn the edges and facets of individual stones through different orientations.
-- **E3 · Stone fill** — Grow the colored stones from tiny cuts into broad inlays that fill most of their settings.
-- **E4 · Flare width** — Spread soft cross flares over the stones or pull them into narrow, sharp streaks.
+- **E1 · Pave spacing** — Space a few large jewels across the stage or pave it with many smaller ones.
+- **E2 · Facet angle** — Turn each elongated cut and its angled crown faces within the staggered bed.
+- **E3 · Stone fill** — Expand the gold-set stones across the dark enamel ground.
+- **E4 · Flare width** — Spread the traveling reflections into broad crosses that spill past the gold rim, or tighten them into thin strokes on the facets.
 
 ## Sound
 
-- **Low** — Bass packs the stone grid more closely.
-- **Mid** — Midrange turns the cut faces against their square settings.
-- **High** — Treble strengthens the traveling cross reflections. Beats nudge one arm of the cross across the cut.
+- **Low** — Bass packs the rows closer, bringing more stones into the frame.
+- **Mid** — Midrange turns the elongated cuts and their light and dark facets within their settings.
+- **High** — Treble sweeps pale light across the colored tables and brings out the moving cross reflections.
 
 Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains in Adjust for framing the stage.

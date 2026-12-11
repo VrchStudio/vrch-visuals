@@ -2,7 +2,7 @@
 
 ## [1.1.0]
 
-- Perform with Panel columns, Tower height, Horizon, Shutter depth; the guide describes each encoder and audio band.
+- Play broad skyline panels with alternating roof heights, amber window bays and sweeping shutter shadows.
 
 ## [1.0.0]
 

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "visual_id": "user.vp-brighter-gem-shimmer",
   "title": "Brighter Gem Shimmer",
-  "description": "Emerald and violet cuts rotate within a dark enamel grid. A moving cross of light sweeps each stone.",
+  "description": "Ruby, emerald and sapphire cuts sit in staggered gold settings on dark blue enamel. Light travels over the broad faces and flashes along the edges.",
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:f48c081ed5f225010c40e94cc5024f506e1dbf5b00bc003001d3a7d9a2a586c3",
+  "content_hash": "sha256:58295be841382a64fc67be2aaa83d31bbfb2d3c6f96c6bb4d22445125d8e9f5b",
   "version": "1.1.0",
   "provenance": {
     "kind": "ai-derived",
