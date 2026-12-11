@@ -16,7 +16,7 @@ Adjust columns and horizon to frame a panel. Move Tower height off its starting 
 ## Sound
 
 - **Low** — A bass peak or detected beat advances the shutter and briefly lights the center.
-- **Mid** — At the source setting mids leave the geometry alone. Move Tower height off center to let mids move the rooflines.
+- **Mid** — At the source setting mids leave the geometry alone. Move Tower height off center to let mids shift the rooflines and light the pink faces of the towers.
 - **High** — The original adds a faint blue wash. Move Shutter depth to hear treble pick out the violet windows.
 
 Choose Demo rhythm to rehearse or Mic / Line In for a live source. Zoom remains available in Adjust.
