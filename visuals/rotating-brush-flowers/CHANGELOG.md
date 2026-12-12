@@ -1,5 +1,9 @@
 # Rotating Brush Flowers
 
+## [1.1.3]
+
+- Make width and cream coverage increase clockwise and clarify displaced petals.
+
 ## [1.1.2]
 
 - Reuse the petal brush stroke across each flower to reduce drawing time.

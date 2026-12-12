@@ -1,5 +1,9 @@
 # Amplified Audio Pulse
 
+## [1.1.2]
+
+- Clarify Jade density and keep the finest embroidery visible.
+
 ## [1.1.1]
 
 - Restore the original artwork and its audio response at the default controls.

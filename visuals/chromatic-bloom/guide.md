@@ -4,9 +4,7 @@ A red corolla opens around a dark center, surrounded by a halo and eye-shaped or
 
 ## Play
 
-The four default control positions reproduce the starting arrangement of the original artwork.
-
-Bring the outer halo toward the corolla. Change the petal count, then gather the inner rings into a tight cluster.
+Pull the halo inward until it crosses the petals, then open Ring spacing to separate the three bright bands. The halo brightens on both sides of its starting position.
 
 ## Performance controls
 

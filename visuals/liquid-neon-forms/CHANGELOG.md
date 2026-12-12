@@ -1,5 +1,9 @@
 # Liquid Neon Forms
 
+## [1.1.3]
+
+- Keep the bright plasma from washing out and explain the treble response.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

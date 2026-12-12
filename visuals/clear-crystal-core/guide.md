@@ -4,9 +4,7 @@ An icy tower and orbiting shards stand against a horizontal aurora.
 
 ## Play
 
-The four default control positions reproduce the starting arrangement of the original artwork.
-
-Open Shard orbit first. Broaden the bevel and reduce Facet etching to make large readable faces.
+Start with broad glass faces by turning Facet etching down. Push Shard orbit outward and turn the etching up to split the reflections into fine, close lines.
 
 ## Performance controls
 
@@ -18,7 +16,7 @@ Open Shard orbit first. Broaden the bevel and reduce Facet etching to make large
 ## Sound
 
 - **Low** — Bass makes the icy tower and its shards breathe brighter.
-- **Mid** — Midrange lifts the horizontal aurora behind the crystal.
+- **Mid** — The aurora stays nearly still under a sustained midrange tone. Use Shard orbit to move the ice across it.
 - **High** — Treble lights the reflective facets and sparks at the tower and the orbiting shards.
 
 Use Demo rhythm to rehearse, or select Mic / Line In to perform with your audio.

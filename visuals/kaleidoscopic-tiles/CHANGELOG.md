@@ -1,5 +1,9 @@
 # Kaleidoscopic Tiles
 
+## [1.1.3]
+
+- Strengthen small slant gestures and show treble on the diamond faces.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

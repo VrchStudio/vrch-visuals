@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Play the four controls
 
 - **Low** — Bass crosses a gate to launch an outward pulse; the pulse then decays even if the note sustains.
 - **Mid** — Mids swell the wheel, rotate its rays and lift the surrounding aura.
-- **High** — Treble increases the fine grain in the wheel.
+- **High** — The original fine grain is very faint. Turn Ray ripples to let treble illuminate the moving rays and orbit in icy blue.

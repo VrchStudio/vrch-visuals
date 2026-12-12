@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Refine the controls and sound guidance for 31 visuals, including Fluorescent Gearflow and Three-D Floral Depth.
+
+## [1.4.6]
+
 - Reduce GPU load in Rotating Brush Flowers, Clear Crystal Core and Crimson Thorn Slime.
 
 ## [1.4.5]

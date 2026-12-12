@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — A bass threshold crossing launches a shock wave. Sustained bass swells the red core.
 - **Mid** — The original sphere has no independent midrange input. Move Crown offset away from its starting position to let this band pull crown offset toward its starting shape as this frequency range gets louder.
-- **High** — Treble lights a fine scattering of stars and grain around the nucleus.
+- **High** — At the starting position the star grain is almost imperceptible. Turn Wave width to let treble light the shell edges in cyan.

@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Play the four controls
 
 - **Low** — Bass changes the spacing of the diamond courses with a gradual attack.
 - **Mid** — Midrange changes the number of mirror wedges when its smoothed level crosses a threshold.
-- **High** — Treble flickers gently across the center of the tiles.
+- **High** — At first the tint is barely visible. Move Diamond inlay to light the tile faces amber on high notes.

@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.3]
+
+- Make stroke direction readable and shorten the rotary travel for the hatching controls.
+
 ## [1.1.2]
 
 - Draw wax grain only within visible strokes.

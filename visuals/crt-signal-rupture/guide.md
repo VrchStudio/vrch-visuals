@@ -17,7 +17,7 @@ Turn Glass curvature clockwise to curve the edges of the tube, then push Sync di
 
 ## Sound
 
-- **Low** — Bass bows the raster outward and can trigger a fading flash.
+- **Low** — Bass alone barely disturbs the snow at the starting position. Turn Glass curvature to reveal bowed phosphor bars that brighten with the bass.
 - **Mid** — The original has no independent midrange mapping. Move Sync displacement away from its default to let mids pull the damaged rows sideways.
 - **High** — Treble brightens the fine snow between the scan lines.
 

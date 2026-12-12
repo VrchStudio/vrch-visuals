@@ -9,7 +9,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Lower Mosaic blo
 ## Performance controls
 
 - **E1 · Shard spread** — Pull the mirrored shard clusters apart along their horizontal axis.
-- **E2 · Fracture rim** — Expand the glowing rims around each broken fold.
+- **E2 · Rim width** — Turn up to thicken the light on the folded edges without moving their center lines.
 - **E3 · Mosaic blocks** — Break the image into broad digital blocks or restore fine shard edges.
 - **E4 · RGB tear** — Pull apart the red and blue copies of each shard and reverse their order.
 

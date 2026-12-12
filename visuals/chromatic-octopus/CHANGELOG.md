@@ -1,5 +1,9 @@
 # Chromatic Octopus
 
+## [1.1.3]
+
+- Narrow the luminous wake along with the core of the ink jet.
+
 ## [1.1.2]
 
 - Keep bright tentacles detailed and simplify the faint tails of their glow.

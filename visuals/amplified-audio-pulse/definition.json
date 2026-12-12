@@ -44,7 +44,7 @@
     },
     {
       "key": "cloud",
-      "label": "Jade spacing",
+      "label": "Jade density",
       "type": "float",
       "default": 1,
       "min": 0.35,
@@ -52,16 +52,16 @@
       "step": 0.05,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Change the spacing of the intertwined cloud-loop outlines."
+      "description": "Turn up to pack more small jade loops into each gold motif. Turn down to open broad curves."
     },
     {
       "key": "stroke",
       "label": "Line width",
       "type": "float",
       "default": 1,
-      "min": 0.23,
+      "min": 0.52,
       "max": 3,
-      "step": 0.18,
+      "step": 0.12,
       "widget": "slider",
       "group": "Pattern",
       "description": "Broaden the luminous outlines of the two motif layers."

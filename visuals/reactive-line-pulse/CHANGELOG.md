@@ -1,5 +1,9 @@
 # Reactive Line Pulse
 
+## [1.1.3]
+
+- Straighten the main filament as its wave height falls.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

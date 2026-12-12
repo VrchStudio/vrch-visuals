@@ -1,5 +1,9 @@
 # Iridescent Film Geometry
 
+## [1.1.2]
+
+- Turn clockwise for wider rims and bring out their high-frequency glints.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — The original foil has no independent bass-band input; loudness raises the glow. Move Foil crumple away from its starting position to let this band pull foil crumple toward its starting shape as this frequency range gets louder.
 - **Mid** — Mids tilt the foil and shift its interference bands.
-- **High** — Treble lights fine ridges inside the interference pattern.
+- **High** — The original highlights are faint. Move Ridge depth away from its starting point for a blue-white flash across the raised ridges.

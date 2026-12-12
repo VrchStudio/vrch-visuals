@@ -1,5 +1,9 @@
 # More Blooming Flowers
 
+## [1.1.3]
+
+- Separate bouquet placement from the weight of the background stripes.
+
 ## [1.1.2]
 
 - Use petal symmetry and bound the spark halos to reduce drawing work.

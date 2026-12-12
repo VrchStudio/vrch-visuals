@@ -1,5 +1,9 @@
 # Energy Sphere Repair
 
+## [1.1.2]
+
+- Bring treble onto the shell edges when adjusting Wave width.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

@@ -1,5 +1,9 @@
 # Neon Pulse Mandala
 
+## [1.1.2]
+
+- Make the orbit easier to move and reveal treble along the rippled rays.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

@@ -1,5 +1,9 @@
 # Datamosh Street
 
+## [1.1.3]
+
+- Separate the controls for strip density, block movement and color registration.
+
 ## [1.1.2]
 
 - Skip hidden windows, unused colour offsets and road traffic outside the street.

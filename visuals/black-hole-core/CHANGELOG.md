@@ -1,5 +1,9 @@
 # Black Hole Core
 
+## [1.1.2]
+
+- Bring out the dust ridges near the starting position and clarify midrange motion.
+
 ## [1.1.1]
 
 - Restore the original artwork and its audio response at the default controls.

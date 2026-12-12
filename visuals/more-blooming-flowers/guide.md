@@ -4,14 +4,14 @@ Small blossoms drift along luminous curves amid broad pools of warm color.
 
 ## Play
 
-Choose Demo rhythm, or select Mic / Line In for your own music. Tilt Ribbon direction behind a wide Corolla spread for a layered poster composition.
+Pull the bouquet together with Bouquet spread. Widen the ribbons behind it, then tilt them across the sun.
 
 ## Performance controls
 
-- **E1 · Corolla spread** — Open the ring of petals around each flower center.
+- **E1 · Bouquet spread** — Move the outer flowers apart or bring them together around the central bloom.
 - **E2 · Ribbon direction** — Tilt the three colored ribbons behind the bouquet.
 - **E3 · Sun position** — Move the orange sun and its orbit across the flowers.
-- **E4 · Petal breadth** — Fill the outlines with broad overlapping petals or separate them into small buds.
+- **E4 · Ribbon width** — Turn up to fill the gaps between the three ribbons and down to draw narrow stripes.
 
 Zoom and the other saved controls remain available in Adjust.
 
