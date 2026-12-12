@@ -1,5 +1,9 @@
 # Vivid Neon Forms
 
+## [1.1.3]
+
+- Skip distant polygons while keeping the full detail of moving edges and highlights.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

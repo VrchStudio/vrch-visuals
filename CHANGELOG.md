@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Reduce drawing work for Vivid Neon Forms, Rotating Center Flower, Audio Reactive Pulse and Reactive Pulse.
+
+## [1.4.2]
+
 - Fix Pages catalog imports for twelve Other visuals while preserving their appearance.
 
 ## [1.4.1]

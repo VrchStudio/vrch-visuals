@@ -1,5 +1,9 @@
 # Reactive Pulse
 
+## [1.1.2]
+
+- Draw the radial light pattern using two repeating profiles to reduce GPU load.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
