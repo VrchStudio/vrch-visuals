@@ -1,5 +1,9 @@
 # Audio Pulse Waves
 
+## [1.1.2]
+
+- Share wave positions across each column and use fewer background particles.
+
 ## [1.1.1]
 
 - Restore the original artwork and its audio response at the default controls.
