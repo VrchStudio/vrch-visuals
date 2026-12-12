@@ -1,5 +1,9 @@
 # Rotating Brush Flowers
 
+## [1.1.2]
+
+- Reuse the petal brush stroke across each flower to reduce drawing time.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

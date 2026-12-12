@@ -1,5 +1,9 @@
 # Clear Crystal Core
 
+## [1.1.2]
+
+- Reuse crystal directions and skip distant glows for smoother playback.
+
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.

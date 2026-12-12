@@ -1,5 +1,9 @@
 # Crimson Thorn Slime
 
+## [1.1.2]
+
+- Simplify the distant haze and reduce the cost of drawing spots and thorns.
+
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.
