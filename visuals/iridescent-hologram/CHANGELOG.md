@@ -1,5 +1,9 @@
 # Iridescent Hologram
 
+## [1.1.2]
+
+- Give the foil ridges a distinct treble flash when adjusting Ridge depth.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

@@ -1,5 +1,9 @@
 # Crimson Thorn Slime
 
+## [1.1.3]
+
+- Bring out the changing thorn tips and let bass accent their new silhouettes.
+
 ## [1.1.2]
 
 - Simplify the distant haze and reduce the cost of drawing spots and thorns.

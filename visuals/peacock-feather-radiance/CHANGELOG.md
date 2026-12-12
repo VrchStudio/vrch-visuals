@@ -1,5 +1,9 @@
 # Peacock Feather Radiance
 
+## [1.1.4]
+
+- Open the entire tail horizontally and bring out treble on the feather eyes.
+
 ## [1.1.3]
 
 - Skip distant feathers while preserving the outlines and moving eye patterns.

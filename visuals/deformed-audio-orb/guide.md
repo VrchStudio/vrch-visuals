@@ -4,12 +4,12 @@ Black and white rays spread from a distorted center. Bass changes the shape of t
 
 ## Play
 
-Choose Demo rhythm, or select Mic / Line In for your own music. Raise Orb body first for a readable silhouette, then extend Spine length to reveal the flutes.
+Raise Orb body to reveal a solid center. Turn Spine taper down for broad black ridges, then up to cut fine needles into the white gaps. Sweep Flute depth to bend the rows.
 
 ## Performance controls
 
 - **E1 · Spine rows** — Change how many ridges of spines circle the orb.
-- **E2 · Spine length** — Extend the heavy ridges into sharp protrusions or draw them back into the shell.
+- **E2 · Spine taper** — Turn up to taper the heavy spines into narrow needles. Turn down to fill the gaps with broad ridges.
 - **E3 · Flute depth** — Bend the spine rows across latitudes into deep flutes.
 - **E4 · Orb body** — Expand the solid core beneath the spikes.
 

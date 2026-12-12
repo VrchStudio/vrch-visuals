@@ -1,5 +1,9 @@
 # Soap Wool Formation
 
+## [1.1.3]
+
+- Use bass to swell the soap and midrange to light its textured rim while playing.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

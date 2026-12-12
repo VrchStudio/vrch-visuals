@@ -17,7 +17,7 @@ Spread the stalks until their silhouette is easy to see. Raise Barb reach, then 
 
 ## Sound
 
-- **Low** — Bass strengthens the thorn highlights and makes hits pulse through the stalks.
+- **Low** — At the starting setting, hits make the membrane pulse. Turn Barb reach to let sustained bass light up the barbs.
 - **Mid** — Midrange lifts the translucent slime between the stems.
 - **High** — Treble catches the fine wet highlights on the membrane.
 

@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — The original follows beat and overall level here, with no independent bass-band input. Move Tendril bend away from its starting position to let this band pull tendril bend toward its starting shape as this frequency range gets louder.
 - **Mid** — Mids alter the tendril field.
-- **High** — Treble accents the fine detail around the field.
+- **High** — Treble only tints the grain very faintly at first. Turn Tube width to let it illuminate the colored grain around the coils.

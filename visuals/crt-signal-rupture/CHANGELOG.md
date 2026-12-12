@@ -1,5 +1,9 @@
 # CRT Signal Rupture
 
+## [1.2.1]
+
+- Reveal the curved scan lines and their bass response as the glass bends.
+
 ## [1.2.0]
 
 - Restore the original default picture and sound response while keeping four live controls.

@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.2]
+
+- Give the second knob direct control of spine taper across quiet and loud passages.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

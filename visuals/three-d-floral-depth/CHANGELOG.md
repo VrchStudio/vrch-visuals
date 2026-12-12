@@ -1,5 +1,9 @@
 # Three-D Floral Depth
 
+## [1.1.2]
+
+- Move the bloom across the screen separately from opening its petals.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

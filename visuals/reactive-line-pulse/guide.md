@@ -8,7 +8,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Set Clay grain f
 
 ## Performance controls
 
-- **E1 · Filament swell** — Set the wave height of the cyan filament across the clay.
+- **E1 · Filament swell** — Raise the wave height of the main filament. Turn down to straighten it.
 - **E2 · Wire folds** — Increase the number of crests in the main cyan wire.
 - **E3 · Clay grain** — Set the scale of the brown sediment behind the wires.
 - **E4 · Ember seam** — Fade the ember counterline into the clay, or spread its orange light into the surrounding sediment.
@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Play the four controls
 
 - **Low** — Bass energizes the electric seam and thickens the filament response.
 - **Mid** — Middle bands bring up the cyan line and its surround.
-- **High** — Treble brightens the fine secondary filaments and the electric edges.
+- **High** — Treble lights up the cyan grain across the background as well as the thin electrical filaments.

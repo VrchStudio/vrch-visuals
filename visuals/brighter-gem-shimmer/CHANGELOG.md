@@ -1,5 +1,9 @@
 # Brighter Gem Shimmer
 
+## [1.1.2]
+
+- Clarify Gem density, turn the facets together and avoid washing out the inlays.
+
 ## [1.1.1]
 
 - Restore the original artwork and its audio response at the default controls.

@@ -4,12 +4,12 @@ A glowing flower changes its petal shape with the music. With hand tracking acti
 
 ## Play
 
-Choose Demo rhythm, or select Mic / Line In for your own music. Raise Depth haze for a larger sense of depth, then narrow Petal relief to separate the overlapping outlines.
+Move Bloom position to place the flower off center, then open Corolla radius until the bright outer petals brush the edge of the frame.
 
 ## Performance controls
 
 - **E1 · Corolla radius** — Change the radius of both overlapping flower outlines.
-- **E2 · Petal relief** — Thicken the raised petals or narrow them into fine edges.
+- **E2 · Bloom position** — Slide the center of the flower from the left side of the frame to the right without changing the petal radius.
 - **E3 · Petal count** — Add or subtract petal folds. Above and below center, the outline bends along raised radial creases.
 - **E4 · Depth haze** — Bring the floating pink, blue and amber lights forward from the backdrop.
 

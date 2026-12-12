@@ -1,5 +1,9 @@
 # Laser Contours
 
+## [1.1.2]
+
+- Catch and position the scan anywhere in the frame without wrapping.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

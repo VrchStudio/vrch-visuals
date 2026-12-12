@@ -1,5 +1,9 @@
 # Clear Crystal Core
 
+## [1.1.3]
+
+- Link the etching on the tower and its shards and give each turn more range.
+
 ## [1.1.2]
 
 - Reuse crystal directions and skip distant glows for smoother playback.

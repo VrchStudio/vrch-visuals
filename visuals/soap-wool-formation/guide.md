@@ -19,6 +19,6 @@ Zoom remains available in Adjust.
 
 The four starting positions reproduce the source artwork. Play the four controls to change its geometry and detail.
 
-- **Low** — Strong bass expands the soap and fleece pulse.
-- **Mid** — Mids widen the blending edge and add a soft background haze.
+- **Low** — The starting pulse is faint. Turn Soap radius to make bass swell the ball outwards.
+- **Mid** — At the original settings there is almost no visible midrange change. Turn Fleece texture for a violet glow along the woolly edge.
 - **High** — Treble adds fiber shimmer, blue soap highlights and foam flecks.

@@ -1,5 +1,9 @@
 # Fever Dream Repair
 
+## [1.1.2]
+
+- Expose the treble grain while performing with Tube width.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

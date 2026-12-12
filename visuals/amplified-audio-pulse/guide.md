@@ -4,12 +4,12 @@ Red, gold and jade outlines interlock over a dark embroidered ground.
 
 ## Play
 
-Align the two motif layers, spread out the jade loops, and thicken the embroidery to bring its forms forward.
+Turn Jade density down for wide loops. Thicken the gold lines, then slide them across the red layer with Layer offset.
 
 ## Performance controls
 
 - **E1 · Layer offset** — Slide the secondary gold motif horizontally across the red layer.
-- **E2 · Jade spacing** — Change the spacing of the intertwined cloud-loop outlines.
+- **E2 · Jade density** — Turn up to pack more small jade loops into each gold motif. Turn down to open broad curves.
 - **E3 · Line width** — Broaden the luminous outlines of the two motif layers.
 - **E4 · Cloth relief** — Turn left or right from the flat setting to roll the woven grid in opposite directions.
 

@@ -1,5 +1,9 @@
 # Mirage
 
+## [1.1.3]
+
+- Curl the petals progressively around the center while keeping their edges continuous.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

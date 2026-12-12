@@ -1,5 +1,9 @@
 # Chromatic Bloom
 
+## [1.1.2]
+
+- Make halo movement and ring spacing visible against the petals.
+
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.

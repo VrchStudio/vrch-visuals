@@ -1,5 +1,9 @@
 # Nested Kaleidoscope
 
+## [1.1.2]
+
+- Reveal the count of mirrored sectors and the sweep of spinning spokes.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

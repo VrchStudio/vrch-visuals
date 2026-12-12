@@ -4,11 +4,11 @@ Tiny colored dots trace rippling contour lines like a finely woven textile.
 
 ## Play
 
-Choose Demo rhythm, or select Mic / Line In for your own music. Use a coarse Warp threads setting to inspect the stitch contours.
+Turn Sash lean down to lay rising stripes over the cloth. Turn up past center to reverse them. Adjust Stitch width to fill the stripes with bright beads.
 
 ## Performance controls
 
-- **E1 · Warp threads** — Change the horizontal pitch of the colored threads.
+- **E1 · Sash lean** — Turn down to lay broad colored bands from lower left to upper right. Turn up for the opposite diagonal. Center restores the fine cloth.
 - **E2 · Stitch width** — Open the stitches into bright beads across the cloth.
 - **E3 · Cloth contours** — Add finer raised contour lines to the underlying fabric.
 - **E4 · Weave pleats** — Bend the warp and weft together into loose pleats.

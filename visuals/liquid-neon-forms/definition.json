@@ -60,8 +60,8 @@
       "type": "float",
       "default": 0.043,
       "min": 0.01,
-      "max": 0.21,
-      "step": 0.008,
+      "max": 0.096,
+      "step": 0.006,
       "widget": "slider",
       "group": "Performance",
       "description": "Inflate each neon droplet until nearby forms fuse together."

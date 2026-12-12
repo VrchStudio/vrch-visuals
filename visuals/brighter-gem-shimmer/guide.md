@@ -4,12 +4,12 @@ Three layers of blue, violet and gold diamond facets drift across a dark ground 
 
 ## Play
 
-Start with a sparse setting. Turn the facets, enlarge their inlays and open up the reflections to perform with treble.
+Start with a sparse setting. Tilt the rows of gems to one side, enlarge their inlays and open the diagonal reflections to the treble.
 
 ## Performance controls
 
-- **E1 · Pave spacing** — Change the grid spacing in all three layers of gemstones.
-- **E2 · Facet angle** — Turn the sloping faces by different amounts from stone to stone.
+- **E1 · Gem density** — Increase the number of gems across all three layers. Turn down for larger stones.
+- **E2 · Setting tilt** — Turn left or right to lean the rows of cut stones in opposite directions.
 - **E3 · Stone fill** — Grow the colored stone faces across their settings.
 - **E4 · Flare width** — Spread or tighten the two diagonal reflections and raise their treble response off the starting width.
 
