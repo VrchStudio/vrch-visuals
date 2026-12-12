@@ -2,6 +2,8 @@
 
 ## [1.1.2]
 
+- Share each ribbon’s glow and width across a scanline.
+
 - Make each turn change the ribbon pattern and oil colors more clearly.
 
 ## [1.1.1]

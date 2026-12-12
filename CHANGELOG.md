@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering work in Chromatic Bloom and Ribbon Oil Shimmer.
+
 - Reduce rendering work around the petals and vines in Rotating Center Flower.
 
 - Reduce rendering work in Cyber Coral Palace, Richer Flame, Diverging Amber Rings and Blooming Flower Mosaic.
