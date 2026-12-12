@@ -1,5 +1,9 @@
 # Shader Line Repair
 
+## [1.1.3]
+
+- Limit the moving arms to their visible ring and skip distant spikes.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

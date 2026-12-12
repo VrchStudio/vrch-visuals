@@ -1,5 +1,9 @@
 # Chromatic Octopus
 
+## [1.1.2]
+
+- Keep bright tentacles detailed and simplify the faint tails of their glow.
+
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.
