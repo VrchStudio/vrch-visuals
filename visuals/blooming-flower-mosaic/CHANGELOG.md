@@ -1,5 +1,9 @@
 # Blooming Flower Mosaic
 
+## [1.1.2]
+
+- Skip drawing petals beyond the edge of each flower.
+
 ## [1.1.1]
 
 - Restore the original artwork and its audio response at the default controls.

@@ -1,5 +1,10 @@
 # Independent Dot Rhythm
 
+## [1.1.2]
+
+- Match the knob descriptions to the Guide.
+- Make the openings and dot orbits easier to adjust with a single turn.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

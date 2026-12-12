@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+- Clarify how the live controls move the flowers, light, ripples and grains.
+
+- Reduce the cost of glowing figures in Ghost Stickmen and animated grain in Deformed Audio Orb.
+
+- Reduce rendering work in Black Hole Core and Shader Line Repair.
+
+- Reduce rendering work in Deformed Audio Orb and Infinite Tunnel Flow.
+
+- Reduce rendering work in Chromatic Bloom and Ribbon Oil Shimmer.
+
+- Reduce rendering work around the petals and vines in Rotating Center Flower.
+
+- Reduce rendering work in Cyber Coral Palace, Richer Flame, Diverging Amber Rings and Blooming Flower Mosaic.
+
+- Make small knob turns easier to see in 20 visuals and keep bright details visible at the ends of the controls.
+
+- Give Floating Music Circles a clearer response to gentle turns and softer highlights on wide stems.
+
+- Reduce rendering time in Bounce Collision.
+
+- Reduce rendering work for Crayon Jitter Field.
+
+- Reduce the GPU load of Chromatic Octopus.
+
+- Reduce rendering time in Crimson Thorn Slime.
+
+## [1.4.7]
+
 - Refine the controls and sound guidance for 31 visuals, including Fluorescent Gearflow and Three-D Floral Depth.
 
 ## [1.4.6]

@@ -6,8 +6,8 @@
   "publisher": "vrch",
   "tier": "free",
   "license": "MIT",
-  "content_hash": "sha256:d57e71de6d0e539b15470bc95accb4b155dc5136b599e6f0c974685eafa1f9bf",
-  "version": "1.1.1",
+  "content_hash": "sha256:d601fac2fe0a6b44b07091abc60ed6adef9465008fa584e15104fedafbb8442c",
+  "version": "1.1.2",
   "provenance": {
     "kind": "ai-derived",
     "derived_from": [

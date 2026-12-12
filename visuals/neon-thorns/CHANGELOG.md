@@ -1,5 +1,9 @@
 # Neon Thorns
 
+## [1.1.2]
+
+- Give each turn a clearer effect on vine thickness.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

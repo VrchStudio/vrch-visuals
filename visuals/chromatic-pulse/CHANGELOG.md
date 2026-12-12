@@ -1,5 +1,9 @@
 # Chromatic Pulse
 
+## [1.1.2]
+
+- Widen the ribbon and glass controls’ response to small turns and limit haze at full density.
+
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.

@@ -49,7 +49,7 @@
       "default": 1,
       "min": 0,
       "max": 3,
-      "step": 0.05,
+      "step": 0.2,
       "widget": "slider",
       "group": "Pattern",
       "description": "Widen the sideways sway in the marbled waves."
@@ -59,9 +59,9 @@
       "label": "Valley depth",
       "type": "float",
       "default": 0.65,
-      "min": 0.12,
+      "min": 0.35,
       "max": 2.4,
-      "step": 0.05,
+      "step": 0.1,
       "widget": "slider",
       "group": "Pattern",
       "description": "Narrow the lit crests and open dark gaps between the waves."
@@ -73,7 +73,7 @@
       "default": 1.8,
       "min": 0.2,
       "max": 5,
-      "step": 0.05,
+      "step": 0.08,
       "widget": "slider",
       "group": "Pattern",
       "description": "Tighten the radial spacing of the alternating color bands."

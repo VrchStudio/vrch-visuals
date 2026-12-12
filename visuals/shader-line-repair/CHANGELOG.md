@@ -1,5 +1,9 @@
 # Shader Line Repair
 
+## [1.1.4]
+
+- Skip distant beams and combine their faint background glow.
+
 ## [1.1.3]
 
 - Limit the moving arms to their visible ring and skip distant spikes.

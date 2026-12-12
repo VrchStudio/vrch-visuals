@@ -85,7 +85,7 @@
       "default": 0.28,
       "min": 0.04,
       "max": 0.9,
-      "step": 0.035,
+      "step": 0.08,
       "widget": "slider",
       "group": "Performance",
       "description": "Move the blue rim across the warm petals."

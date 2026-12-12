@@ -1,5 +1,9 @@
 # Amber Kaleidoscope
 
+## [1.2.2]
+
+- Make small turns more visible and retain glass detail at low relief.
+
 ## [1.2.1]
 
 - Restore the original artwork and its audio response at the default controls.

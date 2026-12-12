@@ -73,10 +73,10 @@
       "default": 0.22,
       "min": 0.0,
       "max": 2.7,
-      "step": 0.1,
+      "step": 0.15,
       "widget": "slider",
       "group": "Performance",
-      "description": "Bend each circular front into three revolving lobes."
+      "description": "Bend each circular front into three lobes."
     },
     {
       "key": "crest",
@@ -97,7 +97,7 @@
       "default": 0.0,
       "min": -0.35,
       "max": 0.4,
-      "step": 0.025,
+      "step": 0.075,
       "widget": "slider",
       "group": "Performance",
       "description": "Shift the interference colors across the oil slick."

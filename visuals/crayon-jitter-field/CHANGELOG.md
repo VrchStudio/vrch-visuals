@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.4]
+
+- Reuse stroke bends while preserving fine line contours and bass-driven motion.
+
 ## [1.1.3]
 
 - Make stroke direction readable and shorten the rotary travel for the hatching controls.

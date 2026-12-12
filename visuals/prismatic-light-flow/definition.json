@@ -61,7 +61,7 @@
       "default": 0,
       "min": -0.34,
       "max": 0.41,
-      "step": 0.025,
+      "step": 0.06,
       "widget": "slider",
       "group": "Performance",
       "description": "Shift the red, orange, blue and violet stops along the film."
@@ -73,10 +73,10 @@
       "default": 0.035,
       "min": 0.005,
       "max": 0.25,
-      "step": 0.012,
+      "step": 0.022,
       "widget": "slider",
       "group": "Performance",
-      "description": "Open a thin diagonal gleam into a broad wash of light."
+      "description": "Turn right to spread the thin diagonal gleam into a broad wash of light."
     }
   ],
   "signals": [

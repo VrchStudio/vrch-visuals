@@ -1,5 +1,11 @@
 # Infinite Tunnel Flow
 
+## [1.1.3]
+
+- Share the tunnel wall noise between rays while keeping all 48 layers.
+
+- Make small turns of the tunnel depth control more visible.
+
 ## [1.1.2]
 
 - Reuse the tunnel noise lattice and skip distant samples while keeping all 48 depth layers.

@@ -37,7 +37,7 @@
       "default": 82.0,
       "min": 24.0,
       "max": 158.0,
-      "step": 0.5,
+      "step": 3,
       "widget": "slider",
       "group": "Performance",
       "description": "Change the spacing of concentric rake marks in the sand."
@@ -61,7 +61,7 @@
       "default": 0.2,
       "min": 0.02,
       "max": 0.76,
-      "step": 0.06,
+      "step": 0.1,
       "widget": "slider",
       "group": "Performance",
       "description": "Raise or lower the broken marks cutting through the main ridges."
@@ -76,7 +76,7 @@
       "step": 0.009,
       "widget": "slider",
       "group": "Performance",
-      "description": "Bring coarse sand grains above the smooth chalk surface."
+      "description": "Break the smooth chalk ridges into coarse, displaced sand grains."
     }
   ],
   "signals": [

@@ -1,5 +1,9 @@
 # Black Hole Core
 
+## [1.1.3]
+
+- Share continuous dust and ripple fields while keeping the stars and ring edges sharp.
+
 ## [1.1.2]
 
 - Bring out the dust ridges near the starting position and clarify midrange motion.

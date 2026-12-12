@@ -1,5 +1,11 @@
 # Ghost Stickmen
 
+## [1.1.3]
+
+- Keep the mist smooth even on small preview covers.
+- Share the distant mist while keeping figure outlines, faces and limbs sharp.
+- Make figure height respond more visibly to each turn.
+
 ## [1.1.2]
 
 - Share the moving figures across pixels and limit calculations for distant glows.

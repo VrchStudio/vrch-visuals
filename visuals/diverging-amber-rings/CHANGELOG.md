@@ -1,5 +1,9 @@
 # Diverging Amber Rings
 
+## [1.1.2]
+
+- Share moving ring positions across each cell to make rendering faster.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

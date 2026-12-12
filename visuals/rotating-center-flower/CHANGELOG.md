@@ -1,5 +1,11 @@
 # Rotating Center Flower
 
+## [1.1.3]
+
+- Skip petals and vine strokes outside each tile without thinning the visible lines.
+
+- Make small adjustments to the etched lines more visible.
+
 ## [1.1.2]
 
 - Skip empty areas between petals and branches while preserving fine strokes.

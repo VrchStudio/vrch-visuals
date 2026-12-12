@@ -1,5 +1,9 @@
 # Chromatic Bloom
 
+## [1.1.3]
+
+- Skip the distant eye glows outside each petal without changing the visible pattern.
+
 ## [1.1.2]
 
 - Make halo movement and ring spacing visible against the petals.

@@ -1,5 +1,9 @@
 # Crimson Thorn Slime
 
+## [1.1.4]
+
+- Reuse the membrane displacement while drawing thorn tips, spots and grain at full detail.
+
 ## [1.1.3]
 
 - Bring out the changing thorn tips and let bass accent their new silhouettes.

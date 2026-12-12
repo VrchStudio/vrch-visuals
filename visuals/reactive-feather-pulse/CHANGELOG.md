@@ -1,5 +1,9 @@
 # Reactive Feather Pulse
 
+## [1.1.3]
+
+- Make small changes to barb spacing and vane width easier to see.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

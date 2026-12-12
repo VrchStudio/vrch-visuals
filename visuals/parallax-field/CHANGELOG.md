@@ -1,5 +1,9 @@
 # Parallax Field
 
+## [1.1.3]
+
+- Reach different layer spacing and wave shapes with fewer turns.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.
