@@ -1,5 +1,9 @@
 # Floating Music Circles
 
+## [1.1.2]
+
+- Skip distant stems and buds, and shade flowers only where the beat lights them.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

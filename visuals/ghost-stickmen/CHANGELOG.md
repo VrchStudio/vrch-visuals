@@ -1,5 +1,9 @@
 # Ghost Stickmen
 
+## [1.1.2]
+
+- Share the moving figures across pixels and limit calculations for distant glows.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

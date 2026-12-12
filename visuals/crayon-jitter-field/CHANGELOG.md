@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.2]
+
+- Draw wax grain only within visible strokes.
+
 ## [1.1.1]
 
 - Restore the original default picture and sound response while keeping four live controls.

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Reduce GPU load in eight visuals including Datamosh Street, Ghost Stickmen and More Blooming Flowers.
+
+## [1.4.4]
+
 - Reduce GPU load in Audio Pulse Waves, Peacock Feather Radiance and Phosphor Lissajous.
 
 ## [1.4.3]

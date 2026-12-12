@@ -1,5 +1,9 @@
 # More Blooming Flowers
 
+## [1.1.2]
+
+- Use petal symmetry and bound the spark halos to reduce drawing work.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

@@ -1,5 +1,9 @@
 # Infinite Tunnel Flow
 
+## [1.1.2]
+
+- Reuse the tunnel noise lattice and skip distant samples while keeping all 48 depth layers.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
