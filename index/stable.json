@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "latest": "1.4.7",
+  "latest": "1.4.8",
   "versions": {
     "1.0.0": {
       "tag": "vrch-visuals-v1.0.0",
@@ -210,6 +210,20 @@
       "release": {
         "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.7/release.json",
         "sha256": "d51ae8c2ad80fc67bf3bca288ff8435ff468274b66ddecf33b3152440d65cc75"
+      }
+    },
+    "1.4.8": {
+      "tag": "vrch-visuals-v1.4.8",
+      "source_commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+      "archive": {
+        "name": "vrch-visuals-1.4.8.zip",
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.8/vrch-visuals-1.4.8.zip",
+        "sha256": "8a9b5059c40479ebaff707bb33ab3a8ad2492f6aa08337d4ce0e38c5a762b6f2",
+        "size": 14256584
+      },
+      "release": {
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.8/release.json",
+        "sha256": "4b9c4e0fe581f635e92bed5f51554445607291d8c05524beabc3153fe0f9a3ea"
       }
     }
   },
@@ -10573,7 +10587,7 @@
       }
     },
     "user.vp-amber-kaleidoscope": {
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -10915,6 +10929,92 @@
           "program": {
             "scene_id": "user.vp-amber-kaleidoscope",
             "content_hash": "sha256:ab3a10972dd4e5a73ad006383bafe285a0ca9b7fc9995500c9691ea40ed4c729",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.2.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-amber-kaleidoscope",
+          "publisher": "vrch",
+          "name": "Amber Kaleidoscope",
+          "version": "1.2.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "beb5028d635d6e43c9937783d017d949a7280fbd22383858f6aebcc3d2e5a442"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/amber-kaleidoscope/CHANGELOG.md",
+              "size": 511,
+              "sha256": "f0c75ef37dc01c63cf5cbf4274dfd5bb4839b6be21a1d95471f86fa7c8d53d36"
+            },
+            {
+              "role": "license",
+              "path": "visuals/amber-kaleidoscope/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/amber-kaleidoscope/definition.json",
+              "size": 7249,
+              "sha256": "b74350ab6582d6b042ee095f491945790b72e5cb71fe45ad40a0613656530f71"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/amber-kaleidoscope/guide.md",
+              "size": 948,
+              "sha256": "36e744f21e76cb6b6b24b394637a28603838a77368f50af5c198851a45ba419b"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/amber-kaleidoscope/thumbnails/selector-user.vp-amber-kaleidoscope.webp",
+              "size": 50442,
+              "sha256": "fe9235300f9c514d9a5dcdc32745c91020bea0e060d125896d8fcbe436bf787f"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/amber-kaleidoscope/visual.json",
+              "size": 709,
+              "sha256": "cfb177f305590236b5929f7f6b96b5717e22ef9ef6e8f90ec83839a821a4b14d"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "df231e923c2525ec495eff0a752dcad2e7824e3758bcc32d331ff1e8ce021154",
+          "package_digest": "876e0d89bab479a1f73fb56c2470a88059c89d64fcff6f74cd95bf68e9034b47",
+          "program": {
+            "scene_id": "user.vp-amber-kaleidoscope",
+            "content_hash": "sha256:beb5028d635d6e43c9937783d017d949a7280fbd22383858f6aebcc3d2e5a442",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -11271,7 +11371,7 @@
       }
     },
     "user.vp-audio-depth": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -11527,6 +11627,92 @@
           "program": {
             "scene_id": "user.vp-audio-depth",
             "content_hash": "sha256:fe5cb1a8f475cf70cbe9a6f9a47de626c5799bf9557cdbaf3b5f62fafc2be2ea",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-audio-depth",
+          "publisher": "vrch",
+          "name": "Audio Depth",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "0012287537efe1a0fff015eea0564beef7faaacb722631ee8e5d8eb9f0943ed2"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/audio-depth/CHANGELOG.md",
+              "size": 430,
+              "sha256": "e2453d4e2872a543f729a5edff107d2b2286e0135dd46ee396aab900163affe0"
+            },
+            {
+              "role": "license",
+              "path": "visuals/audio-depth/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/audio-depth/definition.json",
+              "size": 6379,
+              "sha256": "74c40c30aa6adae38fbe8e3edac6158404332a625944a91798bc02e89a194419"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/audio-depth/guide.md",
+              "size": 1030,
+              "sha256": "975006127070d09806a2d3da3487ebb21202a433d4e2dd771ed9d672a1d5b87a"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/audio-depth/thumbnails/selector-user.vp-audio-depth.webp",
+              "size": 50498,
+              "sha256": "bcdfc8f974ecd4264a1357a461c820e6e1473b676a129c80a2a8d5286805d924"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/audio-depth/visual.json",
+              "size": 736,
+              "sha256": "31fd89ca8235d650a9e78a93f2a28fddc41cdad18df11cedd4b8d74acc96caff"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "1f6ca1531220713ab816d53e4fa5dcb986710993e00a517b98ea31954ab94847",
+          "package_digest": "0d27d04b2a4a5527e9ce700a71683504e5e97dec999bf45d020a26839182ca92",
+          "program": {
+            "scene_id": "user.vp-audio-depth",
+            "content_hash": "sha256:0012287537efe1a0fff015eea0564beef7faaacb722631ee8e5d8eb9f0943ed2",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -12843,7 +13029,7 @@
       }
     },
     "user.vp-black-hole-core": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -13192,11 +13378,99 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-black-hole-core",
+          "publisher": "vrch",
+          "name": "Black Hole Core",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "365acfb61f9eb9b0a2e0780619d996a80772731a9a612fe9192864b79f189fb1"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.beats.v1.tail",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/black-hole-core/CHANGELOG.md",
+              "size": 625,
+              "sha256": "838016060ef12b46c7e73ae895bd70149b67652a107cbe11c6160c4d30d1fc31"
+            },
+            {
+              "role": "license",
+              "path": "visuals/black-hole-core/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/black-hole-core/definition.json",
+              "size": 9513,
+              "sha256": "f29cf31d58f8ac1a8e29ecbea849bad5d62e38541733bde3039b19f6672f4d11"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/black-hole-core/guide.md",
+              "size": 1188,
+              "sha256": "5aee5a989c842f1d2061086f6b2f5d53579cc687f197f3b44a70f07b0a14bf46"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/black-hole-core/thumbnails/selector-user.vp-black-hole-core.webp",
+              "size": 7150,
+              "sha256": "0c971b221eb86ebdcbc75fc218901f4716f2a52ed039faa1ff9e7f3d9f66be35"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/black-hole-core/visual.json",
+              "size": 698,
+              "sha256": "794067b6b6627444d32df7dbae0626007b9da34fd9919b44e32d810bdb67bf29"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "0887f2a38111cd0d9f4d326a7a634b9e8737412e52dfeee676629fb69248058e",
+          "package_digest": "7fda4943fb17a42caaec13979709557d91d36facfd8b43d14d8dfce5fb1029d2",
+          "program": {
+            "scene_id": "user.vp-black-hole-core",
+            "content_hash": "sha256:365acfb61f9eb9b0a2e0780619d996a80772731a9a612fe9192864b79f189fb1",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-blooming-flower-mosaic": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -13450,11 +13724,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-blooming-flower-mosaic",
+          "publisher": "vrch",
+          "name": "Blooming Flower Mosaic",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "21001e04f0a62dde398a26e80f3c63f995de3492e96b4e27d9e22b268f7274ed"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/blooming-flower-mosaic/CHANGELOG.md",
+              "size": 489,
+              "sha256": "8da71c235fed91ede7ea07c2afef5ce234a8e8c3a80dc3c9ee6cc94bad51af8e"
+            },
+            {
+              "role": "license",
+              "path": "visuals/blooming-flower-mosaic/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/blooming-flower-mosaic/definition.json",
+              "size": 6578,
+              "sha256": "3f22ae1f51b0371abf45fb7238fc6e294b01bbf64c864d38bf1571a4ce7fd8df"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/blooming-flower-mosaic/guide.md",
+              "size": 1059,
+              "sha256": "822216c5e4e6fd77ffb92d08471ad3e90553a18be958c0aa85b340c774c3baef"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/blooming-flower-mosaic/thumbnails/selector-user.vp-blooming-flower-mosaic.webp",
+              "size": 47676,
+              "sha256": "e5f7fd4d9ba6d4230c5b1511ab23b175658645996cc1a810c71ac384512982c4"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/blooming-flower-mosaic/visual.json",
+              "size": 713,
+              "sha256": "5d6f7fbe4feaee722cfada91568b7252a5d01e1db6fe2a87b0ae1062c5e365ab"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "301ea4d3468f05d57cf14e817cf0cdcfa1d5663e0a2225e78f291e7ada2f2059",
+          "package_digest": "4af909248206700a8887ba3a831e4f0f2f4a7754184b8850dd078123bd5a66c2",
+          "program": {
+            "scene_id": "user.vp-blooming-flower-mosaic",
+            "content_hash": "sha256:21001e04f0a62dde398a26e80f3c63f995de3492e96b4e27d9e22b268f7274ed",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-bounce-collision": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -13712,11 +14072,98 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-bounce-collision",
+          "publisher": "vrch",
+          "name": "Bounce Collision",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "2ab8ee7e8ba50e95175aeadadd5fab4411fef9c8fa34cde61c518b989649fb21"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "frame"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features",
+              "audio.v2.mid"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/bounce-collision/CHANGELOG.md",
+              "size": 512,
+              "sha256": "922bba44a87ed5f0fa48be2d46592e3e8920f31600739401d2b48dd75e7107ba"
+            },
+            {
+              "role": "license",
+              "path": "visuals/bounce-collision/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/bounce-collision/definition.json",
+              "size": 7404,
+              "sha256": "3b3896f7d41104752ad91bb3b92c42c766b2bc21fcf18fa5b705480245bdf332"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/bounce-collision/guide.md",
+              "size": 1138,
+              "sha256": "d8edc277d14d21576780a7cdbfe147196b03d6e45d785edfa8be36d59ea9621e"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/bounce-collision/thumbnails/selector-user.vp-bounce-collision.webp",
+              "size": 48422,
+              "sha256": "eab164b380b50b1329e2aa7c0a2d3d65c692f4a700464c93aa0e3abe08b9b25f"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/bounce-collision/visual.json",
+              "size": 704,
+              "sha256": "fe6bad754fe91ab2b598a491138bc31553ee03a2c41e3cc2134179a8271c695d"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "1a0120fc321a99439048accb1603749438ed5574ea21702d908b55f2a08913aa",
+          "package_digest": "5aed047a3a6a3be3d2e71516bde42bfe36887d0e668987f52fc6f4d7e48df893",
+          "program": {
+            "scene_id": "user.vp-bounce-collision",
+            "content_hash": "sha256:2ab8ee7e8ba50e95175aeadadd5fab4411fef9c8fa34cde61c518b989649fb21",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-brighter-gem-shimmer": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -14059,11 +14506,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-brighter-gem-shimmer",
+          "publisher": "vrch",
+          "name": "Brighter Gem Shimmer",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "a7eed90329d64f1aab4060ebd685224939bced80213ac6f3f7a8c6f62dafcfc8"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.low",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features",
+              "audio.v2.energy"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/brighter-gem-shimmer/CHANGELOG.md",
+              "size": 640,
+              "sha256": "92ecb50cd0dd3c8e86aa08aeea86084eeefd270fa790ffd983d6917737768c2a"
+            },
+            {
+              "role": "license",
+              "path": "visuals/brighter-gem-shimmer/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/brighter-gem-shimmer/definition.json",
+              "size": 6654,
+              "sha256": "3c1f3c85cc0a35de77f2972747b78a1aef55932395d008c374b211a35e2132f6"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/brighter-gem-shimmer/guide.md",
+              "size": 1183,
+              "sha256": "1760d216dfb97734acf64291592d80d4f14cea9fc3692a0e808b9bff4fad025c"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/brighter-gem-shimmer/thumbnails/selector-user.vp-brighter-gem-shimmer.webp",
+              "size": 61302,
+              "sha256": "363afff4881f671276fc84bb4d82a710fe09f83260c37f4b583dc2bcb38e9646"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/brighter-gem-shimmer/visual.json",
+              "size": 726,
+              "sha256": "fcd5be3ed9dd98ca2a32d68cb6b40e07693d72ac67e2dd74a60a5e98933d5068"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "da651b97b3eb09c844000407e0fb6773a2e20c734103d9c85665bb1f4cb9bbf0",
+          "package_digest": "49ce4c9c589aa8fb7f7a4adec18d06fdbda269d401325adebeb658aa9054eb7f",
+          "program": {
+            "scene_id": "user.vp-brighter-gem-shimmer",
+            "content_hash": "sha256:a7eed90329d64f1aab4060ebd685224939bced80213ac6f3f7a8c6f62dafcfc8",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-chromatic-bloom": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -14408,11 +14941,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-chromatic-bloom",
+          "publisher": "vrch",
+          "name": "Chromatic Bloom",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "f0c076d1ef939e6ad29e152013cb41363a3fca5751f317371a9196e361c31ee3"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/chromatic-bloom/CHANGELOG.md",
+              "size": 613,
+              "sha256": "8f6967568e909a76dbe840f63a3cb9a3fe562e2db6d810d096718cd95fb3e73c"
+            },
+            {
+              "role": "license",
+              "path": "visuals/chromatic-bloom/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/chromatic-bloom/definition.json",
+              "size": 6540,
+              "sha256": "959cab43d0fc65098c37430d8846061e0f8e4f6588dbc19e4ea1e392e9769061"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/chromatic-bloom/guide.md",
+              "size": 990,
+              "sha256": "846ba802e62d56a702768e999122c61adaf2f09aab5700e4a752116cb29e747e"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/chromatic-bloom/thumbnails/selector-user.vp-chromatic-bloom.webp",
+              "size": 12698,
+              "sha256": "8f70b9acafa725733e989eed5bb60f09bbafaf51c739d99c6473d34c9ac0a013"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/chromatic-bloom/visual.json",
+              "size": 686,
+              "sha256": "e63f4ae6d796571e7e68a4608fd2853601a2718e9663f611da06d0c44cda4ac4"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "2f682495db9570e93df0919f495b567043a8b6b7dfa5553bf58ddbc2acc7c125",
+          "package_digest": "72c603b142fad955aecd361b15a8457cf7bf6f57e683f365d391cc3b4dbd720d",
+          "program": {
+            "scene_id": "user.vp-chromatic-bloom",
+            "content_hash": "sha256:f0c076d1ef939e6ad29e152013cb41363a3fca5751f317371a9196e361c31ee3",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-chromatic-octopus": {
-      "latest": "1.1.3",
+      "latest": "1.1.4",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -14843,11 +15462,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.4": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-chromatic-octopus",
+          "publisher": "vrch",
+          "name": "Chromatic Octopus",
+          "version": "1.1.4",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "f839975749499e506c57fe0089627a6ef95c6723b94e5822877493bb5c459b08"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/chromatic-octopus/CHANGELOG.md",
+              "size": 751,
+              "sha256": "54644c238b6618df2460732fdc91f29794aa61391170118fba61bf316451ade4"
+            },
+            {
+              "role": "license",
+              "path": "visuals/chromatic-octopus/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/chromatic-octopus/definition.json",
+              "size": 8395,
+              "sha256": "5ce3fcb90ce5b11e923fcafd3a4fa438513fb8f851cd4049299f3251132b62ce"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/chromatic-octopus/guide.md",
+              "size": 1034,
+              "sha256": "0d3e0971573a4dd84a705d376b75bd75ada79d777dd04658c3e12b77b81dbd44"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/chromatic-octopus/thumbnails/selector-user.vp-chromatic-octopus.webp",
+              "size": 12306,
+              "sha256": "7ba9ff49ed72bff89892fcd45789d8e53864a6ad92e74e89eb4c8bb08dbf2767"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/chromatic-octopus/visual.json",
+              "size": 694,
+              "sha256": "8dabdeb46ca53c1f16ade0afa5678bac38eac031760293386d2b648e7226457a"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "3faee20895e8b7a2f28c49463ae585d47fcf01b07f3f53c951b53469f6efe579",
+          "package_digest": "67df421e8325a3623acb4187491b67b9956681c245c3e41eef4f9a6d60cb4360",
+          "program": {
+            "scene_id": "user.vp-chromatic-octopus",
+            "content_hash": "sha256:f839975749499e506c57fe0089627a6ef95c6723b94e5822877493bb5c459b08",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-chromatic-pulse": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -15103,6 +15808,92 @@
           "program": {
             "scene_id": "user.vp-chromatic-pulse",
             "content_hash": "sha256:bf116114f0788306bab85fab2dd5f5616513d477eff2ea3ebb93090d3a881487",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-chromatic-pulse",
+          "publisher": "vrch",
+          "name": "Chromatic Pulse",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "0522d8c1fd178f709000a45185b0a6cc800d8828924a6b43e8654a9ea86251b0"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.low",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/chromatic-pulse/CHANGELOG.md",
+              "size": 546,
+              "sha256": "ac2e9572aaece9c984b624115fd05a7a0dba0b427fe4af9ad36e2f7a6069dcae"
+            },
+            {
+              "role": "license",
+              "path": "visuals/chromatic-pulse/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/chromatic-pulse/definition.json",
+              "size": 6729,
+              "sha256": "fe2e1f72592e10bb9b96803f7791f72a57e64850e27adfd2bcdf5746a522b010"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/chromatic-pulse/guide.md",
+              "size": 1032,
+              "sha256": "7580b3264db2a4d81132756d222f90289af63d012808ee3f531a97162a662fc9"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/chromatic-pulse/thumbnails/selector-user.vp-chromatic-pulse.webp",
+              "size": 67364,
+              "sha256": "93fa09388d00b0d36bda2741d4565cf23822bd18826ad24384ef35a5fcf165b6"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/chromatic-pulse/visual.json",
+              "size": 666,
+              "sha256": "2e865088986da674818b7afabc8ea7ed2be975f1bfd27524a2c394d853667075"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "5123d2b2cb6f9bd5fc85f5dc6a8c3e3f79f84aeb4559e5eeb82034a32123c191",
+          "package_digest": "e48841132d5e33d51dbe56f756812ce76f33e930a525b78e79007f28b8217dc2",
+          "program": {
+            "scene_id": "user.vp-chromatic-pulse",
+            "content_hash": "sha256:0522d8c1fd178f709000a45185b0a6cc800d8828924a6b43e8654a9ea86251b0",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -15801,7 +16592,7 @@
       }
     },
     "user.vp-crayon-jitter-field": {
-      "latest": "1.1.3",
+      "latest": "1.1.4",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -16231,11 +17022,98 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.4": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-crayon-jitter-field",
+          "publisher": "vrch",
+          "name": "Crayon Jitter Field",
+          "version": "1.1.4",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "21af59752b30e4a141e57da22231df11dccfcae8f8661ea120421f431873026c"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.crayon-jitter-field"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/crayon-jitter-field/CHANGELOG.md",
+              "size": 698,
+              "sha256": "283267e1c1a03118e3d72a68d1294ad770af2d8d55312ad8ac08791cd56aed43"
+            },
+            {
+              "role": "license",
+              "path": "visuals/crayon-jitter-field/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/crayon-jitter-field/definition.json",
+              "size": 8781,
+              "sha256": "85ec2e611a9431dac065c48cec37f7dcc287a97da2320d82a6cc822e3b8ded30"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/crayon-jitter-field/guide.md",
+              "size": 1087,
+              "sha256": "c87691f50745b286f7faa9f4ef92ac25402af82ccc211b7dcdd5c7751bdae684"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/crayon-jitter-field/thumbnails/selector-user.vp-crayon-jitter-field.webp",
+              "size": 113290,
+              "sha256": "0c52545fb71b8412ff45e12f3d4bd3265d8e68b017c69ebaaab36adc869669e8"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/crayon-jitter-field/visual.json",
+              "size": 682,
+              "sha256": "058e3b80d04b84d255561b4022ac7fe98624b387443043287ac91d7264bcee54"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "b4f074ac38fff69251a9d07912d67e1172bf520ecca9399d2bc9325c84ee2f5e",
+          "package_digest": "ebda9cbb15f28258f3de05b9425accab98bafff0a4b4fb406314d79a7daccee7",
+          "program": {
+            "scene_id": "user.vp-crayon-jitter-field",
+            "content_hash": "sha256:21af59752b30e4a141e57da22231df11dccfcae8f8661ea120421f431873026c",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-crimson-thorn-slime": {
-      "latest": "1.1.3",
+      "latest": "1.1.4",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -16668,6 +17546,94 @@
           "program": {
             "scene_id": "user.vp-crimson-thorn-slime",
             "content_hash": "sha256:a9cb496d33d3adb166e3b031acc81293813bc1a6cd26d8a7f63ec6788434f7c2",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.4": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-crimson-thorn-slime",
+          "publisher": "vrch",
+          "name": "Crimson Thorn Slime",
+          "version": "1.1.4",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "12b5e6738326fac96aa11ddf03aa4afb2d7d03d0a9b54709f3fcdb81c8dbfb9f"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.beats.v1.tail",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/crimson-thorn-slime/CHANGELOG.md",
+              "size": 721,
+              "sha256": "d0078e0d16b731054262a064fec0dc9a1e17430a11d4460017258aa9e061b199"
+            },
+            {
+              "role": "license",
+              "path": "visuals/crimson-thorn-slime/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/crimson-thorn-slime/definition.json",
+              "size": 12238,
+              "sha256": "dc964fe2a713e0a301bf5f17cf3040e723127e9921b92eaab3cd779c867b355f"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/crimson-thorn-slime/guide.md",
+              "size": 1070,
+              "sha256": "ee89c6f05891db2a02e27349b4a3877bc836d24a43d6b7f1c1b3b2619606a03d"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/crimson-thorn-slime/thumbnails/selector-user.vp-crimson-thorn-slime.webp",
+              "size": 32130,
+              "sha256": "b3d4e41e2041e5e9acc14b50f2efe9eae27a549cde3a0db9dd4543daaf82c222"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/crimson-thorn-slime/visual.json",
+              "size": 676,
+              "sha256": "f85bde735e748127b762ea86bba925d66cedb602c755fe4bf5e30401459087ee"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "101d93f91a64170291c562754db7973f60549a4f0acf2d558ef99fb67916ba28",
+          "package_digest": "468ec24ca89bd296bc37f4cbf27f75766a5644c7a8b10b4bbd20dd2b02d4cb05",
+          "program": {
+            "scene_id": "user.vp-crimson-thorn-slime",
+            "content_hash": "sha256:12b5e6738326fac96aa11ddf03aa4afb2d7d03d0a9b54709f3fcdb81c8dbfb9f",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -17285,7 +18251,7 @@
       }
     },
     "user.vp-cyber-coral-palace": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -17536,6 +18502,90 @@
           "program": {
             "scene_id": "user.vp-cyber-coral-palace",
             "content_hash": "sha256:d57e71de6d0e539b15470bc95accb4b155dc5136b599e6f0c974685eafa1f9bf",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-cyber-coral-palace",
+          "publisher": "vrch",
+          "name": "Cyber Coral Palace",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "d601fac2fe0a6b44b07091abc60ed6adef9465008fa584e15104fedafbb8442c"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.beat",
+              "audio.v2.high",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/cyber-coral-palace/CHANGELOG.md",
+              "size": 517,
+              "sha256": "ee5cf4eb69ab4f24a223d5998d780e11968cefc5a8a4482d119204fc7f753716"
+            },
+            {
+              "role": "license",
+              "path": "visuals/cyber-coral-palace/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/cyber-coral-palace/definition.json",
+              "size": 6551,
+              "sha256": "16e549e40d9bedcb3ff34a2ea1cb5955a0e465be79fb5aba8d54afbd022f0b92"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/cyber-coral-palace/guide.md",
+              "size": 1106,
+              "sha256": "724b9549e08c955d98e1e9ba0efa121de493bcbabd198adcc9c833513440dac2"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/cyber-coral-palace/thumbnails/selector-user.vp-cyber-coral-palace.webp",
+              "size": 62096,
+              "sha256": "71f17a4c52ef5a77bd8a6f266421cfc0117a372ce0ae1eeb03d3048bd0d8bfc7"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/cyber-coral-palace/visual.json",
+              "size": 691,
+              "sha256": "d39aabb4b386d858adb7fc32dd40912a8d2f1d285be13eee56ef16090a663143"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "2008dc0e4da5c9335f41bd62d8e130d024f536d2ada618d5c32dcfc16577f5bf",
+          "package_digest": "262c1ae71f21b3ffed8e02abcbb021b6170615d342845b964ce83b4664781686",
+          "program": {
+            "scene_id": "user.vp-cyber-coral-palace",
+            "content_hash": "sha256:d601fac2fe0a6b44b07091abc60ed6adef9465008fa584e15104fedafbb8442c",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -17975,7 +19025,7 @@
       }
     },
     "user.vp-deformed-audio-orb": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -18320,11 +19370,99 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-deformed-audio-orb",
+          "publisher": "vrch",
+          "name": "Deformed Audio Orb",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "aaf9dbd71f1af92a7c6f6e94d39ae8e80596b204023c2a3e5ef0d3c27f550c4a"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.deformed-audio-orb"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/deformed-audio-orb/CHANGELOG.md",
+              "size": 561,
+              "sha256": "49c71f1a0bf56c36137fbd75857f781f639d74e7123db80d523cf5ab448c348e"
+            },
+            {
+              "role": "license",
+              "path": "visuals/deformed-audio-orb/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/deformed-audio-orb/definition.json",
+              "size": 9352,
+              "sha256": "143b460141dfecd61e8945249e6f9babd7e57082ee621605be1fc76a519d309b"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/deformed-audio-orb/guide.md",
+              "size": 1392,
+              "sha256": "947ec26a864981012adcbec3b2b116383684c96536f5d719ed469f86bee8a852"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/deformed-audio-orb/thumbnails/selector-user.vp-deformed-audio-orb.webp",
+              "size": 81312,
+              "sha256": "9687fcfb3fdcae43c62c5996042d1fbd02e4bb9713b68e907e74a94d1b56cbb6"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/deformed-audio-orb/visual.json",
+              "size": 696,
+              "sha256": "8ae0b068195e38311e6f94dfba0fb4da35a04f8510643274eb0318a273ed8fb8"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "9ae7f1cb6ce1a9868fe06dec01d0df64a94b2fa7013cf4b1b9a2ca234c90a651",
+          "package_digest": "d8c41193c4268ebf8abc940c8ea73b4c6512db24828954c276ec47ef558b5438",
+          "program": {
+            "scene_id": "user.vp-deformed-audio-orb",
+            "content_hash": "sha256:aaf9dbd71f1af92a7c6f6e94d39ae8e80596b204023c2a3e5ef0d3c27f550c4a",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-diverging-amber-rings": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -18579,6 +19717,94 @@
           "program": {
             "scene_id": "user.vp-diverging-amber-rings",
             "content_hash": "sha256:b18b8a213a5164bdd097177e0b12bf8911b283bbbdb33ad20c2b5f29d9e49754",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-diverging-amber-rings",
+          "publisher": "vrch",
+          "name": "Diverging Amber Rings",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "b871dc9ee7a3ac522cb7dc5e73da19e05f588d1e960152fda56e7facb986b8e6"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.diverging-amber-rings"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/diverging-amber-rings/CHANGELOG.md",
+              "size": 493,
+              "sha256": "1d78d266a550f4b0afb9aa624ba1b6e2a0a6bcc4a1cb3fecc78b6a22c776ee96"
+            },
+            {
+              "role": "license",
+              "path": "visuals/diverging-amber-rings/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/diverging-amber-rings/definition.json",
+              "size": 8193,
+              "sha256": "4edf73e07dcb5e30942e70a52dca66a45e92a9a8dc67c68366e1c73850753a5e"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/diverging-amber-rings/guide.md",
+              "size": 1339,
+              "sha256": "279a9e3b9cff91ff53f845b2fbd65df6e2266d3677a68a311737095a410ebced"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/diverging-amber-rings/thumbnails/selector-user.vp-diverging-amber-rings.webp",
+              "size": 70002,
+              "sha256": "d97ca7c2a6c4ded545f52350cc7dc31f09180f533127316dc10795f305966f76"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/diverging-amber-rings/visual.json",
+              "size": 671,
+              "sha256": "e420fee5331c3000aecf5d2261aa90f8d1f8903b4e0e2ecd4fb45ad7ff3c9e3b"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "b753081d7cf9ddc39f2916be1ac3e6490d462ba8c94a14e0d1670cebbedc856f",
+          "package_digest": "330df519bfe873398638e819862f3954b234c9ec5ef809cef9eb5c5a2800699c",
+          "program": {
+            "scene_id": "user.vp-diverging-amber-rings",
+            "content_hash": "sha256:b871dc9ee7a3ac522cb7dc5e73da19e05f588d1e960152fda56e7facb986b8e6",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -19552,7 +20778,7 @@
       }
     },
     "user.vp-floating-music-circles": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -19894,6 +21120,94 @@
           "program": {
             "scene_id": "user.vp-floating-music-circles",
             "content_hash": "sha256:99bc125e031915150b7fa5f5010f25cb4e3e6f46a10dd45fb851cd670ddd56e5",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-floating-music-circles",
+          "publisher": "vrch",
+          "name": "Floating Music Circles",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "9b0a5a4c74319b3be35a65dc2a7c068bdff11b401625f133a72f62adffaa7a29"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "frame"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.floating-music-circles"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/floating-music-circles/CHANGELOG.md",
+              "size": 676,
+              "sha256": "1209bea5b2c8e41fd8d690b08c3db93e047d17b2afaaea187ce3e2a822300cea"
+            },
+            {
+              "role": "license",
+              "path": "visuals/floating-music-circles/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/floating-music-circles/definition.json",
+              "size": 9586,
+              "sha256": "08aa061338c41360134686d71bc046b7031272e5edceb02be0f9218bc0d015ae"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/floating-music-circles/guide.md",
+              "size": 1355,
+              "sha256": "871441f7d80966bc9f26a654342464f720b4dbf8100d8eccc9ad32d528d962dc"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/floating-music-circles/thumbnails/selector-user.vp-floating-music-circles.webp",
+              "size": 36714,
+              "sha256": "56b0f84cfb7189fda6e4d8fcdf399620e0a4b4a1e59822718aecd9b999753709"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/floating-music-circles/visual.json",
+              "size": 670,
+              "sha256": "d386f730df551bef0a6e7dd18e489cd19396b08356959a3463aa759a411ccc94"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "2e81e20349a44e40d6341f652c5a0d9a7a6997c4409825e0d52e3c99cd9474bf",
+          "package_digest": "9b7f7385ff3834f36c1d1313db65d972ddc7f5df9c30a1a26f4c6a5315b74d59",
+          "program": {
+            "scene_id": "user.vp-floating-music-circles",
+            "content_hash": "sha256:9b0a5a4c74319b3be35a65dc2a7c068bdff11b401625f133a72f62adffaa7a29",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -20862,7 +22176,7 @@
       }
     },
     "user.vp-ghost-stickmen": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -21210,6 +22524,94 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-ghost-stickmen",
+          "publisher": "vrch",
+          "name": "Ghost Stickmen",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "5b76059f9a1a757d0d72ff94a53a3d9f5705dfdcc4ac08cf169fe3b17e1c83d1"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.ghost-stickmen"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/ghost-stickmen/CHANGELOG.md",
+              "size": 696,
+              "sha256": "0d1a104322e4577b0de5abd0d6a4ed7fb4b293aad0003a68f27f169e9ba209e6"
+            },
+            {
+              "role": "license",
+              "path": "visuals/ghost-stickmen/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/ghost-stickmen/definition.json",
+              "size": 12977,
+              "sha256": "8f9446ba014f5c4de176671c9687cef2090a24ee12b8cd85d0f4fc1a722a9e5f"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/ghost-stickmen/guide.md",
+              "size": 1052,
+              "sha256": "583ee6762fb84a97f347ce6445fba714558b7165c2a1106ba89610bff411508e"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/ghost-stickmen/thumbnails/selector-user.vp-ghost-stickmen.webp",
+              "size": 12246,
+              "sha256": "bfa89dd078b8b522e4fc9eda722ad911d03541a2abc4e2d425fedff00b96d6f4"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/ghost-stickmen/visual.json",
+              "size": 660,
+              "sha256": "06543dfdb0b7eecb695314ce79416a06028c9508cc5023d51c8fa303bfe5c78f"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "3c5ee2fd0bfdfd31dccb62ce970710bd67c370fb9774fb3c4543afd0915aedc0",
+          "package_digest": "bda1753dc47147437aeb1519079b3841814f81e381d700e67ce96117bab160bb",
+          "program": {
+            "scene_id": "user.vp-ghost-stickmen",
+            "content_hash": "sha256:5b76059f9a1a757d0d72ff94a53a3d9f5705dfdcc4ac08cf169fe3b17e1c83d1",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
@@ -21477,7 +22879,7 @@
       }
     },
     "user.vp-hex-halo-ritual": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -21828,11 +23230,99 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-hex-halo-ritual",
+          "publisher": "vrch",
+          "name": "Hex Halo Ritual",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "79cab912dc949d3bb854f5d38758ffc733f0d3286ae886731bb754240060dbe6"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.beats.v1.tail",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.hex-halo-ritual"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/hex-halo-ritual/CHANGELOG.md",
+              "size": 543,
+              "sha256": "54a1032bf4743a26d15f413daa95af24017854c585be58515713cef52775c2d8"
+            },
+            {
+              "role": "license",
+              "path": "visuals/hex-halo-ritual/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/hex-halo-ritual/definition.json",
+              "size": 11000,
+              "sha256": "1767d31eca6076137a798f96d192f0741c2e4a6fda814f3e57ffe30417238e90"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/hex-halo-ritual/guide.md",
+              "size": 1078,
+              "sha256": "fc95a7fd95c6adea1b935daae48a333cbb557cb3bda4bec06f881be3fe316ab2"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/hex-halo-ritual/thumbnails/selector-user.vp-hex-halo-ritual.webp",
+              "size": 28690,
+              "sha256": "c1ec128e97bb18fbd9075d059337ac3da6c41594f61c25edc97f5842d70b5492"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/hex-halo-ritual/visual.json",
+              "size": 670,
+              "sha256": "17161b2167bb2d9af50ff19c953b47d6dad6d9f31c68c520af58488dad05d6c5"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "df77822b77ceaab6ad43dc5662d58c372954615adceceeb81832f0c500712443",
+          "package_digest": "28f5e607e36d2a3365965b77cbfcd311aa0e2b728b5dc2dc432daa774f14f13d",
+          "program": {
+            "scene_id": "user.vp-hex-halo-ritual",
+            "content_hash": "sha256:79cab912dc949d3bb854f5d38758ffc733f0d3286ae886731bb754240060dbe6",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-independent-dot-rhythm": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -22087,6 +23577,92 @@
           "program": {
             "scene_id": "user.vp-independent-dot-rhythm",
             "content_hash": "sha256:1f0bfab4a7df79483a78e2e5c8ef8ad169bf6df1f667e2dda6dd1509bb718513",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-independent-dot-rhythm",
+          "publisher": "vrch",
+          "name": "Independent Dot Rhythm",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "040c99a9ee4db8fea6b8f0d1b511c810c6a7dd06bd9758511477dccabf4ce883"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.v2.high",
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/independent-dot-rhythm/CHANGELOG.md",
+              "size": 453,
+              "sha256": "200818eb8c14810a2e84bffd34692fe6ecb20860a2c1706eabaabe7e6b1cbe66"
+            },
+            {
+              "role": "license",
+              "path": "visuals/independent-dot-rhythm/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/independent-dot-rhythm/definition.json",
+              "size": 6302,
+              "sha256": "a5994668f36289467fa397eed1a56aff024279aaddbe6438e04e149446a70682"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/independent-dot-rhythm/guide.md",
+              "size": 1120,
+              "sha256": "27498ef49355656e2eabde93939a32bd82ab061eb31d5ded52fa87f135cbbca7"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/independent-dot-rhythm/thumbnails/selector-user.vp-independent-dot-rhythm.webp",
+              "size": 79936,
+              "sha256": "7963a4a0c2fd97a9c421017334b4a0c9d377ff25c8784be2069c83b75893f8b6"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/independent-dot-rhythm/visual.json",
+              "size": 693,
+              "sha256": "de8d4d084acc6a81302d39c97ef6a1614fed8bff300ab8cbbe44400d0e970484"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "68cf53ccb54238a71d4d97e2127c3ee3dadee4d5ebb121d8b06d7bc16af2f2bb",
+          "package_digest": "23df885b76ef559f916d6900f475724b5afa112bacef040eb9d383c4ef6897b8",
+          "program": {
+            "scene_id": "user.vp-independent-dot-rhythm",
+            "content_hash": "sha256:040c99a9ee4db8fea6b8f0d1b511c810c6a7dd06bd9758511477dccabf4ce883",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -22615,7 +24191,7 @@
       }
     },
     "user.vp-infinite-tunnel-flow": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -22956,6 +24532,94 @@
           "program": {
             "scene_id": "user.vp-infinite-tunnel-flow",
             "content_hash": "sha256:007be76194d25b5c7edf9b36d03c9c4c3ac5ad2b479f4be9d895b86f76b96b4e",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-infinite-tunnel-flow",
+          "publisher": "vrch",
+          "name": "Infinite Tunnel Flow",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "5118a2042c1378a5cefb89ae6afbf6a6187a34e6fc57c627e940871575a79b15"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.beat",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.vibingart.v1.features",
+              "audio.v2.energy",
+              "audio.vibingart.v1.state.infinite-tunnel-flow"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/infinite-tunnel-flow/CHANGELOG.md",
+              "size": 662,
+              "sha256": "c0e35691143a2af1671a4afb628d1c250f784230140f7b442af93fbbcf93847e"
+            },
+            {
+              "role": "license",
+              "path": "visuals/infinite-tunnel-flow/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/infinite-tunnel-flow/definition.json",
+              "size": 9661,
+              "sha256": "87a59de5f663f40ca0ce2a0be5cb69a14b5129f1663fb5926f52b8e0c59de281"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/infinite-tunnel-flow/guide.md",
+              "size": 1334,
+              "sha256": "38367e1b1abc9ef847057f41ce75107fb763ddb743b8c7809433372893278dc0"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/infinite-tunnel-flow/thumbnails/selector-user.vp-infinite-tunnel-flow.webp",
+              "size": 18122,
+              "sha256": "70ff8835b3e389d341854d7c66f9085b92976ab27d6a4ef7fec953f6877a8d64"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/infinite-tunnel-flow/visual.json",
+              "size": 711,
+              "sha256": "2327cc6ced9055c28e94d0c5994c6353c4109a61409488363ef5c2a131d9d5bd"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "c948067e393e661109ddf62ac13771625e9a85a0e0fbef5155d664d249ada414",
+          "package_digest": "85cbfd8ec90f6aabc2a8bacef2ce58c9f21cc2476736c64b5ed0e17051a5513f",
+          "program": {
+            "scene_id": "user.vp-infinite-tunnel-flow",
+            "content_hash": "sha256:5118a2042c1378a5cefb89ae6afbf6a6187a34e6fc57c627e940871575a79b15",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -25578,7 +27242,7 @@
       }
     },
     "user.vp-mirage": {
-      "latest": "1.1.3",
+      "latest": "1.1.4",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -26012,6 +27676,94 @@
           "program": {
             "scene_id": "user.vp-mirage",
             "content_hash": "sha256:0511bbfc85edb4da98cab3c9cc3f9416034ec7a433b6fbbbc55cfd1f408788be",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.4": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-mirage",
+          "publisher": "vrch",
+          "name": "Mirage",
+          "version": "1.1.4",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "296a512f3514636acd22703b33e3887f5334e88246a3544c97b08542273e2525"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.mirage",
+              "audio.beats.v1.tail"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/mirage/CHANGELOG.md",
+              "size": 549,
+              "sha256": "f2d71974cc5adf343cd88fe8ef0d85bb34eec9af544a089f74bd7ab4de34aef3"
+            },
+            {
+              "role": "license",
+              "path": "visuals/mirage/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/mirage/definition.json",
+              "size": 9054,
+              "sha256": "471c1a31718e443c9186b0315846250b4f21130483b586cfd6ddcdff2871be41"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/mirage/guide.md",
+              "size": 1037,
+              "sha256": "e175f29dc1338f51242f8cfcee0d40c8fac9acea216a6636bf46da3249830d80"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/mirage/thumbnails/selector-user.vp-mirage.webp",
+              "size": 14680,
+              "sha256": "a1592eae4fddc7325b054dfd4073742c3a4ef7f847b71d6de221f8692635b02d"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/mirage/visual.json",
+              "size": 633,
+              "sha256": "57770d18b4c89c0a2fdf7b79e68cee4ded0b40f57a89b0167663560155ce1bc4"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "5b47c6d05f1a39dad2ec74e4e9aa4266f417ad22244bd8db35e9436e68874a62",
+          "package_digest": "fc80900ed35af119946dd8eec8cff323823882cec90eee9f214f7a3f3405ee51",
+          "program": {
+            "scene_id": "user.vp-mirage",
+            "content_hash": "sha256:296a512f3514636acd22703b33e3887f5334e88246a3544c97b08542273e2525",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -27334,7 +29086,7 @@
       }
     },
     "user.vp-neon-thorns": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -27587,6 +29339,92 @@
           "program": {
             "scene_id": "user.vp-neon-thorns",
             "content_hash": "sha256:ec0acb45a07f982ead00ce7224df2d50b5ad713572cfb651aa1cf3ad261e014f",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-neon-thorns",
+          "publisher": "vrch",
+          "name": "Neon Thorns",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "66fa72766ae283e70a97cf35031df4d13bcdf0ff2e26f045a35241c82a26b651"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features",
+              "audio.v2.beat"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/neon-thorns/CHANGELOG.md",
+              "size": 439,
+              "sha256": "d033964ce022a6901410dc08d182bc617f4d2a65cbfe338c36767b521142cfb1"
+            },
+            {
+              "role": "license",
+              "path": "visuals/neon-thorns/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/neon-thorns/definition.json",
+              "size": 6792,
+              "sha256": "9f280dabac43547d768fbab9298ade031e3b97303e84b9e78541e7186aa3aa0b"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/neon-thorns/guide.md",
+              "size": 1170,
+              "sha256": "39b6d64c6bf55d0f195aa4a4549f55ce4c39a0dae1e6f83080e772c30fc19e3e"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/neon-thorns/thumbnails/selector-user.vp-neon-thorns.webp",
+              "size": 41784,
+              "sha256": "649ca81c43685d2c7bbc58d7dac40f1ed389ea8361865104d25e1f51918e9290"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/neon-thorns/visual.json",
+              "size": 662,
+              "sha256": "19bda4b4bf52d37fb88f479a5954719478ca4c389869abe4eab3bf9fa242b2d4"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "28637983b557bf1e790405a52377e84c7ed5320d61b1f2a63dc8dc45a5842b2e",
+          "package_digest": "8014ef56a7330925a89fb368fcb5cdcebcc2ee7c18f6c510ae0a1a94c7af8538",
+          "program": {
+            "scene_id": "user.vp-neon-thorns",
+            "content_hash": "sha256:66fa72766ae283e70a97cf35031df4d13bcdf0ff2e26f045a35241c82a26b651",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -27943,7 +29781,7 @@
       }
     },
     "user.vp-parallax-field": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -28285,6 +30123,92 @@
           "program": {
             "scene_id": "user.vp-parallax-field",
             "content_hash": "sha256:5f2ce0749fabef78f65e52138e1459489737243beaa38ba122fc3ab872a33b58",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-parallax-field",
+          "publisher": "vrch",
+          "name": "Parallax Field",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "1abf0846b61ff75f9296d6394018470a546a356364bc6886393a9859abbdc14b"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/parallax-field/CHANGELOG.md",
+              "size": 464,
+              "sha256": "9d30958512285bc5609d9c56fc315982311d965cb4c03165334c1a107c7a5798"
+            },
+            {
+              "role": "license",
+              "path": "visuals/parallax-field/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/parallax-field/definition.json",
+              "size": 8109,
+              "sha256": "135a3739980b3f3d948b84dbdd72b4f0adc673d915af6167ede368471801260c"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/parallax-field/guide.md",
+              "size": 1072,
+              "sha256": "0739a8d5cffa9db11d63cccb7dae7bf3bd21a7131cfdfb4531eb4ae14e6be28c"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/parallax-field/thumbnails/selector-user.vp-parallax-field.webp",
+              "size": 40722,
+              "sha256": "5864ffbe7a71f7fe7d4884664c073709c7f2bbbeaa6791fae5f0bc1081d19e1a"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/parallax-field/visual.json",
+              "size": 677,
+              "sha256": "6d966acc347e8828203783b54e9882ff38a8c179344d1d26ec8a5787f5ebfec0"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "281a0b2f8572ffa6c603a32f1f8ca9074b564c366217a3e48f6de7c87f8480fe",
+          "package_digest": "44950348d46a590a48bcb496cd130f62cf3808455ebe7c011217f4f3c30880e1",
+          "program": {
+            "scene_id": "user.vp-parallax-field",
+            "content_hash": "sha256:1abf0846b61ff75f9296d6394018470a546a356364bc6886393a9859abbdc14b",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -29167,7 +31091,7 @@
       }
     },
     "user.vp-prismatic-light-flow": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -29418,6 +31342,92 @@
           "program": {
             "scene_id": "user.vp-prismatic-light-flow",
             "content_hash": "sha256:8c3cdf204630a94c1597a32859885ad864861bdeab7725e469fbd3d98fdc1621",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-prismatic-light-flow",
+          "publisher": "vrch",
+          "name": "Prismatic Light Flow",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "4d6b90141887f69478d16b8b8aed3c6e2f1ca0207c7692e7d278ca2a7ec4daa4"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.high",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features",
+              "audio.v2.energy",
+              "audio.v2.beat"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/prismatic-light-flow/CHANGELOG.md",
+              "size": 437,
+              "sha256": "83cfaf70007304ff4de6666b48aac3aecb6ce42562687faed9c7d59ba59edae7"
+            },
+            {
+              "role": "license",
+              "path": "visuals/prismatic-light-flow/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/prismatic-light-flow/definition.json",
+              "size": 6663,
+              "sha256": "04c72a9134d8c6eb00887be690ed20be6fa6f1654974c5c6a542840e2de5dc9f"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/prismatic-light-flow/guide.md",
+              "size": 1093,
+              "sha256": "60d5d6bd86e0ecfaccff38d62fd629e2716b36650c35255877f41c66217b3cad"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/prismatic-light-flow/thumbnails/selector-user.vp-prismatic-light-flow.webp",
+              "size": 38890,
+              "sha256": "4cd099c61021394bc6cc2d313b2e9741ceed362718272572ccbd4f8169240af4"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/prismatic-light-flow/visual.json",
+              "size": 672,
+              "sha256": "97306d7a531fc736c9066346d1002bfa79d260903f8346f1dd1101b3aed82257"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "f19b8cb3cd138cc545b0801a78510429831147dccc063bf69359c7cd751fa506",
+          "package_digest": "d740cd72173457f8a150b434d0e10a0f2022454808c78de7fb8ba63f8e66e793",
+          "program": {
+            "scene_id": "user.vp-prismatic-light-flow",
+            "content_hash": "sha256:4d6b90141887f69478d16b8b8aed3c6e2f1ca0207c7692e7d278ca2a7ec4daa4",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -30213,7 +32223,7 @@
       }
     },
     "user.vp-reactive-feather-pulse": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -30555,6 +32565,92 @@
           "program": {
             "scene_id": "user.vp-reactive-feather-pulse",
             "content_hash": "sha256:ebcff5f3addb17a951f99de683c39ad30a6f1844a07beefc071c5bf2414d3c31",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-reactive-feather-pulse",
+          "publisher": "vrch",
+          "name": "Reactive Feather Pulse",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "3078308ef47d69b62eacf86faff9be3aa0e14ca66747a5a158f68212ac95a4a2"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/reactive-feather-pulse/CHANGELOG.md",
+              "size": 475,
+              "sha256": "b71156bb65f3a3eaf0d5704c63e16178745024f15e4039aeb3a677b580951ef8"
+            },
+            {
+              "role": "license",
+              "path": "visuals/reactive-feather-pulse/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/reactive-feather-pulse/definition.json",
+              "size": 7989,
+              "sha256": "e74998d916bf9e48171c2a47b2beb77ef23861124bc9f46c6aa442585dfb6f21"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/reactive-feather-pulse/guide.md",
+              "size": 968,
+              "sha256": "fd8e3ac3e839e602e583eba57d8d1800d8c83e87409fb1cc0cbb2821dd2ac4df"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/reactive-feather-pulse/thumbnails/selector-user.vp-reactive-feather-pulse.webp",
+              "size": 90894,
+              "sha256": "533d8588376c8470ac2e1a953d9cf1edf0b79285d561e90004f60ee603114e66"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/reactive-feather-pulse/visual.json",
+              "size": 673,
+              "sha256": "f8d985b7729c1cf66f178615e2541d4269512911fcd52a827a06eeab2ae21cac"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "0b0e63507dc6afe0d83d2ecd1fe038890464545343759ebeed928c7925e85c34",
+          "package_digest": "9cc75932151eee023ebddda03d9a6398a6a9cd1a93fee9d20d7e67bf3ae04340",
+          "program": {
+            "scene_id": "user.vp-reactive-feather-pulse",
+            "content_hash": "sha256:3078308ef47d69b62eacf86faff9be3aa0e14ca66747a5a158f68212ac95a4a2",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -31615,7 +33711,7 @@
       }
     },
     "user.vp-ribbon-oil-shimmer": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -31874,11 +33970,98 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-ribbon-oil-shimmer",
+          "publisher": "vrch",
+          "name": "Ribbon Oil Shimmer",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "53a34aaea6875c2a4179e5b9b16e95ccf6eaee198e90325269e71acb5f351f2b"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/ribbon-oil-shimmer/CHANGELOG.md",
+              "size": 463,
+              "sha256": "cd60b41bd1e41644a20b875e4109adb3af8bac7ddfa806f1ead428222d1bdd25"
+            },
+            {
+              "role": "license",
+              "path": "visuals/ribbon-oil-shimmer/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/ribbon-oil-shimmer/definition.json",
+              "size": 8354,
+              "sha256": "900e27ea6b2dd3ba7f686c7459d35bd50f655bdb9129df54e142eef28782c602"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/ribbon-oil-shimmer/guide.md",
+              "size": 1067,
+              "sha256": "03916480e58cafcd9896816f01bb46f4545051c6123b4eb7025277f2324afd5d"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/ribbon-oil-shimmer/thumbnails/selector-user.vp-ribbon-oil-shimmer.webp",
+              "size": 43344,
+              "sha256": "e82ba973be27b55d524b390f25a5f04113862555f75873807556fbc69fe96ba5"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/ribbon-oil-shimmer/visual.json",
+              "size": 685,
+              "sha256": "dcaf79a2658855eb0944c823da8eb34ea8cf0718e91ce9063395060c42049d0d"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "d2631df08ea0e6282aa00d36ad7fbaafd20f751fcb3146b985ea4da2ae39937a",
+          "package_digest": "dd7e3b08e34f9c0ef75ee24a84cbb9c40cb441b3f96654b195581d150bc97907",
+          "program": {
+            "scene_id": "user.vp-ribbon-oil-shimmer",
+            "content_hash": "sha256:53a34aaea6875c2a4179e5b9b16e95ccf6eaee198e90325269e71acb5f351f2b",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-richer-flame": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -32136,11 +34319,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-richer-flame",
+          "publisher": "vrch",
+          "name": "Richer Flame",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "85c0a63f9a199e65d22413cf2398c06da6dbaa7eeed75d7edce9326c65e0ab4f"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.high",
+              "audio.v2.mid",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.v2.low",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/richer-flame/CHANGELOG.md",
+              "size": 473,
+              "sha256": "03b78f1a7f7f8816652b66c59a9f4b23b119b2da6872fe1ac404629a29893e11"
+            },
+            {
+              "role": "license",
+              "path": "visuals/richer-flame/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/richer-flame/definition.json",
+              "size": 7212,
+              "sha256": "4804978ed29077ef6122f1a010d2dfc08262190aefae5abd5123a6e2164db6d2"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/richer-flame/guide.md",
+              "size": 1156,
+              "sha256": "c0d37d0c5830c2cb4bb34fccd27a9e3495d56739ddb147b41f0dcc79113d0670"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/richer-flame/thumbnails/selector-user.vp-richer-flame.webp",
+              "size": 27498,
+              "sha256": "a66f86d1ed225170e5c8539162ab4cc7d6bb3a6cf93507c2e6d52f547435f373"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/richer-flame/visual.json",
+              "size": 644,
+              "sha256": "1baae08d12568571dfb610149729cc0806fb02d9f91d045d6f731c5e95d78ed6"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "fb482be347a444006031030d55a673485d6cabe1d2d3678fe48afb03464da120",
+          "package_digest": "f659c0bf35593d71c03e240b81808114e5e7094c9c827522e2a09d68dceec32d",
+          "program": {
+            "scene_id": "user.vp-richer-flame",
+            "content_hash": "sha256:85c0a63f9a199e65d22413cf2398c06da6dbaa7eeed75d7edce9326c65e0ab4f",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-rotating-brush-flowers": {
-      "latest": "1.1.3",
+      "latest": "1.1.4",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -32568,11 +34837,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.4": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-rotating-brush-flowers",
+          "publisher": "vrch",
+          "name": "Rotating Brush Flowers",
+          "version": "1.1.4",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "43023a666dd9d45849e6c62a44103c394c91eb26d1e6fbd80404dce00412b248"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.energy",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/rotating-brush-flowers/CHANGELOG.md",
+              "size": 663,
+              "sha256": "30ffc3b30081d5028721ce4ddfe53132c8b34944ebab0c174baa92b51d381eb4"
+            },
+            {
+              "role": "license",
+              "path": "visuals/rotating-brush-flowers/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/rotating-brush-flowers/definition.json",
+              "size": 7582,
+              "sha256": "15e079145e5468a70eb5debd247347ab66c640715d4c8e19ae53b03d189c4cbe"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/rotating-brush-flowers/guide.md",
+              "size": 1228,
+              "sha256": "3d295fda0c8c8914c6db75863d260a0fd96602807ce1323daff28abfb91ff1f2"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/rotating-brush-flowers/thumbnails/selector-user.vp-rotating-brush-flowers.webp",
+              "size": 16382,
+              "sha256": "4a358117c2d22278fa089750119224791a003272660b4dd8d62902efa5974267"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/rotating-brush-flowers/visual.json",
+              "size": 708,
+              "sha256": "62296f029c2e3128795b62e3f24d9734c78af6d025a4055d717b0312fe1b72fe"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "2e028f73811cfb345228afeb0fe7b8393d3630bc788340a6ac17a06f8f415fa1",
+          "package_digest": "9889fb077f743d41b8cce50357764f6ee3dc98f9f1e81dd7f384974ce647bf11",
+          "program": {
+            "scene_id": "user.vp-rotating-brush-flowers",
+            "content_hash": "sha256:43023a666dd9d45849e6c62a44103c394c91eb26d1e6fbd80404dce00412b248",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-rotating-center-flower": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -32917,11 +35272,98 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-rotating-center-flower",
+          "publisher": "vrch",
+          "name": "Rotating Center Flower",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "1c909d44392920d35ba544dd681217e24b57511dcfe77436f76fab377466db69"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/rotating-center-flower/CHANGELOG.md",
+              "size": 642,
+              "sha256": "cf2d357b1182381e114b7d41151276fd38aeb2145bdc0c71850a33d8ec813e10"
+            },
+            {
+              "role": "license",
+              "path": "visuals/rotating-center-flower/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/rotating-center-flower/definition.json",
+              "size": 9901,
+              "sha256": "2ce0636d6672e9e1eda40cba37fff1177ca5b0c37a4311dc174ccd4268412816"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/rotating-center-flower/guide.md",
+              "size": 1041,
+              "sha256": "851e3f31ebbe2f35e4bb163e838d1e655690cb809d23111548b6f6f2977c23db"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/rotating-center-flower/thumbnails/selector-user.vp-rotating-center-flower.webp",
+              "size": 25810,
+              "sha256": "903c681593982ed35966cf3b179592734f65944e5946656fa22b770ec45c61a9"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/rotating-center-flower/visual.json",
+              "size": 678,
+              "sha256": "5345b4349256729abf795b004f2bface1c64069650fca37c9c6ad8fd61d05a91"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "e66b0e33195cd00366794c85d927f5a9b6276c04380a34c0c09f5e217202b7ab",
+          "package_digest": "4a1ed3881ba32d0cb0fd3d32c7bdc82b2cc17ab17282f05842f3a932a965baf9",
+          "program": {
+            "scene_id": "user.vp-rotating-center-flower",
+            "content_hash": "sha256:1c909d44392920d35ba544dd681217e24b57511dcfe77436f76fab377466db69",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-seamless-ripple-field": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -33178,11 +35620,98 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-seamless-ripple-field",
+          "publisher": "vrch",
+          "name": "Seamless Ripple Field",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "9cae042c6bd9e24ba5c4271c0e6c89fad19b7d68ea49db18649606aa62bc31c2"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.beat",
+              "audio.v2.low",
+              "audio.v2.high",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features",
+              "audio.v2.energy",
+              "audio.vibingart.v1.state.seamless-ripple-field"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/seamless-ripple-field/CHANGELOG.md",
+              "size": 461,
+              "sha256": "9d9d5e696d6e5443a597dbe3ede8ac9e75bdc23a4512394d761032df7068d478"
+            },
+            {
+              "role": "license",
+              "path": "visuals/seamless-ripple-field/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/seamless-ripple-field/definition.json",
+              "size": 8168,
+              "sha256": "74cc9ec2c1b7b27defe872d645092939948aae40c66f158682dd4959243219e8"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/seamless-ripple-field/guide.md",
+              "size": 1271,
+              "sha256": "7d4567eea06593fe83dfd32871ad0d2df3ebbe27e959189a8cf9c55e1e6bd3e7"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/seamless-ripple-field/thumbnails/selector-user.vp-seamless-ripple-field.webp",
+              "size": 20444,
+              "sha256": "4252e2ec46b053979f2d5fe9e60f674842c141423881d5ce265a2177925aec66"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/seamless-ripple-field/visual.json",
+              "size": 693,
+              "sha256": "23aee94c802c2418e86fd4da6576d662bab7f8ad11f4dc0ef5d1ca58559e018c"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "d347020caee3fcb498944281b0bfc22eacc8be949248df6ae8aff1ef3ee3ca81",
+          "package_digest": "eccd7c7ed05ba896a3810ce9a69eacd8ffe2e4901fdc99d9f2e7fa18446cfd29",
+          "program": {
+            "scene_id": "user.vp-seamless-ripple-field",
+            "content_hash": "sha256:9cae042c6bd9e24ba5c4271c0e6c89fad19b7d68ea49db18649606aa62bc31c2",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-shader-line-repair": {
-      "latest": "1.1.3",
+      "latest": "1.1.4",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -33607,6 +36136,92 @@
           "program": {
             "scene_id": "user.vp-shader-line-repair",
             "content_hash": "sha256:e2810f7348680d23b7a736e0c24b3b96c0d4043384e7c633ebb17816aff62d11",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.4": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-shader-line-repair",
+          "publisher": "vrch",
+          "name": "Shader Line Repair",
+          "version": "1.1.4",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "33e467b512f38b896be141bef7414d167816db48a1d2e0ea4e5bf6367b814d6e"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.mid",
+              "audio.vibingart.v1.features",
+              "audio.v2.energy"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/shader-line-repair/CHANGELOG.md",
+              "size": 544,
+              "sha256": "d9ec1c8aae96e9a4b5d84f408254eb7876614c1f069b65a66f0cfdeb2cd54926"
+            },
+            {
+              "role": "license",
+              "path": "visuals/shader-line-repair/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/shader-line-repair/definition.json",
+              "size": 7748,
+              "sha256": "9b9d7a1d24d2bd6ca2cc460f7ba55a9ae897e5a181c611d430b3c580bbc4a6be"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/shader-line-repair/guide.md",
+              "size": 1127,
+              "sha256": "c74bd2a57d782eac38611306a5babaf2c13ba84cc4d2c8ae85d84806e07ff8c6"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/shader-line-repair/thumbnails/selector-user.vp-shader-line-repair.webp",
+              "size": 23836,
+              "sha256": "b2e30534abe91e13aefd6179dcd285ec52f894b924929be46d2ea34fb8db20a2"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/shader-line-repair/visual.json",
+              "size": 676,
+              "sha256": "aa7952b0defca45a697c060df3da7443b9d09b5081e66b518e8bce667cdf64dd"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "1f6bb506791187a0dac8ddb4d32b2218946e7b9451478bac24154b7ccb25282a",
+          "package_digest": "32ee14c088319b7f40deffdf4c89d0740b1610a3e0262b475164db61059411a2",
+          "program": {
+            "scene_id": "user.vp-shader-line-repair",
+            "content_hash": "sha256:33e467b512f38b896be141bef7414d167816db48a1d2e0ea4e5bf6367b814d6e",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -34577,7 +37192,7 @@
       }
     },
     "user.vp-stronger-sand-resonance": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -34834,11 +37449,97 @@
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
+        },
+        "1.1.2": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-stronger-sand-resonance",
+          "publisher": "vrch",
+          "name": "Stronger Sand Resonance",
+          "version": "1.1.2",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "aa2e89a090a1d6cc5108896b9bd985750efbcaecbfe25e119055b763ae4c72ed"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features",
+              "audio.v2.beat"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/stronger-sand-resonance/CHANGELOG.md",
+              "size": 537,
+              "sha256": "49d7809d144ebde59d1337af1a044ae7c186cad8ec7e78b24fc7a61bc94192b8"
+            },
+            {
+              "role": "license",
+              "path": "visuals/stronger-sand-resonance/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/stronger-sand-resonance/definition.json",
+              "size": 6684,
+              "sha256": "0be87a1f93383c89121e96760a31e46ef363b0376902cd72722bc3c5fa4cb37a"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/stronger-sand-resonance/guide.md",
+              "size": 1006,
+              "sha256": "ebd0533c42eba5285476888898996a4bad2e51cb2dfd6e5b53a2e7c64fdca2fd"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/stronger-sand-resonance/thumbnails/selector-user.vp-stronger-sand-resonance.webp",
+              "size": 76790,
+              "sha256": "db6dad0ed70525bc916eef2f4d723609cf8354e0021f08e5724ab2255530b67c"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/stronger-sand-resonance/visual.json",
+              "size": 682,
+              "sha256": "066a29be0bad1923efe3245410d487bbac996624eb7bc055ed81f1a38d318d6a"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "eb9390a3838af056c4a334e738e8cbf6773dae1ee9c9d049e3ef0713334dc57f",
+          "package_digest": "dd3660dfbc7c044503b05c853ff9d48635da841f94a8f0e8e89667a229c58508",
+          "program": {
+            "scene_id": "user.vp-stronger-sand-resonance",
+            "content_hash": "sha256:aa2e89a090a1d6cc5108896b9bd985750efbcaecbfe25e119055b763ae4c72ed",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
         }
       }
     },
     "user.vp-three-d-floral-depth": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -35206,6 +37907,99 @@
           "program": {
             "scene_id": "user.vp-three-d-floral-depth",
             "content_hash": "sha256:9a6ad5f019399b81181545aff2820bea62ca2b88aa1f4ddfdfea829a4af714a1",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-three-d-floral-depth",
+          "publisher": "vrch",
+          "name": "Three-D Floral Depth",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "9ecb58c7f69781e99d864307cc15820b7da8832470fa3c8cc166088a2102cdf1"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main"
+            ],
+            "sources": [
+              0,
+              1
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "tracking.hand.center_x",
+              "tracking.hand.center_y",
+              "tracking.hand.confidence",
+              "tracking.hand.pinch",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.three-d-floral-depth"
+            ],
+            "analysis": [
+              "hand"
+            ],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/three-d-floral-depth/CHANGELOG.md",
+              "size": 649,
+              "sha256": "9ffdc911996185f9efc5ad61d16cee23df2b4e88c4fbc6cecb67a50a2d31054f"
+            },
+            {
+              "role": "license",
+              "path": "visuals/three-d-floral-depth/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/three-d-floral-depth/definition.json",
+              "size": 11951,
+              "sha256": "61203b50fd5f05a1d3663343aef49c5f922c24f411582aeb7e55ad9d41addda2"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/three-d-floral-depth/guide.md",
+              "size": 1706,
+              "sha256": "b1d7b033913495ac919a7cd902c8917d2e61a29af66302fd448eca10a5639552"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/three-d-floral-depth/thumbnails/selector-user.vp-three-d-floral-depth.webp",
+              "size": 10438,
+              "sha256": "6afb3dd5488eeacc2e5955fa2ca698595c5362941345ede6b7894f2fb0a510e4"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/three-d-floral-depth/visual.json",
+              "size": 760,
+              "sha256": "ff6e318bb33be04dfffe6c72d3741499a5c8019c8bd251059fb9c7f752a01e07"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "184eb9cf455992fc90c86cab738c2f140b8764eb",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "51005903333ebe37fd41db996681fc4b9b1fffc913b75cfed586e991fea46146",
+          "package_digest": "caa5c0e59381ccbb62c8ab90a2425ba572e9f65d56d20e8b0d056d51d65e0c12",
+          "program": {
+            "scene_id": "user.vp-three-d-floral-depth",
+            "content_hash": "sha256:9ecb58c7f69781e99d864307cc15820b7da8832470fa3c8cc166088a2102cdf1",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -36764,6 +39558,11 @@
         "sha256": "9f2875d371da11f740121fcacbd341a4ea9fa1f42315e67e7e18aff721488aba",
         "size": 64567,
         "package_digest": "80e8fb981cc4e2dc9298cfaeae1ac5463d8fc3a60d5ecdb86e0be7aacf75f4fc"
+      },
+      "1.2.2": {
+        "sha256": "4de3b6ca82e1a0080a21467bd85632f43d8ef73653a42b28f781e9d8852104c0",
+        "size": 64650,
+        "package_digest": "876e0d89bab479a1f73fb56c2470a88059c89d64fcff6f74cd95bf68e9034b47"
       }
     },
     "user.vp-amplified-audio-pulse": {
@@ -36803,6 +39602,11 @@
         "sha256": "80ac93aadb4e52a0b9437740cabd83508f5bf3925b18d72027f01c4c2c901bf4",
         "size": 63665,
         "package_digest": "265f40363edd4c7ca9046a0fe5ce78c37cb9edc988edc48a9543080a465ac964"
+      },
+      "1.1.2": {
+        "sha256": "5b4e380d1ca5ccc2531f0b8d76bced0c7b899ac9022888bbed0ae4834e495cc5",
+        "size": 63781,
+        "package_digest": "0d27d04b2a4a5527e9ce700a71683504e5e97dec999bf45d020a26839182ca92"
       }
     },
     "user.vp-audio-glitch-field": {
@@ -36908,6 +39712,11 @@
         "sha256": "c203b9a00047613f576d16b0b0637fe32cc9ee7aa40833b9b02b80731dde5c91",
         "size": 22672,
         "package_digest": "56bf3631b0765787cc18b6ecd8f473701c3f710214b9d2db77119c4943fa4855"
+      },
+      "1.1.3": {
+        "sha256": "7207309bbfd3f2d1414129d885da4bdf614ea1913b2755305476cc0bca4988b0",
+        "size": 23974,
+        "package_digest": "7fda4943fb17a42caaec13979709557d91d36facfd8b43d14d8dfce5fb1029d2"
       }
     },
     "user.vp-blooming-flower-mosaic": {
@@ -36925,6 +39734,11 @@
         "sha256": "6ad586e2d9bcbf471c639f859d80fd6e2399b8276d66032a0d98d837b0187596",
         "size": 61017,
         "package_digest": "ab6f021b7f851142862fd48cf2043d51c1386cd10ccb4bbfaca5834dde941afd"
+      },
+      "1.1.2": {
+        "sha256": "5cc008db7b9efb4512778aa0238370395fc4b66ac4e7d498bb5453ff7e4fb1e1",
+        "size": 61355,
+        "package_digest": "4af909248206700a8887ba3a831e4f0f2f4a7754184b8850dd078123bd5a66c2"
       }
     },
     "user.vp-bounce-collision": {
@@ -36942,6 +39756,11 @@
         "sha256": "9d989bb609a90ce468d57e6e10040bea2aa16ef95b7b1904a41b7fd68ed169fa",
         "size": 62084,
         "package_digest": "15a31c5bada2f5b1d1a318a4835b08202eb91a51fde6cb3f1b2f845b09db241b"
+      },
+      "1.1.2": {
+        "sha256": "bb795ff2c92bef3c170da67d150248c97dbe0feb4e928fcdf75aac448f916d7c",
+        "size": 62963,
+        "package_digest": "5aed047a3a6a3be3d2e71516bde42bfe36887d0e668987f52fc6f4d7e48df893"
       }
     },
     "user.vp-brighter-gem-shimmer": {
@@ -36964,6 +39783,11 @@
         "sha256": "86090660cd17f5ee6d3673b83f967e644698b0f7fc54c5778f3fd0b63cadabac",
         "size": 75126,
         "package_digest": "d2d6a6dbc81706da5b93a8eafd06b0f11c0b69625766c7f823f37a5c120dfb50"
+      },
+      "1.1.3": {
+        "sha256": "9ad9046e9f33f8aff4d943987f73b2dd0566d593105168d71c06bf19d308b09c",
+        "size": 75321,
+        "package_digest": "49ce4c9c589aa8fb7f7a4adec18d06fdbda269d401325adebeb658aa9054eb7f"
       }
     },
     "user.vp-chromatic-bloom": {
@@ -36986,6 +39810,11 @@
         "sha256": "51d5b18421cb1d5615e07ce6d26ab1cee2f2f356e8fde128e249c1b485e72ead",
         "size": 25909,
         "package_digest": "368b0bb5328bf338731390c66d242a220e88e5d6b019ce45ee82e77952bef90a"
+      },
+      "1.1.3": {
+        "sha256": "0a58cece9cc6816ecb5bec4f5c45c9db932c5651e57e926fc821dde7bbc9791d",
+        "size": 26282,
+        "package_digest": "72c603b142fad955aecd361b15a8457cf7bf6f57e683f365d391cc3b4dbd720d"
       }
     },
     "user.vp-chromatic-octopus": {
@@ -37013,6 +39842,11 @@
         "sha256": "a6f240e20b9ac6a90d3b7cacf538d9b2830546ca95ca6279e7b9b2df887a946c",
         "size": 27830,
         "package_digest": "3dddbd50b7df0c2afbf72f13b600d588e49e7f4d5f8f9134057feba442b38de3"
+      },
+      "1.1.4": {
+        "sha256": "f290063193c55b98e7e8afae1235819af7d26bc37a9668e99ac9caed536313fa",
+        "size": 27960,
+        "package_digest": "67df421e8325a3623acb4187491b67b9956681c245c3e41eef4f9a6d60cb4360"
       }
     },
     "user.vp-chromatic-pulse": {
@@ -37030,6 +39864,11 @@
         "sha256": "ea148bddbff5b66bcd59af1923f379fa6cbb4971bdec44422b2045f34a9008c6",
         "size": 80983,
         "package_digest": "d971a7ec86a7443355e99190142362fe939bd8dde548017adfcaa11fa14cfcda"
+      },
+      "1.1.2": {
+        "sha256": "4789dddae66d5157f8f5f1cc950dcc6c88842a3fe2281e4d6ba948ffc03d620e",
+        "size": 81093,
+        "package_digest": "e48841132d5e33d51dbe56f756812ce76f33e930a525b78e79007f28b8217dc2"
       }
     },
     "user.vp-clear-crystal-core": {
@@ -37101,6 +39940,11 @@
         "sha256": "58ec72eb4d3383d870a65ab4006c4dab620a665b910d7649a80aa5055665c5d7",
         "size": 127102,
         "package_digest": "e8133e9fec8ab8a0cfbc659753c061c5dbfefb9d9601aaece202712da4135dc1"
+      },
+      "1.1.4": {
+        "sha256": "4c5f795c926d0bbe7f9f3b90c5f66c51a3b9e623f9090ab62a6769d2534eeb85",
+        "size": 129390,
+        "package_digest": "ebda9cbb15f28258f3de05b9425accab98bafff0a4b4fb406314d79a7daccee7"
       }
     },
     "user.vp-crimson-thorn-slime": {
@@ -37128,6 +39972,11 @@
         "sha256": "7f04ac07e6d440e4067933e8566d8cfac9420510d2d54b72cb812264c8e83c8e",
         "size": 49696,
         "package_digest": "e4738e8900785f27752ae160534ab45772b501f4298af030b81627bc25a735d9"
+      },
+      "1.1.4": {
+        "sha256": "6ea451e16662fbe84ee7c663f94a78281d5e99045cf3ed50ecfa400cc2ae268a",
+        "size": 51685,
+        "package_digest": "468ec24ca89bd296bc37f4cbf27f75766a5644c7a8b10b4bbd20dd2b02d4cb05"
       }
     },
     "user.vp-crt-signal-rupture": {
@@ -37184,6 +40033,11 @@
         "sha256": "dc921ceada3f7be69db8c8d6d2dcff1dcd0dca032e9c9f05985d6d66ccd6527a",
         "size": 75150,
         "package_digest": "b2f624aae0543a364e6db96f1d751549db80fc285cc315a58c7aabb4c1fa5d38"
+      },
+      "1.1.2": {
+        "sha256": "f62f01ca38cfcaa21b9c72ad8007367c2d6c9ffcc21e039a0e463bfd1817003e",
+        "size": 75706,
+        "package_digest": "262c1ae71f21b3ffed8e02abcbb021b6170615d342845b964ce83b4664781686"
       }
     },
     "user.vp-datamosh-street": {
@@ -37233,6 +40087,11 @@
         "sha256": "f2e6c5c0632a7abc2103374592755024cc690fa4f57ff20c64b2a5b402a3ba31",
         "size": 96128,
         "package_digest": "d75a6c8abf10979a370d13abdd534cfaa2d66aa4b437813b73da29a5b51381a0"
+      },
+      "1.1.3": {
+        "sha256": "df09da3fa51cbf1eba7af1b2f82c4216b4f160809c3b1343ddd4b469b5effbea",
+        "size": 98174,
+        "package_digest": "d8c41193c4268ebf8abc940c8ea73b4c6512db24828954c276ec47ef558b5438"
       }
     },
     "user.vp-diverging-amber-rings": {
@@ -37250,6 +40109,11 @@
         "sha256": "df9f8b227433dfcd8c68d2852903bcc58cf82671414abbca4bb64f0714a5e214",
         "size": 84651,
         "package_digest": "0cf7dd3c119dd35c1225e999a28c13ac1b79cff28d75a557dad6472f6edc86a5"
+      },
+      "1.1.2": {
+        "sha256": "d23c709ea68db10897758cba637b6358f6054ffabb8a97400b106868fd618be6",
+        "size": 85598,
+        "package_digest": "330df519bfe873398638e819862f3954b234c9ec5ef809cef9eb5c5a2800699c"
       }
     },
     "user.vp-energy-sphere-repair": {
@@ -37333,6 +40197,11 @@
         "sha256": "d931d98dfb6673f40fe84cc5d75eb85945586f37772f272f031d5a30fac7d06d",
         "size": 51627,
         "package_digest": "2e791c55dcad2ab19956ddc3f4a01d3731d3558f8a03b0d2aba92500191bee95"
+      },
+      "1.1.3": {
+        "sha256": "aa030d3c5430689023166f9b2a126d3cd4bea9617bd2d8a373a7051e01df1316",
+        "size": 53913,
+        "package_digest": "9b7f7385ff3834f36c1d1313db65d972ddc7f5df9c30a1a26f4c6a5315b74d59"
       }
     },
     "user.vp-fluorescent-gearflow": {
@@ -37416,6 +40285,11 @@
         "sha256": "abca23bd1e555ab4a20df772cac0d78b4cd31944edeb426e5b7a54ebd4ce5023",
         "size": 31060,
         "package_digest": "4403c187abeae963d5de444cba42ef17c0ab04f6c684c2e728e636985ead053c"
+      },
+      "1.1.3": {
+        "sha256": "f500e7191f078831e7c07436c506d8abd8e0b8f0d86d9454a22b725e0f37dcee",
+        "size": 32441,
+        "package_digest": "bda1753dc47147437aeb1519079b3841814f81e381d700e67ce96117bab160bb"
       }
     },
     "user.vp-gradient-louvers": {
@@ -37455,6 +40329,11 @@
         "sha256": "7b27ac7c6b5e93560990e34bc5782bbbbcce455dabbfbd3ca7302b3be32ddfff",
         "size": 46584,
         "package_digest": "0529fe233e4ecdc435cb403d0c3fc6e1df19d9e0320ed873c5b68e13196a0360"
+      },
+      "1.1.3": {
+        "sha256": "cab4ac944d612e0c7e92356eff3b4eea7e5178214d59d9b2495873dea96a61d0",
+        "size": 46817,
+        "package_digest": "28f5e607e36d2a3365965b77cbfcd311aa0e2b728b5dc2dc432daa774f14f13d"
       }
     },
     "user.vp-independent-dot-rhythm": {
@@ -37472,6 +40351,11 @@
         "sha256": "d39c4ee8b3fcb8902a3e39292fcd408b4cca168ab868c741410e0056e16107ee",
         "size": 93229,
         "package_digest": "5eb450d157be7cdf8ebec27a43f8477d330e5dca5e61360a271c3cf0e954ff1c"
+      },
+      "1.1.2": {
+        "sha256": "c18bc597ef7e61a06eca6924eb57996abe44af68e0090a52f32ac3ced91b895b",
+        "size": 93344,
+        "package_digest": "23df885b76ef559f916d6900f475724b5afa112bacef040eb9d383c4ef6897b8"
       }
     },
     "user.vp-independent-line-drift": {
@@ -37528,6 +40412,11 @@
         "sha256": "6c37743bcdd015e2a42201d1c389f60c40d08810c600b1216baae255e4848b2b",
         "size": 35060,
         "package_digest": "df037269d23b9d1f93b1579556fe4c0f2ff7c1cd78a4f96bd0c3b06926e38502"
+      },
+      "1.1.3": {
+        "sha256": "de20411edc7027b32d5d8477c5aabbe2de658c1a039f3f1da0ee3359150c02df",
+        "size": 35377,
+        "package_digest": "85cbfd8ec90f6aabc2a8bacef2ce58c9f21cc2476736c64b5ed0e17051a5513f"
       }
     },
     "user.vp-iridescent-film-geometry": {
@@ -37719,6 +40608,11 @@
         "sha256": "2c753a2dbe3fc057908de785984d68f37bc2bc18f14f5d6009b5e5b2c756efa6",
         "size": 30603,
         "package_digest": "e9fa8bb41665aa046861580989f55ac719164eabc8fa5e0292d07d1002c205e8"
+      },
+      "1.1.4": {
+        "sha256": "59c708a193aab0a0eff99adc959361234d91d8de66ecb158caed2a70ff812cbf",
+        "size": 30671,
+        "package_digest": "fc80900ed35af119946dd8eec8cff323823882cec90eee9f214f7a3f3405ee51"
       }
     },
     "user.vp-more-blooming-flowers": {
@@ -37819,6 +40713,11 @@
         "sha256": "3e9b4f5f17baefb8b9962919bdf81ab98ce2261b661d00f71ac4d0d7fda4c93b",
         "size": 55489,
         "package_digest": "ea2bcc3a78fd8273ba41267840c9d2135ea83a31c4b4033d0eac241bce9b7411"
+      },
+      "1.1.2": {
+        "sha256": "6828a1cbb9addbbe9ac30aa4200cd7bf5e186e43adb8d8a7ad8c8b760aab3cd3",
+        "size": 55555,
+        "package_digest": "8014ef56a7330925a89fb368fcb5cdcebcc2ee7c18f6c510ae0a1a94c7af8538"
       }
     },
     "user.vp-nested-kaleidoscope": {
@@ -37863,6 +40762,11 @@
         "sha256": "7b9ee7ec45056accbe4cb8aa1bea6a061231f1412cdcc3bf7d383c1cf3881a2b",
         "size": 55712,
         "package_digest": "bbb6d068cbaf47c21a407f3affc6d5124e34e0cab3fcaed6c7b213614ec9d662"
+      },
+      "1.1.3": {
+        "sha256": "07fe728497036e06297713b000c54c6f0c70dc38b46cd2d22752b36e6472e2e7",
+        "size": 55788,
+        "package_digest": "44950348d46a590a48bcb496cd130f62cf3808455ebe7c011217f4f3c30880e1"
       }
     },
     "user.vp-peacock-feather-radiance": {
@@ -37934,6 +40838,11 @@
         "sha256": "37387f36d59d03c14d36f58f4309c0ca98a6a5dd1a00ecdc37b51b0880b0cce0",
         "size": 52469,
         "package_digest": "1b86f817446999c0f1613e9ba4c0883a0638e0a3759cd8f43003f7b28988c080"
+      },
+      "1.1.2": {
+        "sha256": "d2e88a0cdc4504cb1e863e5e1e809f4d1e75a48173529362da1162bb0206b0c1",
+        "size": 52571,
+        "package_digest": "d740cd72173457f8a150b434d0e10a0f2022454808c78de7fb8ba63f8e66e793"
       }
     },
     "user.vp-pulse-mirror-burst": {
@@ -38007,6 +40916,11 @@
         "sha256": "bfb12c23693d0399dcada242a7faf19a7e22a57647a6c980c1cf43e0a809dca7",
         "size": 105759,
         "package_digest": "a6ce0c67e23922fa71c3774a42bbb20faf2fae9c49013ed34c3fb35efe24f800"
+      },
+      "1.1.3": {
+        "sha256": "c2f6b426c7dd871b85878f2c2e3991868d009bc281df2b88d57eec1ba18b7be8",
+        "size": 105838,
+        "package_digest": "9cc75932151eee023ebddda03d9a6398a6a9cd1a93fee9d20d7e67bf3ae04340"
       }
     },
     "user.vp-reactive-green-veins": {
@@ -38090,6 +41004,11 @@
         "sha256": "33a554e925b9f2cd8309ac0b29b123e1bb4650cbb62c8f22390e9530f87e33bf",
         "size": 57256,
         "package_digest": "3f4aef5a599f91e446972d58e9ef29f5a5c9ac96d245d08260363b8f72b8d7b5"
+      },
+      "1.1.2": {
+        "sha256": "60b62757e39f02683d6487261ccf85e61c010c4ee6f6a695ba3738920a5f01af",
+        "size": 58721,
+        "package_digest": "dd7e3b08e34f9c0ef75ee24a84cbb9c40cb441b3f96654b195581d150bc97907"
       }
     },
     "user.vp-richer-flame": {
@@ -38107,6 +41026,11 @@
         "sha256": "bc5bd17e448d9233068325162873a1b1992954e6b3c785fb23b9863567024beb",
         "size": 41367,
         "package_digest": "599002e5371412d2b6848696b52b4f81cedb11f83ce3ffe070252a1845fa0cd6"
+      },
+      "1.1.2": {
+        "sha256": "46ad3989c253547244667ddbd17c2fc27d2bbfe806676d8be418ca248c78b66a",
+        "size": 41703,
+        "package_digest": "f659c0bf35593d71c03e240b81808114e5e7094c9c827522e2a09d68dceec32d"
       }
     },
     "user.vp-rotating-brush-flowers": {
@@ -38134,6 +41058,11 @@
         "sha256": "7bd076f4000cd21630a73bd07055e55ad89be73e583b218778138a4fabfde1e6",
         "size": 31374,
         "package_digest": "b8ef1b856d44582570a82432f861bc70f4aa4470ed07c6622f31975a2a63cc31"
+      },
+      "1.1.4": {
+        "sha256": "879e8809aee1402fc4a1118c681af1253ec854a0a7694b86dccc9e4c43bb4e77",
+        "size": 31403,
+        "package_digest": "9889fb077f743d41b8cce50357764f6ee3dc98f9f1e81dd7f384974ce647bf11"
       }
     },
     "user.vp-rotating-center-flower": {
@@ -38156,6 +41085,11 @@
         "sha256": "7e2d7df288a40feda465cd2a721f53a7e47c236be1d22543cde93c4baf9939ea",
         "size": 41163,
         "package_digest": "bb037ebec2a6694152c6a684cf53dcbbd0e5e979ee603b308b8485416566d64b"
+      },
+      "1.1.3": {
+        "sha256": "749ed3a30af973a0ee5632545df125bfb798051c460d26b625ab8ebd6e819098",
+        "size": 42928,
+        "package_digest": "4a1ed3881ba32d0cb0fd3d32c7bdc82b2cc17ab17282f05842f3a932a965baf9"
       }
     },
     "user.vp-seamless-ripple-field": {
@@ -38173,6 +41107,11 @@
         "sha256": "0a4e403f31c9a8deb9928bc839bbaca48f243c11a267af5a9358ed183fcf2ce4",
         "size": 35910,
         "package_digest": "eb7453b2124527d659a9dab894020407eba0d432bd474e6b94fbd869dfdc1a20"
+      },
+      "1.1.2": {
+        "sha256": "775f1cedf06019b197cfddfc0a8ef8de79cc7cb82a3d98098ab0327714c89068",
+        "size": 35921,
+        "package_digest": "eccd7c7ed05ba896a3810ce9a69eacd8ffe2e4901fdc99d9f2e7fa18446cfd29"
       }
     },
     "user.vp-shader-line-repair": {
@@ -38200,6 +41139,11 @@
         "sha256": "ed339c5a483aaaa835172f29f0ad14da5a2714841fb1a467c47703c7e729fd35",
         "size": 37903,
         "package_digest": "89b2639580b2c2a4405e9da5ea5bc861b23a603a86e839af1225167314922c86"
+      },
+      "1.1.4": {
+        "sha256": "3e160a2cc1af40f963264fd9271e4dcdf2ff1f8cf346d5170e917fd9857ee6ac",
+        "size": 38723,
+        "package_digest": "32ee14c088319b7f40deffdf4c89d0740b1610a3e0262b475164db61059411a2"
       }
     },
     "user.vp-smooth-filament-field": {
@@ -38278,6 +41222,11 @@
         "sha256": "b704271cc624b4d0460f98fd709422ab63abc23096f8f38c55b5be275bda7a1b",
         "size": 90423,
         "package_digest": "fc9121e57f0bdd8f4bf79543e93235ef9bcbcd679c0a70e80f5f33a9228413de"
+      },
+      "1.1.2": {
+        "sha256": "3054deca38136ebe9da795f63064bae386eab23356c00d3bb15df9f5251f2cda",
+        "size": 90551,
+        "package_digest": "dd3660dfbc7c044503b05c853ff9d48635da841f94a8f0e8e89667a229c58508"
       }
     },
     "user.vp-three-d-floral-depth": {
@@ -38300,6 +41249,11 @@
         "sha256": "b376da83e78f996be8ac1a1e38f9345d8db7ed1232e32bf25172aacbf31bd218",
         "size": 30364,
         "package_digest": "42f2737623c0347c1f09b578196033228b352e3225733594bb99a13588433f9d"
+      },
+      "1.1.3": {
+        "sha256": "9764bac32e23b9e5d50c07bc130ff0544aed961d4d8d3e56e5adf4ae7ca544ed",
+        "size": 30521,
+        "package_digest": "caa5c0e59381ccbb62c8ab90a2425ba572e9f65d56d20e8b0d056d51d65e0c12"
       }
     },
     "user.vp-vhs-signal-drift": {
