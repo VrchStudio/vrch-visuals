@@ -1,5 +1,9 @@
 # Chromatic Octopus
 
+## [1.1.4]
+
+- Simplify faint glow and ripple detail while preserving all eight animated arms.
+
 ## [1.1.3]
 
 - Narrow the luminous wake along with the core of the ink jet.

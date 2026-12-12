@@ -1,5 +1,9 @@
 # Floating Music Circles
 
+## [1.1.3]
+
+- Make small Stem width and Bud drift turns easier to see, soften broad highlights and reuse vine motion across the frame.
+
 ## [1.1.2]
 
 - Skip distant stems and buds, and shade flowers only where the beat lights them.

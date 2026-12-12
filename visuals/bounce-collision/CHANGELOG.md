@@ -1,5 +1,9 @@
 # Bounce Collision
 
+## [1.1.2]
+
+- Reduce the cost of drawing the ten moving bodies while keeping their stripe pattern and sound response.
+
 ## [1.1.1]
 
 - Restore the original artwork and its audio response at the default controls.

@@ -1,24 +1,24 @@
 # Floating Music Circles
 
-Small rings float among bright, intertwined curves.
+Glowing vines swing in rows. Small buds slide along the canopy and rings blossom on the beat.
 
 ## Play
 
-Choose Demo rhythm, or select Mic / Line In for your own music. Open the vine spacing so the buds are easy to follow, then raise Bud drift.
+Start with Demo rhythm or choose Mic / Line In. Open up the rows with E1, bend them with E2, then turn E4 slowly to carry the buds across the gaps. For fine threads, turn E3 left. Hold a knob to return that part to the original motion.
 
 ## Performance controls
 
-- **E1 · Vine spacing** — Draw the glowing vine rows together or spread the flower bed apart.
-- **E2 · Vine reach** — Increase the side-to-side amplitude of the floating vine waves.
-- **E3 · Stem width** — Thicken the illuminated stems throughout the flower bed.
-- **E4 · Bud drift** — Vary the travel of the floating buds past the vine bed.
+- **E1 · Vine spacing** — Pull the rows into a tight weave or spread them into separate strands.
+- **E2 · Vine reach** — Flatten the curves or raise their crests until neighboring vines cross.
+- **E3 · Stem width** — Broaden the glow around each strand. The highlights soften as the stems widen.
+- **E4 · Bud drift** — Turn right to speed up the buds and beat rings. Turn left to reverse the buds and slow the rings to a stop. Either direction rocks the vines.
 
 Zoom remains available in Adjust.
 
 ## Sound
 
-The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
+The default positions preserve the original picture. Loud sounds brighten the vines and beats open flower rings.
 
-- **Low** — The vines brighten with overall level and beat, without a separate bass input. Move Vine spacing away from its starting position to let this band pull vine spacing toward its starting shape as this frequency range gets louder.
-- **Mid** — The original vine canopy has no separate midrange input. Move Vine reach away from its starting position to let this band pull vine reach toward its starting shape as this frequency range gets louder.
-- **High** — Treble wrinkles the fine edges of the vines.
+- **Low** — Move E1 away from its default. Bass pulls the rows toward their original spacing, then lets them spread or bunch again.
+- **Mid** — Move E2 away from its default. Voices and midrange notes pull the crests toward their original height.
+- **High** — Treble puts quick ripples along the edges of the stems, even at the default settings.

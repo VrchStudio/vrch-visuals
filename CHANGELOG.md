@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+- Give Floating Music Circles a clearer response to gentle turns and softer highlights on wide stems.
+
+- Reduce rendering time in Bounce Collision.
+
+- Reduce rendering work for Crayon Jitter Field.
+
+- Reduce the GPU load of Chromatic Octopus.
+
+- Reduce rendering time in Crimson Thorn Slime.
+
+## [1.4.7]
+
 - Refine the controls and sound guidance for 31 visuals, including Fluorescent Gearflow and Three-D Floral Depth.
 
 ## [1.4.6]
