@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering work for Crayon Jitter Field.
+
 - Reduce the GPU load of Chromatic Octopus.
 
 - Reduce rendering time in Crimson Thorn Slime.
