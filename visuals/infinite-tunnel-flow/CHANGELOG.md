@@ -2,6 +2,8 @@
 
 ## [1.1.3]
 
+- Share the tunnel wall noise between rays while keeping all 48 layers.
+
 - Make small turns of the tunnel depth control more visible.
 
 ## [1.1.2]

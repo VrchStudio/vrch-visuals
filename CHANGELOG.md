@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering work in Deformed Audio Orb and Infinite Tunnel Flow.
+
 - Reduce rendering work in Chromatic Bloom and Ribbon Oil Shimmer.
 
 - Reduce rendering work around the petals and vines in Rotating Center Flower.

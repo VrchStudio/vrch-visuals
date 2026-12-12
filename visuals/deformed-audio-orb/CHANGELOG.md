@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.3]
+
+- Skip repeated steps inside the lobes to reduce drawing time.
+
 ## [1.1.2]
 
 - Give the second knob direct control of spine taper across quiet and loud passages.
