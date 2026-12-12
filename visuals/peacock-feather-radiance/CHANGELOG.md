@@ -1,5 +1,9 @@
 # Peacock Feather Radiance
 
+## [1.1.3]
+
+- Skip distant feathers while preserving the outlines and moving eye patterns.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

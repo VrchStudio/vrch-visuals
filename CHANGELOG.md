@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Reduce GPU load in Audio Pulse Waves, Peacock Feather Radiance and Phosphor Lissajous.
+
+## [1.4.3]
+
 - Reduce drawing work for Vivid Neon Forms, Rotating Center Flower, Audio Reactive Pulse and Reactive Pulse.
 
 ## [1.4.2]

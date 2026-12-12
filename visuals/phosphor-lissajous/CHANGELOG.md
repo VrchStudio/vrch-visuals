@@ -1,5 +1,9 @@
 # Phosphor Lissajous
 
+## [1.1.2]
+
+- Find nearby trace points per tile while keeping both phosphor layers sharp.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
