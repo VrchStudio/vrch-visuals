@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Give Floating Music Circles a clearer response to gentle turns and softer highlights on wide stems.
+
 - Reduce rendering time in Bounce Collision.
 
 - Reduce rendering work for Crayon Jitter Field.
