@@ -76,7 +76,7 @@
       "step": 0.04,
       "widget": "slider",
       "group": "Performance",
-      "description": "Move the broad violet halo across the gold glyph."
+      "description": "Move the broad violet halo across the gold glyph. Play a beat to see its full outline."
     },
     {
       "key": "axes",

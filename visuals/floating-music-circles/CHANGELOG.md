@@ -2,6 +2,7 @@
 
 ## [1.1.3]
 
+- Match the knob descriptions to the Guide.
 - Make small Stem width and Bud drift turns easier to see, soften broad highlights and reuse vine motion across the frame.
 
 ## [1.1.2]

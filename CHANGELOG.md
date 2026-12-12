@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Clarify how the live controls move the flowers, light, ripples and grains.
+
 - Reduce the cost of glowing figures in Ghost Stickmen and animated grain in Deformed Audio Orb.
 
 - Reduce rendering work in Black Hole Core and Shader Line Repair.

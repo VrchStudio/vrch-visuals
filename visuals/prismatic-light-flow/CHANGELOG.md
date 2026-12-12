@@ -2,6 +2,7 @@
 
 ## [1.1.2]
 
+- Match the knob descriptions to the Guide.
 - Make the prism colors and light band respond to smaller turns.
 
 ## [1.1.1]

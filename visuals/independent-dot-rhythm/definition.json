@@ -64,7 +64,7 @@
       "step": 0.05,
       "widget": "slider",
       "group": "Performance",
-      "description": "Release the dots from their cell centers so each wanders on its own orbit."
+      "description": "Turn right to send each dot farther from its cell center. The starting position is close to the smallest orbit."
     },
     {
       "key": "ovals",

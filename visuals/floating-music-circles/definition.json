@@ -40,7 +40,7 @@
       "step": 0.003,
       "widget": "slider",
       "group": "Performance",
-      "description": "Draw the glowing vine rows together or spread the flower bed apart."
+      "description": "Pull the rows into a tight weave or spread them into separate strands."
     },
     {
       "key": "reach",
@@ -52,7 +52,7 @@
       "step": 0.01,
       "widget": "slider",
       "group": "Performance",
-      "description": "Increase the side-to-side amplitude of the floating vine waves."
+      "description": "Flatten the curves or raise their crests until neighboring vines cross."
     },
     {
       "key": "stem",
@@ -64,7 +64,7 @@
       "step": 0.002,
       "widget": "slider",
       "group": "Performance",
-      "description": "Spread the glow across each stem while keeping its bright core distinct."
+      "description": "Turn right to widen the glowing stems, or left to draw fine threads."
     },
     {
       "key": "drift",
@@ -76,7 +76,7 @@
       "step": 0.009,
       "widget": "slider",
       "group": "Performance",
-      "description": "Send the buds drifting faster across the screen and rock the vines beneath them."
+      "description": "Turn right to speed up the buds and beat rings. Turn left to reverse the buds and slow the rings to a stop. Either direction rocks the vines."
     }
   ],
   "signals": [

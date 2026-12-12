@@ -2,6 +2,7 @@
 
 ## [1.1.3]
 
+- Match the knob descriptions to the Guide.
 - Increase the response of the seal and engraving controls and explain how the halo follows the beat.
 
 ## [1.1.2]

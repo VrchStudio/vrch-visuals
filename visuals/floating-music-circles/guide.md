@@ -1,6 +1,6 @@
 # Floating Music Circles
 
-Glowing vines swing in rows. Small buds slide along the canopy and rings blossom on the beat.
+Glowing vines swing in rows. Buds bob up and down, and rings blossom on the beat.
 
 ## Play
 
@@ -10,7 +10,7 @@ Start with Demo rhythm or choose Mic / Line In. Open up the rows with E1, bend t
 
 - **E1 · Vine spacing** — Pull the rows into a tight weave or spread them into separate strands.
 - **E2 · Vine reach** — Flatten the curves or raise their crests until neighboring vines cross.
-- **E3 · Stem width** — Broaden the glow around each strand. The highlights soften as the stems widen.
+- **E3 · Stem width** — Turn right to widen the glowing stems, or left to draw fine threads.
 - **E4 · Bud drift** — Turn right to speed up the buds and beat rings. Turn left to reverse the buds and slow the rings to a stop. Either direction rocks the vines.
 
 Zoom remains available in Adjust.

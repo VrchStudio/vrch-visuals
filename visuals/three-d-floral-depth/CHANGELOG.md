@@ -2,6 +2,7 @@
 
 ## [1.1.3]
 
+- Match the knob descriptions to the Guide.
 - Make small turns change the haze more clearly and describe the flower’s movement in the guide.
 
 ## [1.1.2]

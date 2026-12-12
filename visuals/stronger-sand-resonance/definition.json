@@ -76,7 +76,7 @@
       "step": 0.009,
       "widget": "slider",
       "group": "Performance",
-      "description": "Bring coarse sand grains above the smooth chalk surface."
+      "description": "Break the smooth chalk ridges into coarse, displaced sand grains."
     }
   ],
   "signals": [

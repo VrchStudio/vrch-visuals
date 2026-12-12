@@ -2,6 +2,7 @@
 
 ## [1.1.2]
 
+- Match the knob descriptions to the Guide.
 - Make each turn change the ripple lobes and iridescent colors more clearly.
 
 ## [1.1.1]

@@ -76,7 +76,7 @@
       "step": 0.15,
       "widget": "slider",
       "group": "Performance",
-      "description": "Bend each circular front into three revolving lobes."
+      "description": "Bend each circular front into three lobes."
     },
     {
       "key": "crest",

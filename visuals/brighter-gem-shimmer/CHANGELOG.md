@@ -2,6 +2,7 @@
 
 ## [1.1.3]
 
+- Match the knob descriptions to the Guide.
 - Make a left turn narrow and dim the reflections, and a right turn brighten them with treble.
 
 ## [1.1.2]

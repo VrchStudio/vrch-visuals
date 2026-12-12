@@ -76,7 +76,7 @@
       "step": 2.5,
       "widget": "slider",
       "group": "Pattern",
-      "description": "Spread or tighten the two diagonal reflections and raise their treble response off the starting width."
+      "description": "Turn right to spread the two diagonal reflections and brighten them with treble. Turn left to narrow and dim them."
     }
   ],
   "signals": [

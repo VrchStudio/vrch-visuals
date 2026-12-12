@@ -64,7 +64,7 @@
       "step": 0.005,
       "widget": "slider",
       "group": "Performance",
-      "description": "Slide the center of the flower from the left side of the frame to the right without changing the petal radius."
+      "description": "Slide the flower a little left or right of center without changing the petal radius."
     },
     {
       "key": "folds",
@@ -76,7 +76,7 @@
       "step": 1.0,
       "widget": "slider",
       "group": "Performance",
-      "description": "Add or subtract raised petals from the bloom."
+      "description": "Add or subtract petal folds. Above and below center, the outline bends along raised radial creases."
     },
     {
       "key": "mist",
