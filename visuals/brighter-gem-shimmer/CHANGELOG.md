@@ -1,5 +1,9 @@
 # Brighter Gem Shimmer
 
+## [1.1.3]
+
+- Make a left turn narrow and dim the reflections, and a right turn brighten them with treble.
+
 ## [1.1.2]
 
 - Clarify Gem density, turn the facets together and avoid washing out the inlays.

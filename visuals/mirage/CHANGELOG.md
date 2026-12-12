@@ -1,5 +1,9 @@
 # Mirage
 
+## [1.1.4]
+
+- Make each adjustment to the blue fringe more visible.
+
 ## [1.1.3]
 
 - Curl the petals progressively around the center while keeping their edges continuous.

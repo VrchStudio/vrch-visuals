@@ -1,5 +1,9 @@
 # Seamless Ripple Field
 
+## [1.1.2]
+
+- Make each turn change the ripple lobes and iridescent colors more clearly.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

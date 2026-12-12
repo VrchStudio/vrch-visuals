@@ -85,7 +85,7 @@
       "default": 0.22,
       "min": 0.02,
       "max": 1.25,
-      "step": 0.05,
+      "step": 0.1,
       "widget": "slider",
       "group": "Performance",
       "description": "Bring the floating pink, blue and amber lights forward from the backdrop."

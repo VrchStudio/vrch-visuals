@@ -49,7 +49,7 @@
       "default": 145.0,
       "min": 45.0,
       "max": 250.0,
-      "step": 1.0,
+      "step": 3,
       "widget": "slider",
       "group": "Performance",
       "description": "Pack fine barbs close together or spread them into visible bands."
@@ -61,7 +61,7 @@
       "default": 0.31,
       "min": 0.08,
       "max": 0.72,
-      "step": 0.02,
+      "step": 0.055,
       "widget": "slider",
       "group": "Performance",
       "description": "Widen the fan of filaments around each shaft."

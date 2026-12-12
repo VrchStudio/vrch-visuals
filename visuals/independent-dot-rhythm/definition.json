@@ -49,7 +49,7 @@
       "default": 0.055,
       "min": -0.1,
       "max": 0.32,
-      "step": 0.016,
+      "step": 0.035,
       "widget": "slider",
       "group": "Performance",
       "description": "Open or close the dark holes in the colored ink."
@@ -61,7 +61,7 @@
       "default": 0.006,
       "min": 0.0,
       "max": 0.4,
-      "step": 0.015,
+      "step": 0.05,
       "widget": "slider",
       "group": "Performance",
       "description": "Release the dots from their cell centers so each wanders on its own orbit."

@@ -1,5 +1,9 @@
 # Rotating Brush Flowers
 
+## [1.1.4]
+
+- Keep fine brush marks visible and make each step easier to see.
+
 ## [1.1.3]
 
 - Make width and cream coverage increase clockwise and clarify displaced petals.

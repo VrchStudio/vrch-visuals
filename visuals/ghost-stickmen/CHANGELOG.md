@@ -1,5 +1,9 @@
 # Ghost Stickmen
 
+## [1.1.3]
+
+- Make figure height respond more visibly to each turn.
+
 ## [1.1.2]
 
 - Share the moving figures across pixels and limit calculations for distant glows.

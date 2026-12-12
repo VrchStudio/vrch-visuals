@@ -85,7 +85,7 @@
       "default": 0.25,
       "min": 0,
       "max": 1.1,
-      "step": 0.01,
+      "step": 0.025,
       "widget": "slider",
       "group": "Pattern",
       "description": "Bend the broad rings into interlocking ripples."
@@ -97,7 +97,7 @@
       "default": 2,
       "min": 0,
       "max": 7,
-      "step": 0.05,
+      "step": 0.2,
       "widget": "slider",
       "group": "Pattern",
       "description": "Curl the twelve petals alternately around the wheel."
@@ -107,9 +107,9 @@
       "label": "Facet relief",
       "type": "float",
       "default": 0.65,
-      "min": 0.12,
+      "min": 0.35,
       "max": 2.6,
-      "step": 0.05,
+      "step": 0.1,
       "widget": "slider",
       "group": "Pattern",
       "description": "Narrow the lit ridges and deepen the spaces between them."

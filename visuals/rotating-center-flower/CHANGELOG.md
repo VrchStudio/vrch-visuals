@@ -1,5 +1,9 @@
 # Rotating Center Flower
 
+## [1.1.3]
+
+- Make small adjustments to the etched lines more visible.
+
 ## [1.1.2]
 
 - Skip empty areas between petals and branches while preserving fine strokes.

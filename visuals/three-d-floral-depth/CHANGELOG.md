@@ -1,5 +1,9 @@
 # Three-D Floral Depth
 
+## [1.1.3]
+
+- Make small turns change the haze more clearly and describe the flower’s movement in the guide.
+
 ## [1.1.2]
 
 - Move the bloom across the screen separately from opening its petals.

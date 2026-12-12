@@ -61,7 +61,7 @@
       "default": 0.05,
       "min": 0.015,
       "max": 0.19,
-      "step": 0.008,
+      "step": 0.022,
       "widget": "slider",
       "group": "Performance",
       "description": "Grow the thin vein into a thick dark band with a bright rim."

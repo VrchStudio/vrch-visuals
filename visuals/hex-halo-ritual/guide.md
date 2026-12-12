@@ -9,7 +9,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Move Halo radius
 ## Performance controls
 
 - **E1 · Seal radius** — Stretch the center of the six-pointed seal out toward the halo.
-- **E2 · Halo radius** — Move the broad violet halo across the gold glyph.
+- **E2 · Halo radius** — Move the broad violet halo across the gold glyph. Play a beat to see its full outline.
 - **E3 · Sigil angle** — Change the angles between the six line junctions inside the seal.
 - **E4 · Sigil engraving** — Engrave the fine construction lines as wide gold bands.
 

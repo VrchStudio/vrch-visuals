@@ -9,7 +9,7 @@ Move Bloom position to place the flower off center, then open Corolla radius unt
 ## Performance controls
 
 - **E1 · Corolla radius** — Change the radius of both overlapping flower outlines.
-- **E2 · Bloom position** — Slide the center of the flower from the left side of the frame to the right without changing the petal radius.
+- **E2 · Bloom position** — Slide the flower a little left or right of center without changing the petal radius.
 - **E3 · Petal count** — Add or subtract petal folds. Above and below center, the outline bends along raised radial creases.
 - **E4 · Depth haze** — Bring the floating pink, blue and amber lights forward from the backdrop.
 

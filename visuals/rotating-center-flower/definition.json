@@ -61,7 +61,7 @@
       "default": 0.035,
       "min": 0.012,
       "max": 0.095,
-      "step": 0.0025,
+      "step": 0.006,
       "widget": "slider",
       "group": "Performance",
       "description": "Open the thin engraved rose lines into heavier graphite outlines."

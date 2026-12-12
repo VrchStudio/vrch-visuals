@@ -37,7 +37,7 @@
       "default": 0.18,
       "min": 0.055,
       "max": 0.39,
-      "step": 0.014,
+      "step": 0.025,
       "widget": "slider",
       "group": "Performance",
       "description": "Change the height of the ghost figures while keeping their orbits apart."

@@ -61,7 +61,7 @@
       "default": 0.2,
       "min": 0.06,
       "max": 0.64,
-      "step": 0.02,
+      "step": 0.04,
       "widget": "slider",
       "group": "Performance",
       "description": "Stretch the center of the six-pointed seal out toward the halo."
@@ -97,7 +97,7 @@
       "default": 0.035,
       "min": 0.006,
       "max": 0.2,
-      "step": 0.008,
+      "step": 0.016,
       "widget": "slider",
       "group": "Performance",
       "description": "Engrave the fine construction lines as wide gold bands."

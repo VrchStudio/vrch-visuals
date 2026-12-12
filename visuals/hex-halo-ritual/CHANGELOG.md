@@ -1,5 +1,9 @@
 # Hex Halo Ritual
 
+## [1.1.3]
+
+- Increase the response of the seal and engraving controls and explain how the halo follows the beat.
+
 ## [1.1.2]
 
 - Restore compatibility with the Pages catalog importer.

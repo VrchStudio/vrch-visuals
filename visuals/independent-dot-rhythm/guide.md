@@ -10,7 +10,7 @@ Choose Demo rhythm, or select Mic / Line In for your own music. Use Dot stretch 
 
 - **E1 · Dot lattice** — Set how many independently pulsing dots fill the field.
 - **E2 · Ink openings** — Open or close the dark holes in the colored ink.
-- **E3 · Dot wander** — Release the dots from their cell centers so each wanders on its own orbit.
+- **E3 · Dot wander** — Turn right to send each dot farther from its cell center. The starting position is close to the smallest orbit.
 - **E4 · Dot stretch** — Pull the round openings into horizontal or vertical ovals.
 
 Zoom remains available in Adjust.
@@ -20,5 +20,5 @@ Zoom remains available in Adjust.
 The four starting positions reproduce the source artwork. Off-center controls add the responses described below.
 
 - **Low** — Bass shifts the background gradient and the ink hue.
-- **Mid** — Dots use overall amplitude for their openings. There is no independent midrange input. Move Ink openings away from its starting position to let this band pull ink openings toward its starting shape as this frequency range gets louder.
+- **Mid** — At the starting position, the openings follow overall volume. After you change Ink openings, louder mids draw them back toward their starting size.
 - **High** — Treble adds grain and a soft glow to the ink dots.

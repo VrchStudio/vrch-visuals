@@ -73,7 +73,7 @@
       "default": 0.18,
       "min": 0.015,
       "max": 0.9,
-      "step": 0.035,
+      "step": 0.075,
       "widget": "slider",
       "group": "Performance",
       "description": "Push the undulating walls deeply into the tunnel cavity."

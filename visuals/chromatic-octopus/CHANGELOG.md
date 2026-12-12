@@ -2,6 +2,8 @@
 
 ## [1.1.4]
 
+- Make a single turn of each control easier to see in the tentacles and ink.
+
 - Simplify faint glow and ripple detail while preserving all eight animated arms.
 
 ## [1.1.3]

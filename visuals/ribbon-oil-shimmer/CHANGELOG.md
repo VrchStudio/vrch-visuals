@@ -1,5 +1,9 @@
 # Ribbon Oil Shimmer
 
+## [1.1.2]
+
+- Make each turn change the ribbon pattern and oil colors more clearly.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.

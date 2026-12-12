@@ -21,4 +21,4 @@ The four starting positions reproduce the source artwork. Off-center controls ad
 
 - **Low** — Bass spreads the wavefronts and strengthens the oil-colored glow. A beat moves the ripple center.
 - **Mid** — The original wavefronts have no separate midrange input. Move Ripple lobes away from its starting position to let this band pull ripple lobes toward its starting shape as this frequency range gets louder.
-- **High** — Treble raises the fine flecks on the ripple surface. Move Crest width away from its starting position to let this band pull crest width toward its starting shape as this frequency range gets louder.
+- **High** — The tiny flecks are barely visible at first. Change Crest width to let treble pull each crest back toward its original width.
