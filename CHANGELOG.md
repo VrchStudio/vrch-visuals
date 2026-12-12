@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering work in Cyber Coral Palace, Richer Flame, Diverging Amber Rings and Blooming Flower Mosaic.
+
 - Make small knob turns easier to see in 20 visuals and keep bright details visible at the ends of the controls.
 
 - Give Floating Music Circles a clearer response to gentle turns and softer highlights on wide stems.
