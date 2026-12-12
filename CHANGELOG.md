@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering time in Bounce Collision.
+
 - Reduce rendering work for Crayon Jitter Field.
 
 - Reduce the GPU load of Chromatic Octopus.
