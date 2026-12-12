@@ -1,5 +1,9 @@
 # Rotating Center Flower
 
+## [1.1.2]
+
+- Skip empty areas between petals and branches while preserving fine strokes.
+
 ## [1.1.1]
 
 - Restore the original picture and sound response at the default control settings.
