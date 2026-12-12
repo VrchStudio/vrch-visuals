@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering work around the petals and vines in Rotating Center Flower.
+
 - Reduce rendering work in Cyber Coral Palace, Richer Flame, Diverging Amber Rings and Blooming Flower Mosaic.
 
 - Make small knob turns easier to see in 20 visuals and keep bright details visible at the ends of the controls.
