@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Reduce GPU load in Rotating Brush Flowers, Clear Crystal Core and Crimson Thorn Slime.
+
+## [1.4.5]
+
 - Reduce GPU load in eight visuals including Datamosh Street, Ghost Stickmen and More Blooming Flowers.
 
 ## [1.4.4]
