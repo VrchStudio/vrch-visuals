@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce rendering work in Black Hole Core and Shader Line Repair.
+
 - Reduce rendering work in Deformed Audio Orb and Infinite Tunnel Flow.
 
 - Reduce rendering work in Chromatic Bloom and Ribbon Oil Shimmer.
