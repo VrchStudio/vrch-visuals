@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "latest": "1.4.12",
+  "latest": "1.4.13",
   "versions": {
     "1.0.0": {
       "tag": "vrch-visuals-v1.0.0",
@@ -280,6 +280,20 @@
       "release": {
         "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.12/release.json",
         "sha256": "ce8f2488c4a24ae1a558037c3169a414b6d1ab9d6201e22375f7e6382c23c805"
+      }
+    },
+    "1.4.13": {
+      "tag": "vrch-visuals-v1.4.13",
+      "source_commit": "0ede3ca65d4169273f0d0c66bcd2d281b502b536",
+      "archive": {
+        "name": "vrch-visuals-1.4.13.zip",
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.13/vrch-visuals-1.4.13.zip",
+        "sha256": "a471bbbdde4f72e64c42a7c4b65b7950e10dca43e675bed3ea4d5e4b4448fbce",
+        "size": 14266800
+      },
+      "release": {
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.13/release.json",
+        "sha256": "4bc3fad1ad7ef266c34584dd7c03e64dcc08796410934f3a34ce0b7fb3304c6c"
       }
     }
   },
@@ -19604,7 +19618,7 @@
       }
     },
     "user.vp-deformed-audio-orb": {
-      "latest": "1.1.6",
+      "latest": "1.1.7",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -20299,6 +20313,95 @@
           "program": {
             "scene_id": "user.vp-deformed-audio-orb",
             "content_hash": "sha256:9cb46bbfa37f2eb64636613fcfe0dee817f992018778a355406ec02f7c6dbe3d",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.7": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-deformed-audio-orb",
+          "publisher": "vrch",
+          "name": "Deformed Audio Orb",
+          "version": "1.1.7",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "ab38211e08b5b0bbb70fd3fc386f2ef3526bee4b4481601922753bd7cb7a7e5a"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "frame",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.vibingart.v1.features",
+              "audio.vibingart.v1.state.deformed-audio-orb"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/deformed-audio-orb/CHANGELOG.md",
+              "size": 886,
+              "sha256": "5079eab3c9383bd466d84dcd5daf4cc776549e80e8e2a046702c0642b2452fa1"
+            },
+            {
+              "role": "license",
+              "path": "visuals/deformed-audio-orb/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/deformed-audio-orb/definition.json",
+              "size": 13626,
+              "sha256": "e5e8d86773892794929d6abb34d4660df0bda22f027160cd434291ce45d8feef"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/deformed-audio-orb/guide.md",
+              "size": 1392,
+              "sha256": "947ec26a864981012adcbec3b2b116383684c96536f5d719ed469f86bee8a852"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/deformed-audio-orb/thumbnails/selector-user.vp-deformed-audio-orb.webp",
+              "size": 81312,
+              "sha256": "9687fcfb3fdcae43c62c5996042d1fbd02e4bb9713b68e907e74a94d1b56cbb6"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/deformed-audio-orb/visual.json",
+              "size": 696,
+              "sha256": "bb5ceae046f7d24e43a1c2bf12384c98ad6bf3ff0e8507e3f0529875f78d0424"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "0ede3ca65d4169273f0d0c66bcd2d281b502b536",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "1be2c07d75be56b539a49398b76d2e6377e6458e49b375a5f1a1c788e9b9624f",
+          "package_digest": "d9df5be2127e5ceb0eabf3048dd692517192aabbb0bb8ccc3089be31daadf176",
+          "program": {
+            "scene_id": "user.vp-deformed-audio-orb",
+            "content_hash": "sha256:ab38211e08b5b0bbb70fd3fc386f2ef3526bee4b4481601922753bd7cb7a7e5a",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -41070,6 +41173,11 @@
         "sha256": "3b3988de221002459e7535bbb43a620181e9a4643dd9cce80c4c2b6a3a9d14ef",
         "size": 102095,
         "package_digest": "c64d6f46310612f0c79b552aa220971cbc6a54ad4a14a3d2b845c9eaeab95ea5"
+      },
+      "1.1.7": {
+        "sha256": "3f8ad145d986861310f32fcfa684761e7ef30345af6903c4b080cbaeb67eb903",
+        "size": 102789,
+        "package_digest": "d9df5be2127e5ceb0eabf3048dd692517192aabbb0bb8ccc3089be31daadf176"
       }
     },
     "user.vp-diverging-amber-rings": {
