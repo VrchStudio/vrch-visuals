@@ -1,5 +1,9 @@
 # Cyber Coral Palace
 
+## [1.1.3]
+
+- Draw the chambers more efficiently while preserving the glints around the moat.
+
 ## [1.1.2]
 
 - Skip hidden coral detail while keeping the full arch and crown outlines.
