@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.4]
+
+- Speed up the rays and keep the fine highlights along the spines.
+
 ## [1.1.3]
 
 - Reuse the view angle and noise values while retaining the moving grain.

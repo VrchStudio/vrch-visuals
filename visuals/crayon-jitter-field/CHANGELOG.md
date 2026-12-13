@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.5]
+
+- Reuse the stroke bends across the nine layers of crayon.
+
 ## [1.1.4]
 
 - Reuse stroke bends while preserving fine line contours and bass-driven motion.
