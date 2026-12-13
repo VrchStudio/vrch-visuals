@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.7]
+
+- Reuse the camera origin and keep a tighter interval around each spine.
+
 ## [1.1.6]
 
 - Skip empty space beyond the spines while keeping the fine surface grid.

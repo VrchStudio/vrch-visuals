@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce repeated work on heavy bass hits in Deformed Audio Orb.
+
 - Compute shared frame values once in Crayon Jitter Field and Deformed Audio Orb.
 
 - Reduce repeated sampling in Crayon Jitter Field and Deformed Audio Orb.
