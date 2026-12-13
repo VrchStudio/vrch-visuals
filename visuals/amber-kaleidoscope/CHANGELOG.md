@@ -1,5 +1,9 @@
 # Amber Kaleidoscope
 
+## [1.2.3]
+
+- Speed up the moving marble texture while keeping the rings and facets sharp.
+
 ## [1.2.2]
 
 - Make small turns more visible and retain glass detail at low relief.

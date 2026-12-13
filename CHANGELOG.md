@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Speed up Amber Kaleidoscope, Chromatic Octopus and Cyber Coral Palace.
+
 - Clarify how the live controls move the flowers, light, ripples and grains.
 
 - Reduce the cost of glowing figures in Ghost Stickmen and animated grain in Deformed Audio Orb.

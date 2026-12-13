@@ -1,5 +1,9 @@
 # Chromatic Octopus
 
+## [1.1.5]
+
+- Reduce the cost of animating the eight arms and their glow.
+
 ## [1.1.4]
 
 - Make a single turn of each control easier to see in the tentacles and ink.
