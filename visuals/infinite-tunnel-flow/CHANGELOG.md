@@ -1,5 +1,9 @@
 # Infinite Tunnel Flow
 
+## [1.1.4]
+
+- Share wall distortion samples across the tunnel while keeping all 48 layers.
+
 ## [1.1.3]
 
 - Share the tunnel wall noise between rays while keeping all 48 layers.

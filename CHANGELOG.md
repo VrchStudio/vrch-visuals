@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Speed up Crayon Jitter Field, Deformed Audio Orb and Infinite Tunnel Flow.
+
 - Speed up Amber Kaleidoscope, Chromatic Octopus and Cyber Coral Palace.
 
 - Clarify how the live controls move the flowers, light, ripples and grains.
