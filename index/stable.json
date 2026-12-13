@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "latest": "1.4.8",
+  "latest": "1.4.9",
   "versions": {
     "1.0.0": {
       "tag": "vrch-visuals-v1.0.0",
@@ -224,6 +224,20 @@
       "release": {
         "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.8/release.json",
         "sha256": "4b9c4e0fe581f635e92bed5f51554445607291d8c05524beabc3153fe0f9a3ea"
+      }
+    },
+    "1.4.9": {
+      "tag": "vrch-visuals-v1.4.9",
+      "source_commit": "d5674e6abbc8837d3922810311d7cdff0babe1cd",
+      "archive": {
+        "name": "vrch-visuals-1.4.9.zip",
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.9/vrch-visuals-1.4.9.zip",
+        "sha256": "23575e54b0f9108b68b10ddc2ce05568708373a5247182d238632a08103e5f50",
+        "size": 14259429
+      },
+      "release": {
+        "url": "https://github.com/VrchStudio/vrch-visuals/releases/download/vrch-visuals-v1.4.9/release.json",
+        "sha256": "3b99ee18baf9e9db096912126a47e30d569557d9e2b73b5d7f5fbb845f96eb00"
       }
     }
   },
@@ -10587,7 +10601,7 @@
       }
     },
     "user.vp-amber-kaleidoscope": {
-      "latest": "1.2.2",
+      "latest": "1.2.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -11015,6 +11029,93 @@
           "program": {
             "scene_id": "user.vp-amber-kaleidoscope",
             "content_hash": "sha256:beb5028d635d6e43c9937783d017d949a7280fbd22383858f6aebcc3d2e5a442",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.2.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-amber-kaleidoscope",
+          "publisher": "vrch",
+          "name": "Amber Kaleidoscope",
+          "version": "1.2.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "9eb7e4ebd187632a37cc558ec1fba8549ec06c4e3c2838e75bef96e4db4b177f"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "coarse"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.beat",
+              "audio.v2.energy",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/amber-kaleidoscope/CHANGELOG.md",
+              "size": 603,
+              "sha256": "a0d79afc7149fd083355ad78e5d87b41a2b9b8cccd3ab39791da708aa67a35cc"
+            },
+            {
+              "role": "license",
+              "path": "visuals/amber-kaleidoscope/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/amber-kaleidoscope/definition.json",
+              "size": 8536,
+              "sha256": "7067670a123719b95515331eca9acff7ab99992ce53f3a0c4dc01afe76112d61"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/amber-kaleidoscope/guide.md",
+              "size": 948,
+              "sha256": "36e744f21e76cb6b6b24b394637a28603838a77368f50af5c198851a45ba419b"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/amber-kaleidoscope/thumbnails/selector-user.vp-amber-kaleidoscope.webp",
+              "size": 50442,
+              "sha256": "fe9235300f9c514d9a5dcdc32745c91020bea0e060d125896d8fcbe436bf787f"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/amber-kaleidoscope/visual.json",
+              "size": 709,
+              "sha256": "d63adf83923664140dca2e571f30d661f351d647886521f0e1ad1a52c4661612"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "d5674e6abbc8837d3922810311d7cdff0babe1cd",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "1b7ba678272b4ff69a3a0cefc6d0e6684e441fff9f95bb58568b9be7f98a227d",
+          "package_digest": "4f74a75b2126c791687eaefa5afc975b61dec55f8ac37fb625cd563509d23145",
+          "program": {
+            "scene_id": "user.vp-amber-kaleidoscope",
+            "content_hash": "sha256:9eb7e4ebd187632a37cc558ec1fba8549ec06c4e3c2838e75bef96e4db4b177f",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -15031,7 +15132,7 @@
       }
     },
     "user.vp-chromatic-octopus": {
-      "latest": "1.1.4",
+      "latest": "1.1.5",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -15545,6 +15646,93 @@
           "program": {
             "scene_id": "user.vp-chromatic-octopus",
             "content_hash": "sha256:f839975749499e506c57fe0089627a6ef95c6723b94e5822877493bb5c459b08",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.5": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-chromatic-octopus",
+          "publisher": "vrch",
+          "name": "Chromatic Octopus",
+          "version": "1.1.5",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "84f4fab8773ed4dd43e1b725e4468cb6fc37f1ea0b33625162418cd89236758b"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "frame"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.mid",
+              "audio.v2.high",
+              "audio.v2.energy",
+              "audio.v2.beat",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/chromatic-octopus/CHANGELOG.md",
+              "size": 826,
+              "sha256": "67f21679e35323cc8085c227dc50b1353173b9cb047c7082a7204a68231734a0"
+            },
+            {
+              "role": "license",
+              "path": "visuals/chromatic-octopus/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/chromatic-octopus/definition.json",
+              "size": 9271,
+              "sha256": "2e4636f5f457c795e5913f8550a778fbfa631bd0ce36c5f9dc2cf18fc8533a5c"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/chromatic-octopus/guide.md",
+              "size": 1034,
+              "sha256": "0d3e0971573a4dd84a705d376b75bd75ada79d777dd04658c3e12b77b81dbd44"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/chromatic-octopus/thumbnails/selector-user.vp-chromatic-octopus.webp",
+              "size": 12306,
+              "sha256": "7ba9ff49ed72bff89892fcd45789d8e53864a6ad92e74e89eb4c8bb08dbf2767"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/chromatic-octopus/visual.json",
+              "size": 694,
+              "sha256": "cebb4beb11314206cffc2ac9f1a0fefb50de75f8e751e3621f04004f235072d3"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "d5674e6abbc8837d3922810311d7cdff0babe1cd",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "681b09374734bc754d9acd39b55117392edadd29bfbdd6401a178ff067f71410",
+          "package_digest": "74e9b9b17042c6750c8387442e879531a6cd27a2968946ad0ae890167fa331b7",
+          "program": {
+            "scene_id": "user.vp-chromatic-octopus",
+            "content_hash": "sha256:84f4fab8773ed4dd43e1b725e4468cb6fc37f1ea0b33625162418cd89236758b",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -18251,7 +18439,7 @@
       }
     },
     "user.vp-cyber-coral-palace": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "versions": {
         "1.0.0": {
           "schema_version": 1,
@@ -18586,6 +18774,91 @@
           "program": {
             "scene_id": "user.vp-cyber-coral-palace",
             "content_hash": "sha256:d601fac2fe0a6b44b07091abc60ed6adef9465008fa584e15104fedafbb8442c",
+            "abi": "vrch-mainimage",
+            "abi_version": 1
+          }
+        },
+        "1.1.3": {
+          "schema_version": 1,
+          "kind": "visual",
+          "id": "user.vp-cyber-coral-palace",
+          "publisher": "vrch",
+          "name": "Cyber Coral Palace",
+          "version": "1.1.3",
+          "digest": {
+            "algorithm": "jcs-sha256",
+            "value": "cd9e0a6cfeca0ffcd7b74ce54a0cd0dffea1a55bba02954df995291ab3aa8429"
+          },
+          "tier": "free",
+          "license": "MIT",
+          "requires": {
+            "abi": "vrch-mainimage@1",
+            "stages": [
+              "main",
+              "frame"
+            ],
+            "sources": [
+              0,
+              0
+            ],
+            "signals": [
+              "audio.v2.low",
+              "audio.v2.beat",
+              "audio.v2.high",
+              "audio.vibingart.v1.features"
+            ],
+            "analysis": [],
+            "sections": {}
+          },
+          "files": [
+            {
+              "role": "changelog",
+              "path": "visuals/cyber-coral-palace/CHANGELOG.md",
+              "size": 612,
+              "sha256": "893dad5ef8db147b1e6512983f741a4eb3bf761b056bf6e884bf921409173d95"
+            },
+            {
+              "role": "license",
+              "path": "visuals/cyber-coral-palace/LICENSE",
+              "size": 1537,
+              "sha256": "dc3bf2e131389194d8575f9add7000713f29bd5311f45cae42617b097e1f137c"
+            },
+            {
+              "role": "definition",
+              "path": "visuals/cyber-coral-palace/definition.json",
+              "size": 6851,
+              "sha256": "07ed4d0009eeabbbd0c1590e441da089ee7b41f0a5873cfeef158f20562df680"
+            },
+            {
+              "role": "guide",
+              "path": "visuals/cyber-coral-palace/guide.md",
+              "size": 1106,
+              "sha256": "724b9549e08c955d98e1e9ba0efa121de493bcbabd198adcc9c833513440dac2"
+            },
+            {
+              "role": "thumbnail",
+              "path": "visuals/cyber-coral-palace/thumbnails/selector-user.vp-cyber-coral-palace.webp",
+              "size": 62096,
+              "sha256": "71f17a4c52ef5a77bd8a6f266421cfc0117a372ce0ae1eeb03d3048bd0d8bfc7"
+            },
+            {
+              "role": "metadata",
+              "path": "visuals/cyber-coral-palace/visual.json",
+              "size": 691,
+              "sha256": "9b01b227afb2b6931bd645d7dc1b31c78a85e663c1f8db6d533c920d9ca169fc"
+            }
+          ],
+          "provenance": {
+            "repository": "VrchStudio/vrch-visuals",
+            "commit": "d5674e6abbc8837d3922810311d7cdff0babe1cd",
+            "derived_from": []
+          },
+          "signatures": [],
+          "fingerprint": "25a692a07833fd5b160a86594d5b6a2d8f1334a349bd3fda0d793df824b7cdf8",
+          "package_digest": "0ab58f28fb4196b072fc1492ceafcd2f364b4e61fa8c64265b2a478f474f760e",
+          "program": {
+            "scene_id": "user.vp-cyber-coral-palace",
+            "content_hash": "sha256:cd9e0a6cfeca0ffcd7b74ce54a0cd0dffea1a55bba02954df995291ab3aa8429",
             "abi": "vrch-mainimage",
             "abi_version": 1
           }
@@ -39563,6 +39836,11 @@
         "sha256": "4de3b6ca82e1a0080a21467bd85632f43d8ef73653a42b28f781e9d8852104c0",
         "size": 64650,
         "package_digest": "876e0d89bab479a1f73fb56c2470a88059c89d64fcff6f74cd95bf68e9034b47"
+      },
+      "1.2.3": {
+        "sha256": "90f3883162289ecb2136b916f033311a99a0ccf8bb8f18e7635f29a4847f1521",
+        "size": 66045,
+        "package_digest": "4f74a75b2126c791687eaefa5afc975b61dec55f8ac37fb625cd563509d23145"
       }
     },
     "user.vp-amplified-audio-pulse": {
@@ -39847,6 +40125,11 @@
         "sha256": "f290063193c55b98e7e8afae1235819af7d26bc37a9668e99ac9caed536313fa",
         "size": 27960,
         "package_digest": "67df421e8325a3623acb4187491b67b9956681c245c3e41eef4f9a6d60cb4360"
+      },
+      "1.1.5": {
+        "sha256": "4f6615cee3f9fa671594f98e37ff6c4f7b8abc492c2aeb85a8af24615da5343f",
+        "size": 28926,
+        "package_digest": "74e9b9b17042c6750c8387442e879531a6cd27a2968946ad0ae890167fa331b7"
       }
     },
     "user.vp-chromatic-pulse": {
@@ -40038,6 +40321,11 @@
         "sha256": "f62f01ca38cfcaa21b9c72ad8007367c2d6c9ffcc21e039a0e463bfd1817003e",
         "size": 75706,
         "package_digest": "262c1ae71f21b3ffed8e02abcbb021b6170615d342845b964ce83b4664781686"
+      },
+      "1.1.3": {
+        "sha256": "23b76b35670bb5bc9da4e375ff4b4720dfad7ae0e6eb03d325e2ecdf6971c7ae",
+        "size": 76116,
+        "package_digest": "0ab58f28fb4196b072fc1492ceafcd2f364b4e61fa8c64265b2a478f474f760e"
       }
     },
     "user.vp-datamosh-street": {
