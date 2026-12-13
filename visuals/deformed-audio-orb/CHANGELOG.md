@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.6]
+
+- Skip empty space beyond the spines while keeping the fine surface grid.
+
 ## [1.1.5]
 
 - Find the first surface crossing faster along the spines.

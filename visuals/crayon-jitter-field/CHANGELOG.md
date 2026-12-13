@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.7]
+
+- Share color, beat and pressure across all nine chalk strokes.
+
 ## [1.1.6]
 
 - Reuse the paper displacement beneath the wax strokes.
