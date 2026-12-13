@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Reduce repeated sampling in Crayon Jitter Field and Deformed Audio Orb.
+
 - Speed up Crayon Jitter Field, Deformed Audio Orb and Infinite Tunnel Flow.
 
 - Speed up Amber Kaleidoscope, Chromatic Octopus and Cyber Coral Palace.
