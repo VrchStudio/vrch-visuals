@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.8]
+
+- Spend less time tracing the outer spines on loud beats while keeping the center detailed.
+
 ## [1.1.7]
 
 - Reuse the camera origin and keep a tighter interval around each spine.
