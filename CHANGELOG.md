@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Compute shared frame values once in Crayon Jitter Field and Deformed Audio Orb.
+
 - Reduce repeated sampling in Crayon Jitter Field and Deformed Audio Orb.
 
 - Speed up Crayon Jitter Field, Deformed Audio Orb and Infinite Tunnel Flow.
