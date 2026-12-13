@@ -1,5 +1,9 @@
 # Deformed Audio Orb
 
+## [1.1.5]
+
+- Find the first surface crossing faster along the spines.
+
 ## [1.1.4]
 
 - Speed up the rays and keep the fine highlights along the spines.

@@ -1,5 +1,9 @@
 # Crayon Jitter Field
 
+## [1.1.6]
+
+- Reuse the paper displacement beneath the wax strokes.
+
 ## [1.1.5]
 
 - Reuse the stroke bends across the nine layers of crayon.
