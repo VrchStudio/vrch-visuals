@@ -1,5 +1,9 @@
 name: Check visuals
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -19,7 +23,24 @@ jobs:
       - run: python3 tools/visuals.py check
       - run: python3 -m unittest discover -s tests -v
       - run: node tests/shader_lint_test.cjs
+      - name: Check for rendering changes
+        id: render
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Use the merged PR tree or the entire pushed range. Unknown bases
+          # and manual runs fall back to the full comparison.
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then BEFORE=HEAD^1; fi
+          if [[ -n "$BEFORE" ]] && git diff --quiet "$BEFORE" HEAD -- . \
+              ':(exclude)README.md' ':(exclude)CHANGELOG.md' ':(exclude)AGENTS.md' \
+              ':(exclude,glob)visuals/*/guide.md' ':(exclude,glob)visuals/*/CHANGELOG.md' \
+              ':(exclude,glob)visuals/*/thumbnails/**'; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci
+        if: steps.render.outputs.skip != 'true'
       - run: npx playwright install --with-deps chromium
+        if: steps.render.outputs.skip != 'true'
       - run: node tests/render_compare.cjs
+        if: steps.render.outputs.skip != 'true'
         timeout-minutes: 20

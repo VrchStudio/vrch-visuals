@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Guide and cover edits finish checks without running a full browser render.
+
 - Reduce the peak drawing cost of Deformed Audio Orb during bass hits.
 
 - Reduce repeated work on heavy bass hits in Deformed Audio Orb.
