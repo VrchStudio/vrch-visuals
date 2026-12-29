@@ -94,6 +94,11 @@ python3 tools/visuals.py extract pulse-ridges --archive dist/1.0.0/vrch-visuals-
 python3 tools/visuals.py release --version 1.0.0
 ```
 
+Pull requests and pushes to `main` run catalog validation, unit tests and
+shader lint. Edits limited to top-level documentation, work guides, changelogs
+or thumbnails skip Chromium setup and frame comparison. Manual **Check visuals**
+runs and releases always render the complete catalog.
+
 The renderer pins Playwright/Chromium, uses SwiftShader at the fixture recipe's
 resolution, executes main/frame/coarse, warms 120 frames and compares fixed samples
 under identical clock, seeded randomness, image, audio and synthetic tracking input.
